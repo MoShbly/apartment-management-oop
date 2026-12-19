@@ -40,7 +40,8 @@ public static class TextPreprocessor
             return string.Empty;
         }
 
-        string lower = text.ToLower(TurkishCulture);
+        // 'I' ve 'İ' önce elle çevrilir: kültür verisi (ICU) olmayan ortamlarda da sonuç aynı olur.
+        string lower = text.Replace('I', 'ı').Replace('İ', 'i').ToLower(TurkishCulture);
         var builder = new StringBuilder(lower.Length);
         bool previousWasSpace = true; // baştaki boşlukları atmak için
 
@@ -73,7 +74,8 @@ public static class TextPreprocessor
     /// <summary>Tek bir Türkçe (küçük) harfi Latin karşılığına çevirir; diğer karakterleri olduğu gibi bırakır.</summary>
     private static char FoldTurkishCharacter(char c) => c switch
     {
-        'ı' => 'i',
+        // 'İ' ve 'I': tr-TR kültür verisi yoksa (invariant globalization) küçültme bunları değiştirmeyebilir.
+        'ı' or 'İ' or 'I' => 'i',
         'ş' => 's',
         'ğ' => 'g',
         'ü' => 'u',

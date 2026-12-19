@@ -95,4 +95,29 @@ public class DbSeederTests
         Assert.All(people.Where(p => p.Email is not null),
             p => Assert.EndsWith("@example.com", p.Email, StringComparison.Ordinal));
     }
+
+    [Fact]
+    public async Task SeedAsync_WhenOnlyBuildingManagerRemains_DoesNotReseed()
+    {
+        // Regresyon (QA M1): tüm daireler silinse bile yönetici kaydı kaldığı için örnek veri tekrar eklenmemeli.
+        using var database = SqliteTestDatabase.Create();
+        await using (var context = database.CreateContext())
+        {
+            await DbSeeder.SeedAsync(context);
+            context.MaintenanceRequests.RemoveRange(context.MaintenanceRequests);
+            context.Residents.RemoveRange(context.Residents);
+            await context.SaveChangesAsync();
+            context.Apartments.RemoveRange(context.Apartments);
+            await context.SaveChangesAsync();
+        }
+
+        await using (var context = database.CreateContext())
+        {
+            Assert.False(await DbSeeder.SeedAsync(context));
+        }
+
+        await using var verify = database.CreateContext();
+        Assert.Equal(0, await verify.Apartments.CountAsync());
+        Assert.Equal(1, await verify.BuildingManagers.CountAsync());
+    }
 }

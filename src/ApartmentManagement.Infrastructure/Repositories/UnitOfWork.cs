@@ -70,6 +70,10 @@ public class UnitOfWork : IUnitOfWork
     }
 
     /// <summary>EF Core'un "zorunlu ilişki koparıldı" hatası mı? (Restrict ilişkide, ilişkili kayıt bellekteyken silme.)</summary>
+    /// <remarks>
+    /// Dikkat: EF Core bu durum için ayrı bir istisna türü sunmadığından İngilizce mesaj metni kontrol edilir.
+    /// EF Core sürümü yükseltilirse mesaj değişebilir; UnitOfWork testleri bu durumu yakalar.
+    /// </remarks>
     private static bool IsSeveredRequiredRelationship(InvalidOperationException exception) =>
         exception.Message.Contains("has been severed", StringComparison.Ordinal);
 

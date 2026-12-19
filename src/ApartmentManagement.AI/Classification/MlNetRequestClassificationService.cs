@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using ApartmentManagement.AI.Models;
 using ApartmentManagement.AI.Training;
@@ -185,6 +186,13 @@ public sealed class MlNetRequestClassificationService : IRequestClassificationSe
         }
     }
 
+    /// <summary>Pipeline (özellik çıkarımı/eğitmen) kodu değiştiğinde artırılır; eski model dosyaları geçersiz sayılır.</summary>
+    private const int ModelSchemaVersion = 1;
+
+    private string TrainingFingerprint =>
+        string.Create(CultureInfo.InvariantCulture,
+            $"v{ModelSchemaVersion}|{_options.Algorithm}|{_options.Seed}|{_options.TestFraction}");
+
     private LoadedModels LoadOrTrain()
     {
         string datasetHash = DatasetLoader.ComputeSha256(DatasetLoader.ReadText(_options));
@@ -217,7 +225,10 @@ public sealed class MlNetRequestClassificationService : IRequestClassificationSe
                 JsonSerializer.Deserialize<ModelTrainingReport>(File.ReadAllText(reportPath), JsonOptions);
 
             // Veri seti değiştiyse eski model kullanılmaz → yeniden eğitilir.
-            if (report is null || report.DatasetSha256 != expectedDatasetHash)
+            // Ayarlar/pipeline değiştiyse de (parmak izi farklı) eski model kullanılmaz.
+            if (report is null
+                || report.DatasetSha256 != expectedDatasetHash
+                || report.TrainingFingerprint != TrainingFingerprint)
             {
                 return null;
             }
@@ -246,7 +257,8 @@ public sealed class MlNetRequestClassificationService : IRequestClassificationSe
             priority.Metrics,
             samples.Count,
             DatasetLoader.ComputeSha256(datasetText),
-            DateTime.UtcNow);
+            DateTime.UtcNow,
+            TrainingFingerprint);
 
         Directory.CreateDirectory(_options.ModelDirectory);
         _trainer.Save(category, Path.Combine(_options.ModelDirectory, CategoryModelFileName));
@@ -254,8 +266,10 @@ public sealed class MlNetRequestClassificationService : IRequestClassificationSe
 
         // Rapor en son yazılır: rapor varsa iki model dosyası da eksiksiz yazılmış demektir.
         string reportPath = Path.Combine(_options.ModelDirectory, ReportFileName);
-        File.WriteAllText(reportPath + ".tmp", JsonSerializer.Serialize(report, JsonOptions));
-        File.Move(reportPath + ".tmp", reportPath, overwrite: true);
+        // Süreçe özgü geçici dosya: Desktop ve DemoConsole aynı anda eğitse bile birbirinin dosyasını ezmez.
+        string tempReportPath = $"{reportPath}.{Environment.ProcessId}.{Guid.NewGuid():N}.tmp";
+        File.WriteAllText(tempReportPath, JsonSerializer.Serialize(report, JsonOptions));
+        File.Move(tempReportPath, reportPath, overwrite: true);
 
         return new LoadedModels(_mlContext, category.Transformer, priority.Transformer, report);
     }

@@ -19,7 +19,11 @@ public static class DbSeeder
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        if (await context.Apartments.AnyAsync(ct))
+        // Herhangi bir tabloda kayıt varsa örnek veri eklenmez: kullanıcı tüm daireleri silse bile
+        // (ör. yönetici kaydı kaldığı için) örnek veriler yeniden eklenmez.
+        if (await context.Apartments.AnyAsync(ct)
+            || await context.People.AnyAsync(ct)
+            || await context.MaintenanceRequests.AnyAsync(ct))
         {
             return false;
         }

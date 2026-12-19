@@ -2,7 +2,7 @@ using ApartmentManagement.Domain.Entities;
 using ApartmentManagement.Domain.Enums;
 using ApartmentManagement.Domain.Interfaces;
 using ApartmentManagement.Infrastructure.Persistence.Context;
-using ApartmentManagement.Infrastructure.Search;
+using ApartmentManagement.Domain.Common;
 
 using Microsoft.EntityFrameworkCore;
 

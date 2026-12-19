@@ -12,6 +12,7 @@ public class TextPreprocessorTests
     [InlineData("  15. katta   asansör, kapısı açılmıyor.  ", "15 katta asansor kapisi acilmiyor")]
     [InlineData("Gaz kokusu (çok yoğun) - acil?", "gaz kokusu cok yogun acil")]
     [InlineData("Öğüş", "ogus")]
+    [InlineData("IĞDIR İLİ", "igdir ili")]
     public void Normalize_FoldsTurkishCharactersAndPunctuation(string input, string expected)
     {
         Assert.Equal(expected, TextPreprocessor.Normalize(input));
@@ -23,8 +24,8 @@ public class TextPreprocessorTests
         // Türkçe kültürde "I" → "ı" ve "İ" → "i" olmalıdır.
         string result = TextPreprocessor.Normalize("IŞIK İÇİN", foldTurkishCharacters: false);
 
-        // ICU olmayan (invariant globalization) ortamlarda "I" → "i" olabilir; her iki durumda da Türkçe harfler korunur.
-        Assert.True(result is "ışık için" or "işik için", $"Beklenmeyen sonuç: {result}");
+        // 'I'/'İ' elle çevrildiği için ICU olmayan (invariant globalization) ortamlarda da sonuç aynıdır.
+        Assert.Equal("ışık için", result);
     }
 
     [Fact]

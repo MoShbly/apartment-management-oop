@@ -1,14 +1,14 @@
 using System.Text;
 
-namespace ApartmentManagement.Infrastructure.Search;
+namespace ApartmentManagement.Domain.Common;
 
 /// <summary>
 /// Türkçe dostu, büyük/küçük harf ve Türkçe karakter duyarsız metin arama yardımcıları.
 /// Neden bellekte? SQLite'ın LIKE/lower() fonksiyonları yalnızca ASCII harflerde büyük/küçük harf
-/// duyarsızdır ("Ş" ile "ş" eşleşmez). Bu projede veri hacmi küçük olduğundan metin araması,
+/// duyarsızdır ("Ş" ile "ş" eşleşmez). Bu projede veri hacmi küçük olduğundan metin araması (Infrastructure depoları ve Application rehber araması),
 /// kayıtlar okunduktan sonra burada yapılır; böylece "şahin", "ŞAHİN" ve "sahin" aynı sonucu verir.
 /// </summary>
-internal static class TextSearch
+public static class TextSearch
 {
     /// <summary>Metni arama için normalleştirir: küçük harf + Türkçe karakterlerin ASCII karşılığı.</summary>
     public static string Normalize(string? text)

@@ -46,4 +46,18 @@ public class ContactDirectoryServiceTests
 
         Assert.Equal(expectedName, Assert.Single(result).FullName);
     }
+
+    [Theory]
+    [InlineData("sahin")]
+    [InlineData("ŞAHİN")]
+    [InlineData("şahin")]
+    public async Task SearchAsync_IsTurkishCharacterInsensitive_LikeResidentSearch(string term)
+    {
+        // Regresyon (QA L3): rehber araması da sakin araması gibi Türkçe karakter duyarsız olmalı.
+        _env.AddResident(_env.AddApartment("D-4"), "Ali", "Şahin");
+
+        var result = await _env.ContactService.SearchAsync(term);
+
+        Assert.Equal("Ali Şahin", Assert.Single(result).FullName);
+    }
 }

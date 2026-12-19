@@ -108,7 +108,7 @@ public sealed class ReportService : IReportService
             .Select(value => new ReportRowDto(
                 label(value),
                 counts[value],
-                total == 0 ? 0 : Math.Round(100.0 * counts[value] / total, 1)))
+                total == 0 ? 0 : Math.Round(100.0 * counts[value] / total, 1, MidpointRounding.AwayFromZero)))
             .ToList();
     }
 
@@ -124,7 +124,7 @@ public sealed class ReportService : IReportService
         dto.ApartmentNumber,
         dto.AiSuggestedCategoryDisplay,
         dto.AiConfidence.HasValue
-            ? "%" + Math.Round(dto.AiConfidence.Value * 100).ToString(CultureInfo.InvariantCulture)
+            ? "%" + Math.Round(dto.AiConfidence.Value * 100, MidpointRounding.AwayFromZero).ToString(CultureInfo.InvariantCulture)
             : null,
         dto.AiSuggestedCategory.HasValue ? (dto.IsAiSuggestionOverridden ? "Evet" : "Hayır") : null,
         FormatDate(dto.CreatedAt),

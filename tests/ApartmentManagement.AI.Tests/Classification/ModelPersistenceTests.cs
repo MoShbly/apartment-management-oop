@@ -76,4 +76,22 @@ public class ModelPersistenceTests : IClassFixture<TrainedClassifierFixture>
         Assert.Equal(_fixture.Report.DatasetSha256, report.DatasetSha256);
         Assert.Equal(_fixture.Report.TotalSamples, report.TotalSamples);
     }
+
+    [Fact]
+    public async Task StaleModel_WhenTrainingFingerprintDiffers_IsRetrainedFromDataset()
+    {
+        // Regresyon (QA M3): algoritma/tohum/pipeline sürümü değişirse eski model yüklenmemeli.
+        using TempDirectory copy = _fixture.ModelDirectory.CopyToNew();
+        string reportPath = Path.Combine(copy.Path, MlNetRequestClassificationService.ReportFileName);
+        ModelTrainingReport report = JsonSerializer.Deserialize<ModelTrainingReport>(File.ReadAllText(reportPath))!;
+        Assert.False(string.IsNullOrEmpty(report.TrainingFingerprint));
+        File.WriteAllText(reportPath, JsonSerializer.Serialize(report with { TrainingFingerprint = "v0|eski-ayarlar" }));
+
+        using var service = new MlNetRequestClassificationService(_fixture.CreateOptions(copy.Path));
+        await service.ClassifyAsync("Asansörde mahsur kaldım");
+
+        Assert.Equal(ModelLoadSource.TrainedFromDataset, service.LoadSource);
+        ModelTrainingReport rewritten = JsonSerializer.Deserialize<ModelTrainingReport>(File.ReadAllText(reportPath))!;
+        Assert.Equal(report.TrainingFingerprint, rewritten.TrainingFingerprint);
+    }
 }

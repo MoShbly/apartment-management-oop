@@ -3,12 +3,12 @@ using System.Text;
 namespace ApartmentManagement.Application.Services;
 
 /// <summary>
-/// Basit CSV yardımcı sınıfı (RFC 4180): her alan çift tırnak içine alınır, içteki tırnaklar ikilenir.
+/// Basit CSV yardımcı sınıfı (RFC 4180 benzeri, ayırıcı ";" — Türkçe Excel uyumlu): her alan çift tırnak içine alınır, içteki tırnaklar ikilenir.
 /// Böylece virgül, tırnak ve satır sonu içeren açıklamalar da sütunları bozmaz.
 /// </summary>
 internal static class CsvFormatter
 {
-    private const char Separator = ',';
+    private const char Separator = ';'; // Türkçe Excel ayırıcı olarak ';' bekler
     private const string NewLine = "\r\n";
 
     public static void AppendRow(StringBuilder builder, IEnumerable<string?> fields)

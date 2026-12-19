@@ -34,7 +34,9 @@ public sealed class DashboardService : IDashboardService
         var pending = await _requests.CountByStatusAsync(RequestStatus.Pending, ct);
         var inProgress = await _requests.CountByStatusAsync(RequestStatus.InProgress, ct);
         var completed = await _requests.CountByStatusAsync(RequestStatus.Completed, ct);
-        var highPriority = await _requests.CountByPriorityAsync(RequestPriority.High, ct);
+        // Yalnızca AÇIK (Beklemede/İşlemde) yüksek öncelikli talepler: kapanmış acil talepler artık iş yükü değildir.
+        // Raporlar ekranındaki "açık yüksek öncelikli" listesiyle aynı tanım kullanılır.
+        var highPriority = (await _requests.FilterAsync(priority: RequestPriority.High, ct: ct)).Count(r => r.IsOpen);
 
         return new DashboardSummaryDto(
             totalApartments,

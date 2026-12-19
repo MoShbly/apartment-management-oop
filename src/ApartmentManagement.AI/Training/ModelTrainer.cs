@@ -152,7 +152,8 @@ public sealed class ModelTrainer
             Directory.CreateDirectory(directory);
         }
 
-        string tempPath = path + ".tmp";
+        // Süreçe özgü geçici dosya adı: iki uygulama aynı anda kaydetse bile çakışmaz.
+        string tempPath = $"{path}.{Environment.ProcessId}.{Guid.NewGuid():N}.tmp";
         _mlContext.Model.Save(model.Transformer, model.InputSchema, tempPath);
         File.Move(tempPath, path, overwrite: true);
     }

@@ -35,9 +35,12 @@ public sealed record ModelMetrics(
 /// <param name="TotalSamples">Veri setindeki toplam örnek sayısı (son model hepsiyle eğitilir).</param>
 /// <param name="DatasetSha256">Veri setinin özeti: veri seti değişirse eski model otomatik yeniden eğitilir.</param>
 /// <param name="TrainedAtUtc">Eğitim zamanı (UTC).</param>
+/// <param name="TrainingFingerprint">Eğitim ayarlarının özeti (şema sürümü, algoritma, tohum, test oranı):
+/// ayarlar veya pipeline değişirse eski model kullanılmaz, yeniden eğitilir.</param>
 public sealed record ModelTrainingReport(
     ModelMetrics CategoryMetrics,
     ModelMetrics PriorityMetrics,
     int TotalSamples,
     string DatasetSha256,
-    DateTime TrainedAtUtc);
+    DateTime TrainedAtUtc,
+    string? TrainingFingerprint = null);

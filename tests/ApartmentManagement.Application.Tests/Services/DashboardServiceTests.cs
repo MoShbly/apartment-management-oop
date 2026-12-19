@@ -37,7 +37,7 @@ public class DashboardServiceTests
         Assert.Equal(1, summary.PendingRequests);
         Assert.Equal(1, summary.InProgressRequests);
         Assert.Equal(1, summary.CompletedRequests);
-        Assert.Equal(2, summary.HighPriorityRequests);
+        Assert.Equal(1, summary.HighPriorityRequests); // tamamlanan yüksek öncelikli talep sayılmaz
         Assert.Equal(2, summary.OpenRequests);
     }
 }

@@ -8,7 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ApartmentManagement.Application\ApartmentManagement.Application.csproj" />
     <ProjectReference Include="..\ApartmentManagement.Domain\ApartmentManagement.Domain.csproj" />
   </ItemGroup>
 

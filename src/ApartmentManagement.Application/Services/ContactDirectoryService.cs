@@ -1,3 +1,4 @@
+using ApartmentManagement.Domain.Common;
 using ApartmentManagement.Application.DTOs;
 using ApartmentManagement.Application.Interfaces;
 using ApartmentManagement.Application.Mappings;
@@ -47,12 +48,12 @@ public sealed class ContactDirectoryService : IContactDirectoryService
         return contacts.Where(c => Matches(c, text)).ToList();
     }
 
+    /// <summary>
+    /// Sakin aramasıyla aynı kural (TextSearch): büyük/küçük harf ve Türkçe karakter duyarsız,
+    /// yani "sahin" araması "Şahin" kaydını da bulur.
+    /// </summary>
     private static bool Matches(PersonDto contact, string text) =>
-        Contains(contact.FullName, text)
-        || Contains(contact.Phone.Replace(" ", string.Empty, StringComparison.Ordinal), text.Replace(" ", string.Empty, StringComparison.Ordinal))
-        || Contains(contact.Email, text)
-        || Contains(contact.ApartmentNumber, text);
-
-    private static bool Contains(string? source, string text) =>
-        source is not null && source.Contains(text, StringComparison.CurrentCultureIgnoreCase);
+        TextSearch.ContainsAny(TextSearch.Normalize(text), contact.FullName, contact.Email, contact.ApartmentNumber)
+        || (TextSearch.DigitsOnly(text).Length > 0 && !text.Any(char.IsLetter)
+            && TextSearch.DigitsOnly(contact.Phone).Contains(TextSearch.DigitsOnly(text), StringComparison.Ordinal));
 }

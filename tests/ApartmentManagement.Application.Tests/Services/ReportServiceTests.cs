@@ -104,8 +104,8 @@ public class ReportServiceTests
         var lines = csv.Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
 
         Assert.Equal(3, lines.Length);
-        Assert.StartsWith("\"Id\",\"Başlık\",\"Açıklama\",\"Kategori\"", lines[0]);
-        Assert.Contains("\"Ayşe Yılmaz\",\"A-1\"", lines[1]);
+        Assert.StartsWith("\"Id\";\"Başlık\";\"Açıklama\";\"Kategori\"", lines[0]);
+        Assert.Contains("\"Ayşe Yılmaz\";\"A-1\"", lines[1]);
         Assert.Contains("\"Asansör\"", lines[1]);
     }
 
@@ -138,7 +138,7 @@ public class ReportServiceTests
 
         var csv = await _env.ReportService.ExportRequestsCsvAsync();
 
-        Assert.Contains("\"Elektrik\",\"%85\",\"Evet\"", csv);
+        Assert.Contains("\"Elektrik\";\"%85\";\"Evet\"", csv);
     }
 
     [Fact]
