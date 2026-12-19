@@ -8,10 +8,11 @@ kullanıldığını gösterir. Buradaki kod parçaları gerçek kaynak koddan bi
 (bazı yerlerde `// ...` ile kısaltılmıştır). Her bölümün sonunda sunumda nasıl
 gösterebileceğiniz ve kavramı kanıtlayan birim testleri (unit test) vardır.
 
-> **Not (durum):** Domain, Application ve Infrastructure katmanları yazıldı ve testleri var.
-> Masaüstü arayüz (`ApartmentManagement.Desktop`) ve `ApartmentManagement.DemoConsole`
-> **hâlâ yapım aşamasında**. Arayüze bağlı gösterim adımları "(arayüz tamamlandığında
-> doğrulanacak)" diye işaretlendi. Onlara kadar aynı kavramları testlerle gösterebilirsiniz.
+> **Not (durum, 2026-12-19):** Tüm katmanlar yazıldı. 379 test geçiyor (bkz. `docs/TESTING.md`).
+> `ApartmentManagement.DemoConsole` Linux'ta çalıştırılıp doğrulandı. Masaüstü arayüz
+> (`ApartmentManagement.Desktop`, WinForms) **yalnızca derlendi, hiç çalıştırılmadı**. Bu yüzden
+> Desktop'a dayanan gösterim adımları "(Desktop — DOĞRULANMADI)" diye işaretlidir.
+> Aynı davranışı DemoConsole komutlarıyla veya testlerle gösterebilirsiniz.
 
 ---
 
@@ -163,8 +164,10 @@ değişikliği yalnızca nesnenin kendi metotlarıyla ve kurallara uygun yapmakt
 **Sunumda nasıl gösterilir:**
 1. Kodda `Apartment.Floor` özelliğine gidin ve `private set` olduğunu gösterin. Başka bir sınıfta
    `apartment.Floor = 5;` yazmayı deneyin: derleyici hata verir (CS0272).
-2. Arayüzde (tamamlandığında doğrulanacak) bir daireyi kat **300** ile kaydetmeyi deneyin.
-   "Kat -5 ile 200 arasında olmalıdır." mesajı çıkar ve kayıt değişmez.
+2. Desktop'ta (Desktop — DOĞRULANMADI) bir daireyi kat **300** ile kaydetmeyi deneyin.
+   "Kat -5 ile 200 arasında olmalıdır." mesajı çıkar ve kayıt değişmez. (Desktop formunda kat
+   kutusu zaten -5..200 ile sınırlıdır; aynı kural `CreateAsync_InvalidFloor_DomainValidationBubblesUp`
+   testiyle de gösterilir.)
 3. Testler:
    - `tests/ApartmentManagement.Domain.Tests/Entities/ApartmentTests.cs` → `UpdateDetails_WithInvalidFloor_ThrowsAndKeepsOldValues`, `Residents_IsReadOnlyCollection`
    - `tests/ApartmentManagement.Domain.Tests/Entities/PersonTests.cs` → `Rename_WithInvalidLastName_DoesNotPartiallyUpdate`, `UpdateContactInfo_WithInvalidEmail_DoesNotChangePhone`
@@ -311,8 +314,12 @@ tutar ve her biri kendi override'ını çalıştırır.
 - **İstisnalarda:** `catch (DomainException ex)` tüm alt türleri yakalar (bölüm 7).
 
 **Sunumda nasıl gösterilir:**
-1. İletişim rehberi ekranında (tamamlandığında doğrulanacak) yönetici ve sakinlerin aynı
-   listede, farklı "Rol" değerleriyle göründüğünü gösterin.
+1. `dotnet run --project src/ApartmentManagement.DemoConsole -- contacts` komutunu çalıştırın (Linux'ta doğrulandı). Yönetici ("Bina Yöneticisi")
+   ve sakinler ("Daire Sakini") aynı listede görünür. Desktop'ta aynı liste "Rehber" ekranındadır
+   (Desktop — DOĞRULANMADI).
+   Desktop'ta ikinci bir örnek: `MainForm`, hangi ekran olduğunu bilmeden `ViewBase.RefreshDataAsync()`
+   sanal metodunu çağırır; her ekran (`DashboardView` vb.) bu metodu override eder
+   (`src/ApartmentManagement.Desktop/Views/ViewBase.cs`).
 2. `ContactDirectoryService` içinde `if (person is Resident)` gibi bir tür kontrolü
    **olmadığını** vurgulayın. Rol bilgisi override'dan gelir.
 3. Testler:
@@ -534,7 +541,7 @@ Hiç talebi olmayan enum değeri de sözlükte `0` olarak bulunur.
   (`src/ApartmentManagement.Infrastructure/Repositories/MaintenanceRequestRepository.cs`).
 
 **Sunumda nasıl gösterilir:**
-1. Raporlar ekranında (tamamlandığında doğrulanacak) kategori/öncelik/durum sayılarını gösterin
+1. `dotnet run --project src/ApartmentManagement.DemoConsole -- report` komutuyla (Linux'ta doğrulandı) kategori/öncelik/durum sayılarını gösterin
    ve bu sayıların `CountByEnum` metodundaki tek bir `GroupBy` ile üretildiğini anlatın.
 2. Bir talebin durum açılır listesinde yalnızca izin verilen durumların göründüğünü gösterin
    (`AllowedTransitions` sözlüğü).
@@ -629,13 +636,33 @@ Veritabanı hatası (`DbUpdateException`) Infrastructure katmanında yakalanır 
 ve doğru Türkçe mesajı seçer. `DiscardPendingChanges` başarısız değişiklikleri geri alır.
 Böylece bir hata sonraki kayıtları da bozmaz.
 
-### 7.4 Arayüzde yakalama (planlanan)
+### 7.4 Arayüzde yakalama
 
-Mimari kural (`docs/ARCHITECTURE.md` bölüm 7): arayüz `catch (DomainException ex)` ile **tek bir
-catch** bloğunda tüm iş kuralı hatalarını yakalar ve `ex.Message`'ı gösterir. Diğer hatalar
-günlüğe yazılır ve kullanıcıya genel bir Türkçe mesaj gösterilir.
-**(Desktop/DemoConsole tamamlandığında doğrulanacak: bu belge yazılırken iki projenin
-`Program.cs` dosyası henüz şablon hâlindeydi.)**
+Arayüz, **tek bir** `DomainException` yakalama noktasıyla tüm iş kuralı hatalarını yakalar ve
+`ex.Message`'ı gösterir. Diğer hatalar günlüğe yazılır ve kullanıcıya genel bir Türkçe mesaj gösterilir.
+
+DemoConsole (`src/ApartmentManagement.DemoConsole/Program.cs`, Linux'ta doğrulandı). Hata türüne göre
+farklı çıkış kodu döner (1 = iş kuralı, 2 = kullanım hatası, 3 = beklenmeyen hata):
+
+```csharp
+catch (DomainException ex)
+{
+    // İş kuralı hataları: mesaj Türkçedir ve kullanıcıya gösterilmek üzere yazılmıştır.
+    ConsoleOutput.Error(ex.Message);
+    return 1;
+}
+catch (Exception ex)
+{
+    ConsoleOutput.Error("Beklenmeyen bir hata oluştu. Teknik ayrıntılar aşağıdadır.");
+    Console.Error.WriteLine(ex);
+    return 3;
+}
+```
+
+Desktop (`src/ApartmentManagement.Desktop/Common/UiErrorHandler.cs`, derlendi; çalıştırma DOĞRULANMADI)
+aynı işi **tür desenli `switch`** ile yapar: `case DomainException` → "Uyarı" kutusu;
+`case IOException or UnauthorizedAccessException` → "Dosya Hatası"; `default` → günlüğe yaz + genel mesaj.
+Beklenmeyen hatalar `%LOCALAPPDATA%\ApartmentManagement\logs\desktop-yyyyMMdd.log` dosyasına yazılır.
 
 Aynı fikir testte gösterilir
 (`tests/ApartmentManagement.Domain.Tests/Exceptions/DomainExceptionTests.cs` → `CatchDomainException_CatchesValidationFromEntity`):
@@ -659,10 +686,13 @@ Aynı fikir testte gösterilir
 kullanıcı yazarken anlık doğrulama için uygundur (.NET'teki `int.TryParse` kalıbı).
 
 **Sunumda nasıl gösterilir:**
-1. Talebi önce "İşlemde", sonra "Tamamlandı" yapın. Ardından tekrar "Beklemede" yapmayı deneyin:
-   **"Tamamlanan bir talebin durumu değiştirilemez."** mesajı görünür (arayüz tamamlandığında doğrulanacak).
-2. Sakini olan bir daireyi silmeyi deneyin: "Bu daireye kayıtlı sakinler olduğu için silinemez. …"
-3. Aynı daire numarasını ("a-1" küçük harfle bile) ikinci kez eklemeyi deneyin: "Daire zaten kayıtlı: A-1."
+1. `dotnet run --project src/ApartmentManagement.DemoConsole -- --db ./demo.db demo` komutunu çalıştırın (Linux'ta doğrulandı). Senaryo talebi önce
+   "İşlemde", sonra "Tamamlandı" yapar, ardından "Beklemede" yapmayı dener:
+   **"Reddedildi [InvalidStatusTransitionException]: Tamamlanan bir talebin durumu değiştirilemez."**
+   Aynı senaryo sakini olan daireyi silmeyi ("Bu daireye kayıtlı sakinler olduğu için silinemez. …")
+   ve aynı numaralı ikinci daireyi ("Daire zaten kayıtlı: DEMO-15.") da dener.
+2. Desktop'ta aynı denemeler "Uyarı" kutusunda görünür (Desktop — DOĞRULANMADI).
+3. Aynı daire numarası küçük harfle ("a-1") girilse bile reddedilir: numara önce büyük harfe çevrilir.
 4. Testler:
    - `tests/ApartmentManagement.Domain.Tests/Entities/MaintenanceRequestTests.cs` → `ChangeStatus_FromCompleted_HasTurkishMessage`, `ChangeStatus_PendingToCompleted_HasDescriptiveTurkishMessage`, `ChangeStatus_ForbiddenTransition_ThrowsAndKeepsStatus`
    - `tests/ApartmentManagement.Application.Tests/Services/MaintenanceRequestServiceTests.cs` → `ChangeStatusAsync_FromCompleted_ThrowsInvalidStatusTransition`
@@ -724,9 +754,13 @@ public sealed class PhoneNumber : IEquatable<PhoneNumber>
 ```
 
 **Sunumda nasıl gösterilir:**
-1. Sakin formuna (tamamlandığında doğrulanacak) telefonu "+90 (555) 000-00-01" olarak girin.
-   Listede "0555 000 00 01" (`FormatForDisplay()`) görünür, veritabanında `05550000001` saklanır.
-2. "12345" girin: "Geçerli bir telefon numarası giriniz (örn. 0532 123 45 67)." mesajı görünür.
+1. `dotnet run --project src/ApartmentManagement.DemoConsole -- --db ./demo.db demo` (Linux'ta doğrulandı): 2. adımda sakin "+90 555 000 99 99" ile eklenir
+   ve "Tel=0555 000 99 99 (telefon normalize edildi)" yazılır. 3. adımda "12345" denenir:
+   "Reddedildi [DomainValidationException]: Geçerli bir telefon numarası giriniz (örn. 0532 123 45 67)."
+2. Desktop sakin formunda aynı davranış (Desktop — DOĞRULANMADI). Veritabanında telefonlar
+   11 hane olarak saklanır; örnek verilerde `05550000001` gibi
+   (`sqlite3 ./demo.db "SELECT FirstName, PhoneNumber FROM People LIMIT 3"`). Demo senaryosu kendi
+   sakinini sonunda sildiği için onun numarası veritabanında kalmaz.
 3. Testler:
    - `tests/ApartmentManagement.Domain.Tests/ValueObjects/PhoneNumberTests.cs` → `Create_WithValidInput_Normalizes`, `Create_WithInvalidInput_ThrowsWithTurkishMessage`, `Equality_IsByValue`, `FormatForDisplay_GroupsDigits`, `TryCreate_ReturnsResultWithoutThrowing`
    - `tests/ApartmentManagement.Infrastructure.Tests/Persistence/MappingTests.cs` → `PhoneNumber_IsStoredNormalized_AndRoundTripsAsValueObject`
@@ -750,8 +784,12 @@ public sealed class PhoneNumber : IEquatable<PhoneNumber>
   - `AddApplication()` → `src/ApartmentManagement.Application/DependencyInjection.cs` (servisler, **Scoped**)
   - `AddInfrastructure(connectionString)` → `src/ApartmentManagement.Infrastructure/DependencyInjection.cs` (DbContext, depolar, UnitOfWork, DatabaseInitializer; **Scoped**)
   - `AddAiClassification(options)` → `src/ApartmentManagement.AI/DependencyInjection.cs` (ML.NET servisi, **Singleton**: model bir kez yüklenir)
-- Bileşim kökü (composition root): `src/ApartmentManagement.Desktop/Program.cs` ve
-  `src/ApartmentManagement.DemoConsole/Program.cs` **(tamamlandığında doğrulanacak; şu an şablon hâlinde)**
+- Bileşim kökü (composition root): `src/ApartmentManagement.Desktop/Program.cs` (`BuildServices`) ve
+  `src/ApartmentManagement.DemoConsole/CompositionRoot.cs` (`Build`). İkisi de
+  `AddApplication()`, `AddInfrastructure(connectionString)`, `AddAiClassification(aiOptions)` çağırır ve
+  `ValidateScopes = true` ile sağlayıcı (provider) oluşturur.
+- Kapsam başına işlem: `ServiceRunner` (Desktop: `Common/ServiceRunner.cs`, DemoConsole: `ServiceRunner.cs`)
+  her kullanıcı işlemi için yeni bir DI kapsamı açar.
 
 **Kod (`MaintenanceRequestService` yapıcısı):**
 
@@ -814,9 +852,9 @@ ve ekran kodu birbirine karışmaz.
 |---|---|---|---|
 | Domain | `src/ApartmentManagement.Domain` | Varlıklar, iş kuralları, istisnalar, depo arayüzleri | `.csproj` dosyasında **hiç** paket/proje referansı yok: EF Core'u bilmez |
 | Application | `src/ApartmentManagement.Application` | Kullanım senaryoları (servisler), DTO'lar, doğrulayıcılar, eşlemeler | Yalnızca Domain'e ve `Microsoft.Extensions.DependencyInjection.Abstractions` paketine referans verir |
-| Infrastructure | `src/ApartmentManagement.Infrastructure` | EF Core + SQLite, depolar, UnitOfWork, migration, seed | Domain arayüzlerini uygular |
+| Infrastructure | `src/ApartmentManagement.Infrastructure` | EF Core + SQLite, depolar, UnitOfWork, migration, seed | Yalnızca Domain'e proje referansı verir; Domain arayüzlerini uygular |
 | AI | `src/ApartmentManagement.AI` | ML.NET ile kategori/öncelik önerisi | `IRequestClassificationService` arayüzünü uygular |
-| Desktop / DemoConsole | `src/ApartmentManagement.Desktop`, `src/ApartmentManagement.DemoConsole` | Ekran / komut satırı, bileşim kökü | (yapım aşamasında) |
+| Desktop / DemoConsole | `src/ApartmentManagement.Desktop`, `src/ApartmentManagement.DemoConsole` | Ekran / komut satırı, bileşim kökü | Formlarda/komutlarda yalnızca `I*Service` çağrıları var; DemoConsole Linux'ta doğrulandı, Desktop yalnızca derlendi |
 
 **Sınıf düzeyinde ayrım örnekleri:**
 - **Kalıcılık bilgisi (persistence ignorance):** Varlıklarda `[Table]`, `[MaxLength]` gibi EF
@@ -832,8 +870,9 @@ ve ekran kodu birbirine karışmaz.
 **Sunumda nasıl gösterilir:**
 1. `src/ApartmentManagement.Domain/ApartmentManagement.Domain.csproj` dosyasını açın. Referans
    olmadığını gösterin. "Domain hiçbir şeye bağlı değil, o yüzden en kolay test edilen katman."
-2. Aynı servislerin hem WinForms hem DemoConsole tarafından kullanıldığını anlatın
-   (DemoConsole tamamlandığında doğrulanacak).
+2. Aynı servislerin hem WinForms hem DemoConsole tarafından kullanıldığını anlatın:
+   `src/ApartmentManagement.Desktop/Program.cs` ve `src/ApartmentManagement.DemoConsole/CompositionRoot.cs`
+   aynı üç kayıt metodunu çağırır.
 3. Testler: Domain testleri (`tests/ApartmentManagement.Domain.Tests`) veritabanı olmadan,
    Application testleri sahte depolarla, Infrastructure testleri gerçek bellek içi SQLite ile çalışır.
    Her katman kendi başına test edilebilir.

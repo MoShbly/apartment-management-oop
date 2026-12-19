@@ -255,8 +255,9 @@ biçiminde) yazar ve `DateTimeKind` bilgisi kaybolur. `AppDbContext.ConfigureCon
 - Yazarken: yerel saat UTC'ye çevrilir.
 - Okurken: değer `DateTimeKind.Utc` olarak işaretlenir.
 - Domain zaten `DateTime.UtcNow` kullanır (`BaseEntity`, `MaintenanceRequest.Touch`).
-- Ekranda gösterirken yerel saate çevirmek arayüzün işidir (`ToLocalTime()`). CSV dışa aktarımı
-  sütun başlığında "(UTC)" yazar (`ReportService`).
+- Ekranda gösterirken yerel saate çevirmek arayüzün işidir: Desktop'ta `GridStyler`, DemoConsole'da
+  `ConsoleOutput.Date` yerel saate çevirir. CSV dışa aktarımı UTC yazar ve sütun başlığında "(UTC)" belirtir
+  (`ReportService`). CSV ayırıcısı `;`, dosya UTF-8 BOM'ludur (Türkçe Excel uyumu).
 
 Testler: `tests/ApartmentManagement.Infrastructure.Tests/Persistence/MappingTests.cs` →
 `Enums_AreStoredAsReadableStrings`, `PhoneNumber_IsStoredNormalized_AndRoundTripsAsValueObject`,
@@ -305,13 +306,18 @@ Test: `tests/ApartmentManagement.Infrastructure.Tests/DependencyInjectionTests.c
 1. **`MigrateAsync`**: dosya yoksa oluşturur, uygulanmamış migration'ları sırayla uygular ve
    `__EFMigrationsHistory` tablosuna yazar. Güncel bir veritabanında hiçbir şey yapmaz.
 2. **`DbSeeder.SeedAsync`**: örnek verileri ekler. **Idempotent** (tekrar çalıştırmak güvenli):
-   `Apartments` tablosunda en az bir satır varsa hiçbir şey eklemez ve `false` döner. Ekleme tek
+   `Apartments`, `People` veya `MaintenanceRequests` tablolarından **herhangi birinde** satır varsa hiçbir
+   şey eklemez ve `false` döner (QA bulgusu M1 sonrası; testi:
+   `DbSeederTests.SeedAsync_WhenOnlyBuildingManagerRemains_DoesNotReseed`). Ekleme tek
    bir transaction içinde yapılır; yarıda kalırsa veritabanı tutarsız kalmaz.
 3. `seedSampleData: false` verilirse yalnızca boş şema oluşturulur.
 
-`DatabaseInitializer` DI'a **Scoped** olarak kaydedilir (`AddInfrastructure`). Uygulama açılışında
-bileşim kökü (Desktop/DemoConsole `Program.cs`) tarafından çağrılması planlanmıştır
-**(Desktop/DemoConsole tamamlandığında doğrulanacak)**.
+`DatabaseInitializer` DI'a **Scoped** olarak kaydedilir (`AddInfrastructure`). Çağrıldığı yerler:
+- DemoConsole: `init` komutu ve veritabanı kullanan her komuttan önce (`AppCommands.EnsureDatabaseAsync`).
+  **Linux'ta doğrulandı:** boş bir dosyada `init` → "8 daire, 10 sakin, 12 talep"; ikinci `init` →
+  "Örnek veri: eklenmedi (veritabanında zaten kayıt var)".
+- Desktop: `Program.InitializeDatabase` (ana pencere açılmadan önce). Başarısız olursa "Başlatma Hatası"
+  kutusu gösterilir. **(Desktop — DOĞRULANMADI: yalnızca derlendi.)**
 
 Testler: `tests/ApartmentManagement.Infrastructure.Tests/Persistence/MigrationTests.cs` →
 `Migrate_OnEmptyDatabase_AppliesInitialCreateAndCreatesTables`, `DatabaseInitializer_RunTwice_IsIdempotent`,
@@ -433,9 +439,11 @@ Betikte `maxLength` bilgileri görünmez. SQLite `TEXT` sütunlarında uzunluk t
    ```bash
    dotnet run --project src/ApartmentManagement.DemoConsole -- init
    ```
-   **(DemoConsole tamamlandığında doğrulanacak.)** Bu belge yazılırken DemoConsole'un `init`
-   komutu henüz yazılmamıştı.
-   `DatabaseInitializer` şemayı migration ile oluşturur ve örnek verileri ekler.
+   (Linux'ta doğrulandı.) `DatabaseInitializer` şemayı migration ile oluşturur ve örnek verileri ekler.
+   Kısayol: `./scripts/reset-database.sh` (Linux) veya `.\scripts\reset-database.ps1` (Windows) dosyayı
+   onay alarak siler; ardından `init` çalıştırın.
+   Deneme için gerçek veritabanına dokunmadan ayrı bir dosya kullanabilirsiniz:
+   `dotnet run --project src/ApartmentManagement.DemoConsole -- --db ./demo/demo.db init`.
 
 ---
 
@@ -447,7 +455,7 @@ Betikte `maxLength` bilgileri görünmez. SQLite `TEXT` sütunlarında uzunluk t
    dosyaları varsa onları da **birlikte** kopyalayın.
 
 > **`-wal` ve `-shm` nedir?** EF Core yeni SQLite veritabanını **WAL (Write-Ahead Log)** kipinde
-> oluşturur. Son değişiklikler önce `apartment_management.db-wal` dosyasına yazılır, sonra ana
+> oluşturur (doğrulandı: DemoConsole ile oluşturulan dosyada `PRAGMA journal_mode;` → `wal`). Son değişiklikler önce `apartment_management.db-wal` dosyasına yazılır, sonra ana
 > dosyaya aktarılır. `-shm` bunun yardımcı dosyasıdır. Yalnızca `.db` dosyası kopyalanırsa
 > son değişiklikler eksik kalabilir. Uygulama düzgün kapandığında bu dosyalar genellikle
 > kaybolur veya boşalır.
@@ -529,8 +537,9 @@ GROUP BY a.Id ORDER BY a.Floor, a.ApartmentNumber;
    harflerde büyük/küçük harf duyarsızdır ("Ş" ile "ş" eşleşmez). Bu yüzden sakin araması
    (`ResidentRepository.SearchAsync`) ve talep başlık/açıklama araması
    (`MaintenanceRequestRepository.FilterAsync`) kayıtları okuduktan sonra
-   `src/ApartmentManagement.Infrastructure/Search/TextSearch.cs` ile bellekte yapılır
+   `src/ApartmentManagement.Domain/Common/TextSearch.cs` ile bellekte yapılır
    ("sahin" = "Şahin" = "ŞAHİN"). Küçük veri hacminde sorun değildir. Binlerce kayıtta yavaşlar.
+   İletişim rehberi araması (`ContactDirectoryService.SearchAsync`) da aynı sınıfı kullanır.
    (Talep filtresinde kategori/öncelik/durum yine SQL `WHERE` ile veritabanında uygulanır.
    Daire numarası araması büyük harfle saklandığı için veritabanında yapılır.)
 2. **Veritabanındaki sıralama ikili (binary) karşılaştırmadır.** `ORDER BY LastName` Türkçe
@@ -546,10 +555,12 @@ GROUP BY a.Id ORDER BY a.Floor, a.ApartmentNumber;
    uygulama dışından (örn. DB Browser) yazılan veri bu kurallardan geçmez.
 5. **TPH nedeniyle alt sınıf sütunları veritabanında boş bırakılabilir** (`People.ApartmentId`,
    `People.Title`). Bütünlüğü Domain ve EF Core sağlar. Veritabanında `CHECK` kısıtı yoktur.
-6. **Örnek veri, `Apartments` tablosu boşsa yeniden eklenir.** `DbSeeder` yalnızca daire olup
-   olmadığına bakar. Kullanıcı tüm daireleri silerse (önce tüm sakin ve talepleri silmek
-   gerekir), başlangıçta `InitializeAsync()` varsayılan `seedSampleData: true` ile
-   çağrıldığında örnek veriler bir sonraki açılışta geri gelir.
-7. **Kalıcı (hard) silme.** Silinen kayıtlar geri alınamaz. "Çöp kutusu" (soft delete) veya
+6. **Örnek veri yalnızca üç tablo da tamamen boşsa yeniden eklenir.** Arayüzden bina yöneticisi
+   silinemediği için bu pratikte yalnızca veritabanı dosyası silindiğinde veya elle boşaltıldığında olur.
+7. **Elle bozulmuş telefon numarası okuma hatası verir.** `PhoneNumberConverter` okurken
+   `PhoneNumber.Create` çağırır. Veritabanına uygulama dışından geçersiz bir numara yazılırsa o
+   kaydı içeren liste yüklenemez (QA bulgusu L10, bilinçli olarak düzeltilmedi). Çözüm: numarayı
+   DB Browser ile geçerli 11 haneli biçime (`05551234567`) düzeltin.
+8. **Kalıcı (hard) silme.** Silinen kayıtlar geri alınamaz. "Çöp kutusu" (soft delete) veya
    değişiklik geçmişi (audit log) yoktur. `AUTOINCREMENT` nedeniyle silinen Id'ler yeniden kullanılmaz.
-8. **Enum adları değiştirilemez** (bölüm 5.1). Yeniden adlandırma, veri dönüştüren bir migration gerektirir.
+9. **Enum adları değiştirilemez** (bölüm 5.1). Yeniden adlandırma, veri dönüştüren bir migration gerektirir.

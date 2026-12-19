@@ -1,0 +1,230 @@
+# Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
+
+*AI-Assisted Apartment Maintenance and Request Management System*
+
+Nesne Yönelimli Programlama (OOP) dersi dönem projesi. C# / .NET 10 ile yazılmış, katmanlı bir masaüstü
+uygulamasıdır. Uygulama bir apartmanın **dairelerini**, **sakinlerini** ve **arıza/bakım taleplerini**
+yönetir. Talep açıklaması yazıldığında **yerel bir makine öğrenmesi modeli** (ML.NET) talebin kategorisini
+ve önceliğini önerir. Son kararı her zaman kullanıcı verir.
+
+> **Önemli not:** Hocanın ödev föyü (`Donem_Projesi_Foyu.pdf`) projeye eklenmedi. Gereksinimler öğrencinin
+> brief'ine göre uygulandı. Hangi maddenin zorunlu olduğu **DOĞRULANMADI**. Ayrıntı:
+> [docs/REQUIREMENTS_COMPLIANCE.md](docs/REQUIREMENTS_COMPLIANCE.md).
+
+---
+
+## Özellikler
+
+- **Daireler:** ekle, listele, ara, güncelle, sil, durum değiştir (Boş / Dolu / Bakımda). Aynı daire numarası
+  iki kez eklenemez ("a-1" ile "A-1" aynı sayılır).
+- **Sakinler:** ekle, listele, Türkçe karakterden bağımsız arama ("sahin" = "Şahin"), güncelle, sil. Telefon
+  numarası doğrulanır ve normalize edilir ("+90 555 000 99 99" → "0555 000 99 99").
+- **Arıza talepleri:** oluştur, filtrele (kategori / öncelik / durum / metin), güncelle, durum değiştir.
+  Geçerli durum geçişleri: Beklemede → İşlemde → Tamamlandı, ayrıca İptal. Kapanmış talep değiştirilemez.
+- **Yapay zeka önerisi:** açıklamadan kategori (Asansör, Elektrik, Su Tesisatı, Temizlik, Güvenlik, Diğer) ve
+  öncelik (Düşük, Orta, Yüksek) tahmini, güven yüzdesi ve Türkçe açıklama. Düşük güvende uyarı verir.
+  Öneri kabul edilebilir veya değiştirilebilir. Önerilen kategori ve güven değeri kaydedilir.
+- **Gösterge paneli ve rapor:** kategori / öncelik / durum dağılımı, açık yüksek öncelikli talepler,
+  yapay zeka önerisi kabul oranı, CSV dışa aktarma (`;` ayırıcı, UTF-8 BOM, Türkçe Excel uyumlu).
+- **İletişim rehberi:** bina yöneticisi ve sakinler tek listede (çok biçimlilik örneği).
+- **Linux doğrulama konsolu (DemoConsole):** tüm iş mantığı WinForms olmadan, Linux'ta komut satırından
+  çalıştırılabilir.
+
+## Mimari
+
+```mermaid
+graph RL
+    Application --> Domain
+    Infrastructure --> Domain
+    AI --> Application
+    Desktop[Desktop / WinForms] --> Application
+    Desktop --> Infrastructure
+    Desktop --> AI
+    DemoConsole --> Application
+    DemoConsole --> Infrastructure
+    DemoConsole --> AI
+```
+
+| Proje | Görev |
+|---|---|
+| `ApartmentManagement.Domain` | Varlıklar, iş kuralları, istisnalar, depo arayüzleri. Hiçbir pakete bağımlı değildir. |
+| `ApartmentManagement.Application` | Kullanım senaryoları (servisler), DTO'lar, doğrulayıcılar |
+| `ApartmentManagement.Infrastructure` | EF Core + SQLite, depolar, Unit of Work, migration, örnek veri |
+| `ApartmentManagement.AI` | ML.NET sınıflandırıcı, eğitim, Türkçe veri seti |
+| `ApartmentManagement.Desktop` | WinForms arayüzü (yalnızca Windows'ta çalışır) |
+| `ApartmentManagement.DemoConsole` | Linux'ta çalışan komut satırı arayüzü (aynı servisler) |
+
+Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Teknolojiler
+
+| Teknoloji | Sürüm |
+|---|---|
+| .NET SDK / hedef çatı | 10.0.405 / `net10.0`, Desktop: `net10.0-windows` |
+| C# | `LangVersion latest`, Nullable açık |
+| Windows Forms | .NET 10 ile gelen sürüm |
+| Entity Framework Core + SQLite | 10.0.16 |
+| Microsoft.Extensions.DependencyInjection / Configuration.Json | 10.0.16 |
+| ML.NET (`Microsoft.ML`) | 5.0.1 |
+| xUnit / Microsoft.NET.Test.Sdk | 2.9.3 / 17.14.1 |
+| dotnet-ef (yerel araç) | 10.0.16 |
+
+DevExpress **kullanılmadı** (ticari lisans gerekir). Bkz. [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md) bölüm 12.
+
+## OOP kavramları (özet)
+
+| Kavram | Örnek | Dosya |
+|---|---|---|
+| Kapsülleme | `private set`, doğrulayan kurucular, `ChangeStatus` | `src/ApartmentManagement.Domain/Entities/MaintenanceRequest.cs` |
+| Kalıtım | `BaseEntity` → `Person` → `Resident` / `BuildingManager` | `src/ApartmentManagement.Domain/Entities/` |
+| Soyutlama | `abstract Person.GetRoleDescription()`, arayüzler | `src/ApartmentManagement.Domain/Entities/Person.cs` |
+| Çok biçimlilik | `override GetRoleDescription()`, `List<Person>` rehberi | `src/ApartmentManagement.Application/Services/ContactDirectoryService.cs` |
+| Arayüzler | `IRepository<T>`, `IUnitOfWork`, `IRequestClassificationService` | `src/ApartmentManagement.Domain/Interfaces/` |
+| Değer nesnesi | `PhoneNumber` | `src/ApartmentManagement.Domain/ValueObjects/PhoneNumber.cs` |
+| İstisna hiyerarşisi | `DomainException` ve alt sınıfları | `src/ApartmentManagement.Domain/Exceptions/` |
+| Bağımlılık enjeksiyonu | Kurucu ile enjeksiyon, `AddApplication()` vb. | `src/ApartmentManagement.DemoConsole/CompositionRoot.cs` |
+
+Tam eşleme, kod örnekleri ve sunum soruları: [docs/OOP_CONCEPTS.md](docs/OOP_CONCEPTS.md).
+
+## Veritabanı (özet)
+
+SQLite dosyası, EF Core code-first, tek migration (`20261219173040_InitialCreate`). Tablolar: `Apartments`,
+`People` (TPH: `PersonType` = `Resident` / `BuildingManager`), `MaintenanceRequests`. İlişkiler: Daire 1-N
+Sakin, Sakin 1-N Talep, Daire 1-N Talep. Silme kısıtlı (`Restrict`). İlk açılışta uydurma Türkçe örnek
+veri eklenir (8 daire, 10 sakin, 1 yönetici, 12 talep). Ayrıntı: [docs/DATABASE.md](docs/DATABASE.md).
+
+## Yapay zeka akışı
+
+1. Kullanıcı açıklamayı yazar ("15. katta asansör çalışmıyor ve kapısı açılmıyor.").
+2. `MlNetRequestClassificationService` metni normalize eder (Türkçe karakter katlama). Ardından iki ayrı
+   ML.NET modeli çalışır: `FeaturizeText` (kelime + karakter n-gram) + `SdcaMaximumEntropy`.
+3. Sonuç: **Asansör (%99,9)**, öncelik **Yüksek (%95,1)** ve Türkçe bir açıklama (gerçek çıktı).
+4. Kullanıcı kabul eder veya değiştirir. `AiSuggestedCategory`, `AiConfidence` ve `IsAiSuggestionOverridden`
+   kaydedilir.
+
+Model ilk kullanımda pakete gömülü veri setinden (292 elle yazılmış örnek) eğitilir ve diske kaydedilir.
+Ölçülen değerler (ayrılmış %20 test verisi): kategori doğruluğu %87,8, öncelik doğruluğu %63,3. Anahtar
+kelime kuralı yoktur, ücretli API yoktur, internet gerekmez. Ayrıntı ve sınırlamalar:
+[docs/AI_CLASSIFICATION.md](docs/AI_CLASSIFICATION.md).
+
+## Kurulum
+
+Gereken tek şey **.NET 10 SDK**'dır. Ayrıntılı adımlar ve sorun giderme:
+[docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+```bash
+git clone <depo-adresi> ApartmentManagement
+cd ApartmentManagement
+dotnet tool restore
+dotnet restore
+dotnet build
+```
+
+- **Linux:** .NET SDK'yı `dotnet-install.sh` ile kullanıcı klasörüne kurabilirsiniz (sudo gerekmez).
+  Desktop projesi derlenir ama **çalıştırılamaz**. DemoConsole kullanın.
+- **Windows:** Visual Studio 2022 17.14+ veya Visual Studio 2026 (".NET masaüstü geliştirme" iş yükü).
+
+## Çalıştırma
+
+### DemoConsole (Linux ve Windows)
+
+```bash
+dotnet run --project src/ApartmentManagement.DemoConsole -- init        # veritabanı + örnek veri
+dotnet run --project src/ApartmentManagement.DemoConsole -- dashboard
+dotnet run --project src/ApartmentManagement.DemoConsole -- requests --status Beklemede --priority High
+dotnet run --project src/ApartmentManagement.DemoConsole -- classify "Bodrum katta su borusu patladı"
+dotnet run --project src/ApartmentManagement.DemoConsole -- report
+dotnet run --project src/ApartmentManagement.DemoConsole -- export-csv talepler.csv
+dotnet run --project src/ApartmentManagement.DemoConsole -- demo        # uçtan uca senaryo
+dotnet run --project src/ApartmentManagement.DemoConsole -- help
+```
+
+Gerçek veritabanına dokunmadan denemek için `--db` ve `--models` seçeneklerini kullanın:
+
+```bash
+./scripts/run-demo.sh --db ./demo/demo.db --models ./demo/models      # Linux
+.\scripts\run-demo.ps1 --db .\demo\demo.db --models .\demo\models     # Windows (DOĞRULANMADI)
+```
+
+Çıkış kodları: `0` başarılı, `1` iş kuralı hatası, `2` kullanım hatası, `3` beklenmeyen hata.
+
+### Desktop (yalnızca Windows)
+
+```powershell
+dotnet run --project src/ApartmentManagement.Desktop
+```
+
+Visual Studio'da `ApartmentManagement.Desktop` projesini başlangıç projesi yapıp F5'e de basabilirsiniz.
+**Desktop uygulaması henüz hiç çalıştırılmadı (DOĞRULANMADI).** Yalnızca Linux'ta hatasız derlendi.
+
+Varsayılan dosya konumları:
+
+| | Windows | Linux |
+|---|---|---|
+| Veritabanı | `%LOCALAPPDATA%\ApartmentManagement\apartment_management.db` | `~/.local/share/ApartmentManagement/apartment_management.db` |
+| ML modelleri | `%LOCALAPPDATA%\ApartmentManagement\MLModels\` | `~/.local/share/ApartmentManagement/MLModels/` |
+
+## Test
+
+```bash
+./scripts/build-and-test.sh          # restore + tool restore + build + test (Linux)
+dotnet test                           # yalnızca testler
+dotnet test tests/ApartmentManagement.Domain.Tests --filter "FullyQualifiedName~PolymorphismTests"
+```
+
+Son çalıştırma (2026-12-19, Linux): **379 test geçti, 0 başarısız**. Dağılım: Domain 119, Application 87,
+Infrastructure 81, AI 92. Ayrıntı: [docs/TESTING.md](docs/TESTING.md).
+
+## Ekran Görüntüleri
+
+> Henüz ekran görüntüsü yok: Desktop uygulaması Windows'ta çalıştırılınca eklenecek
+> (bkz. [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md)).
+
+| Ekran | Görüntü |
+|---|---|
+| Gösterge Paneli | *(eklenecek: `docs/images/dashboard.png`)* |
+| Daireler | *(eklenecek: `docs/images/apartments.png`)* |
+| Sakinler | *(eklenecek: `docs/images/residents.png`)* |
+| Arıza Talebi + "AI ile Öner" | *(eklenecek: `docs/images/request-ai.png`)* |
+| Raporlar | *(eklenecek: `docs/images/reports.png`)* |
+| DemoConsole `demo` | *(eklenecek: `docs/images/democonsole.png`)* |
+
+## Belgeler
+
+| Belge | İçerik |
+|---|---|
+| [docs/REQUIREMENTS_COMPLIANCE.md](docs/REQUIREMENTS_COMPLIANCE.md) | Gereksinim uyum tablosu |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Katmanlar, bağımlılık kuralları, mimari kararlar |
+| [docs/OOP_CONCEPTS.md](docs/OOP_CONCEPTS.md) | OOP kavramı → sınıf/dosya eşlemesi, sunum soruları |
+| [docs/DATABASE.md](docs/DATABASE.md) | Şema, ilişkiler, migration, yedekleme |
+| [docs/AI_CLASSIFICATION.md](docs/AI_CLASSIFICATION.md) | Algoritma, veri seti, metrikler, örnek tahminler |
+| [docs/TESTING.md](docs/TESTING.md) | Test stratejisi ve çalıştırma |
+| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Kurulum ve sorun giderme |
+| [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | 10–15 dakikalık sunum senaryosu |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Tamamlanma kontrol listesi, kalan işler |
+| [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md) | Arayüz devir belgesi |
+| [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md) | Arayüz geliştiricisi için görev listesi |
+| [docs/QA_REPORT.md](docs/QA_REPORT.md) | Kalite ve güvenlik incelemesi |
+
+## Geliştirme devri
+
+Arayüz çalışması **Bassam**'a devredilecek. Başlangıç noktaları:
+
+- [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md): ekranlar, DTO'lar, servis çağrıları, kapsam kuralı, hata deseni
+- [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md): somut görev listesi (Windows smoke testi önce)
+
+## Proje durumu
+
+- Domain, Application, Infrastructure, AI ve DemoConsole: **tamamlandı ve test edildi** (Linux).
+- Desktop (WinForms): **kod tamamlandı ve derlendi; çalıştırılmadı** (Windows gerekli).
+- DevExpress, GitHub'a push, ekran görüntüleri ve sunum slaytları: **yapılmadı**.
+
+Ayrıntı: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+## Lisans
+
+[MIT](LICENSE). Telif satırı `Copyright (c) 2026 Apartman Yönetim Sistemi Proje Ekibi` olarak yazıldı.
+Öğrenci kendi adını yazmak isterse `LICENSE` dosyasındaki bu satırı değiştirebilir. Dersin lisans konusunda
+bir kuralı varsa ona uyulmalıdır.
+
+Örnek verilerdeki tüm kişi adları, telefonlar ve e-postalar **uydurmadır**.
