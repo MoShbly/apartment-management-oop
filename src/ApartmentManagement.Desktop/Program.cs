@@ -6,6 +6,6 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form { Text = "Apartman Arıza ve Talep Takip Sistemi" });
+        System.Windows.Forms.Application.Run(new Form { Text = "Apartman Arıza ve Talep Takip Sistemi" });
     }
 }
