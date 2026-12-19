@@ -1,135 +1,179 @@
-# Gereksinim Uyumluluk Matrisi (Requirements Compliance)
+# Gereksinim Uyumluluk Raporu — Dönem Projesi Föyüne Göre
 
 **Proje:** Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
-(AI-Assisted Apartment Maintenance and Request Management System)
-**Ders:** Nesne Yönelimli Programlama (OOP) — Dönem Projesi
-**Son güncelleme:** 2026-12-20 (ikinci denetim)
+**Ders:** Nesne Tabanlı Programlama (2. Sınıf) — Dönem Projesi
+**Denetim tarihi:** 2026-12-20 (üçüncü denetim — ilk kez hocanın föyüne göre)
+**Denetlenen sürüm:** dal `feat/apartment-management-oop-mvp`, commit `bd50074`
+
+> **Kaynak:** Hocanın föyünün metni (*"Nesne Tabanlı Programlama · Dönem Projesi Föyü"*, 4 sayfa) öğrenci tarafından
+> metin olarak iletildi. `Donem_Projesi_Foyu.pdf` dosyası bu denetim sırasında depoda **henüz yoktu**; bu nedenle
+> sayfa düzeni ve özellikle **rubrik tablosu** (metin kopyalamada sütunları karışmış) PDF'in kendisiyle
+> **yeniden teyit edilmelidir.** Aşağıdaki her madde föy metnindeki ifadeye dayanır.
 
 ---
 
-> ## ⚠️ ÖNEMLİ SINIRLAMA: Hocanın proje föyü bulunamadı
->
-> Hocanın resmi ödev belgesi **`Donem_Projesi_Foyu.pdf` çalışma alanında bulunamadı.**
-> Bu nedenle bu belgedeki **tüm gereksinimler GEÇİCİDİR (provisional)**. Gereksinimler öğrencinin
-> verdiği proje tanımından (brief) alınmıştır; **hiçbiri hocanın belgesine göre doğrulanmamıştır.**
->
-> "Zorunlu mu?" sütunundaki hiçbir değer hocanın belgesiyle teyit edilmemiştir. Bir satırın
-> "Tamamlandı" olması, yalnızca **bizim yorumumuzdaki** gereksinimin karşılandığını gösterir;
-> hocanın beklentisini karşıladığı anlamına gelmez.
->
-> ### Öğrencinin yapması gerekenler
-> 1. `Donem_Projesi_Foyu.pdf` dosyasını depo köküne (`docs/` klasörüne de olabilir) koyun
->    **veya** geliştiriciye doğrudan iletin.
-> 2. Bu belgenin yeniden denetlenmesini (re-audit) isteyin: her satır PDF'teki madde ile
->    karşılaştırılacak, "Zorunlu mu?" sütunu PDF'e göre güncellenecek, eksik maddeler eklenecektir.
-> 3. Aşağıdaki **"Hocaya sorulacak sorular"** bölümündeki soruları hocaya iletin
->    (özellikle Windows Forms / DevExpress ve raporlama formatı).
-> 4. PDF gelene kadar bu belgeye dayanarak "hocanın tüm şartları karşılandı" **denmemelidir**.
+## 1. Kısa sonuç
+
+**Proje, föyün zorunlu şartlarını henüz KARŞILAMIYOR.** İş mantığı, veritabanı, yapay zeka ve OOP tarafı güçlü ve
+kanıtlı; ancak dört zorunlu kalem eksik:
+
+1. **DevExpress arayüzü (zorunlu, §2.2)** — projede hiç DevExpress yok. Föy açıkça *"Standart Windows Forms kontrolleri
+   tek başına yeterli sayılmaz"* diyor. **En kritik eksik.**
+2. **GitHub reposu (zorunlu, §2.4, §6.1)** — repo henüz oluşturulmadı; commit geçmişi tek günde oluştu (bkz. §6).
+3. **Yazılı rapor (§6.2)** — föyün istediği formatta rapor yok (belgeler `docs/` altında var ama rapor değil).
+4. **Canlı demo (§6.3)** — uygulama Windows'ta hiç çalıştırılmadı; DevExpress olmadan demo föye uymaz.
+
+Ayrıca **§8 (Kurallar ve Akademik Dürüstlük)** ile ilgili önemli noktalar var; bkz. §6.
 
 ---
 
-## Denetim kaydı (Audit log)
+## 2. Madde madde uyumluluk matrisi
 
-### 2026-12-20 — İkinci denetim: PDF hâlâ yok (ENGEL / BLOCKER)
+Durum değerleri: **✅ Karşılanıyor (kanıtlı)** · **🟡 Kısmen** · **❌ Eksik** · **⚠️ Risk / dikkat** · **❔ Doğrulanmadı**
 
-- **Arama:** Çalışma alanı (`/var/home/cybrex/bessamodev`) ve kullanıcı klasörü dosya **adına göre** tekrar tarandı
-  (`Donem_Projesi*`, `*dönem*projesi*`, `*proje*föy*` vb.). `Donem_Projesi_Foyu.pdf` **bulunamadı**.
-  Kişisel belgeler açılmadı; yalnızca dosya adları karşılaştırıldı.
-- **Sonuç:** Hocanın zorunlu gereksinimleri **hâlâ doğrulanamıyor.** Aşağıdaki matristeki "Tamamlandı" değerleri
-  yalnızca öğrencinin brief'ine göre geçerlidir.
-- **DevExpress zorunlu mu?** → **DOĞRULANAMADI.** PDF olmadan bilinemez. Projede DevExpress yok (lisans + özel NuGet
-  beslemesi gerekir). Zorunluysa geçiş planı: `docs/FINAL_HANDOFF.md` §6.
-- **Raporlama şartı nedir?** → **DOĞRULANAMADI.** Mevcut: ekranda özet raporlar (`ReportsView`) + CSV dışa aktarma
-  (`IReportService.ExportRequestsCsvAsync`, `src/ApartmentManagement.Application/Services/ReportService.cs`).
-  PDF/Excel/grafikli rapor veya DevExpress XtraReports isteniyorsa **eksik**tir.
-- **Bu denetimde yeniden doğrulananlar (kanıt):** `dotnet build --no-incremental` → 0 uyarı, 0 hata;
-  `dotnet test` → 379/379 geçti (Domain 119, Application 87, Infrastructure 81, AI 92);
-  `scripts/run-demo.sh --db <geçici> --models <geçici>` → çıkış kodu 0; proje referansları katman kurallarına uygun.
+### §Künye ve §2 — Teknik Gereksinimler
 
-### Eksik veya doğrulanamayan gereksinimler (PDF gelene kadar)
+| # | Föy maddesi | Zorunlu? | Mevcut uygulama ve kanıt | Durum | Gerekli değişiklik |
+|---|---|---|---|---|---|
+| 1 | Proje türü: **bireysel** (künye, §1, §8) | Evet | Proje tek depoda; ancak plan bir başka geliştiricinin (Bassam) arayüzü geliştirmesini içeriyor ve kodun büyük bölümü yapay zeka ajanlarıyla üretildi | ⚠️ | §6'ya bakın; hocaya danışılmalı ve raporda belirtilmeli |
+| 2 | Geliştirme ortamı: **Visual Studio 2026 & C#** (künye, §2.1) | Evet | C# / .NET 10 (`Directory.Build.props`, tüm `*.csproj`). Proje Linux'ta .NET SDK 10.0.405 ile geliştirildi; **Visual Studio 2026'da hiç açılmadı** | 🟡 | Çözümü VS 2026'da açıp derle/çalıştır; belgelerde "VS 2022 17.14+" yerine **VS 2026** yaz |
+| 3 | **Masaüstü (Windows Forms)** uygulaması (§2.1) | Evet ("beklenir") | `src/ApartmentManagement.Desktop` — `net10.0-windows`, `UseWindowsForms`; 6 ekran + 4 form; Linux'ta 0 uyarıyla derleniyor | 🟡 | Windows'ta çalıştırılmadı → çalıştırıp test et |
+| 4 | **DevExpress bileşenleri** (GridControl, form kontrolleri, rapor araçları); standart WinForms tek başına yeterli değil (§2.2) | **Evet (zorunlu)** | Yok. Arayüz standart `DataGridView`, `Button`, `TextBox`, `ComboBox` kullanıyor | ❌ | DevExpress WinForms ekle (deneme veya lisans): `GridControl`, `XtraForm`, `TextEdit`/`LookUpEdit`, `SimpleButton`, gezinme için `AccordionControl`, rapor için `XtraReport`. Plan: `docs/FINAL_HANDOFF.md` §6. Paketler nuget.org'da mevcut (ör. `DevExpress.Win.Grid` 26.2.3 — 2026-12-20'de doğrulandı) |
+| 5 | DevExpress 30 günlük deneme süresi / filigran uyarısı (§2.2) | Planlama | — | ⚠️ | Denemeyi teslime yakın başlat; filigranlı ekran görüntüsü ve dışa aktarım olmaması için takvimi planla |
+| 6 | **Veritabanı kullanılmalı, Access hariç** (§2.3) | Evet | SQLite (föyde izinli seçenek 4) — `src/ApartmentManagement.Infrastructure/Persistence/Context/AppDbContext.cs` | ✅ | — |
+| 7 | Bağlantı: ADO.NET veya **EF Core (önerilir)** (§2.3) | Evet | EF Core 10.0.16, code-first migration `Persistence/Migrations/20261219173040_InitialCreate.cs`; 81 Infrastructure testi gerçek SQLite üzerinde | ✅ | — |
+| 8 | **GitHub hesabı** (§2.4-1) | Evet | Hesap var (`gh auth status`: giriş yapılmış) | ✅ | Repo, projeyi teslim eden öğrencinin hesabında olmalı (§6) |
+| 9 | **GitHub reposunda geliştirme**; repo herkese açık veya hocaya erişim verilmiş (§2.4-2) | Evet | Uzak depo yok; hiçbir şey push edilmedi | ❌ | Repo oluştur; özel ise hocayı ortak çalışan (collaborator) olarak ekle |
+| 10 | **Düzenli ve anlamlı commit geçmişi; tek seferde yükleme değil, süreç içinde gelişme** (§2.4-3) | Evet | 11 anlamlı commit, ama hepsi **2026-12-19 20:17 – 2026-12-20 00:31** arasında (≈4 saat) | ⚠️ | Kalan iş (DevExpress, rapor, testler) gerçek, düzenli commit'lerle yapılmalı. **Tarihleri geriye almak veya sahte geçmiş üretmek yapılmamalı** (§8 ile çelişir) |
+| 11 | **Açıklayıcı README** (tanıtım, çalıştırma adımları, teknolojiler) (§2.4-4, §6.1) | Evet | `README.md`: Özellikler, Mimari, Teknolojiler, Kurulum, Çalıştırma, Test bölümleri var | 🟡 | DevExpress eklendikten sonra Teknolojiler/Kurulum güncellenmeli; ekran görüntüleri eklenmeli |
+| 12 | **API anahtarı, bağlantı dizesi, parola repoya yüklenmemeli; .gitignore ile hariç tut** (§2.4, §8) | Evet | Anahtar yok (yerel ML.NET; ücretli API yok). `appsettings.json` içinde bağlantı dizesi **boş**; `.gitignore` `*.db`, `.env`, `appsettings.*.local.json`, model zip'lerini hariç tutuyor; QA taraması (`docs/QA_REPORT.md`) git geçmişinde sır bulmadı | ✅ | DevExpress besleme anahtarı/lisans dosyası eklenirse **asla** commit edilmemeli |
+| 13 | **Yapay zeka desteği zorunlu** (§2.5) — ML.NET örnek olarak listelenmiş | **Evet** | ML.NET 5.0.1 yerel sınıflandırma: `src/ApartmentManagement.AI/Classification/MlNetRequestClassificationService.cs`; kategori doğruluğu 0.878, öncelik 0.633 (ayrılmış test kümesi); 92 AI testi | ✅ | İsteğe bağlı: DevExpress AI bileşenleri de değerlendirilebilir (zorunlu değil) |
 
-| # | Konu | Durum | Not |
+### §3 — Nesne Tabanlı Programlama Beklentileri
+
+| # | Beklenti | Kanıt (dosya) | Durum |
 |---|---|---|---|
-| 1 | Hocanın föyündeki tüm zorunlu maddeler | **DOĞRULANAMADI** | PDF yok — en yüksek öncelikli engel. |
-| 2 | DevExpress kullanımı | **Yapılmadı / zorunluluğu bilinmiyor** | Lisans gerekir; plan `docs/FINAL_HANDOFF.md` §6. |
-| 3 | Windows Forms uygulamasının çalıştırılması | **DOĞRULANMADI** | Linux'ta derlendi, hiç çalıştırılmadı. Windows'ta test gerekli. |
-| 4 | Rapor formatı (PDF/Excel/grafik) | **DOĞRULANAMADI** | Şu an ekran + CSV. |
-| 5 | Sunum (slayt/video) | **Yapılmadı** | Yalnızca `docs/DEMO_GUIDE.md` senaryosu var. |
-| 6 | GitHub deposu | **Yapılmadı (bilinçli)** | Onay bekliyor; komutlar `docs/FINAL_HANDOFF.md` §7. |
-| 7 | Ekran görüntüleri | **Yapılmadı** | Windows'ta uygulama çalıştırılınca eklenecek. |
-| 8 | Giriş/rol sistemi (login) | **Yapılmadı** | Brief'te yok; föyde isteniyorsa eksik. |
+| 14 | Sınıflar ve nesneler; anlamlı sınıf tasarımı | `src/ApartmentManagement.Domain/Entities/*` (Apartment, Resident, BuildingManager, MaintenanceRequest) | ✅ |
+| 15 | Kapsülleme (property, erişim belirleyici, doğrulama) | private set + doğrulayan yapıcılar/metotlar: `Entities/MaintenanceRequest.cs`, `Entities/Apartment.cs`, `ValueObjects/PhoneNumber.cs`, `Common/Guard.cs` | ✅ |
+| 16 | Kalıtım ve/veya çok biçimlilik | `BaseEntity → Person → Resident / BuildingManager`; `GetRoleDescription()` override; `DomainException` hiyerarşisi; Desktop'ta `ViewBase.RefreshDataAsync()` override | ✅ |
+| 17 | Arayüzler ve/veya soyut sınıflar | `Domain/Interfaces/*` (IRepository<T>, IUnitOfWork…), `Application/Interfaces/*` (6 servis + IRequestClassificationService); soyut `BaseEntity`, `Person`, `Repository<T>` | ✅ |
+| 18 | Koleksiyonlar (List, Dictionary) ve **generic** yapılar | `Dictionary<RequestStatus, RequestStatus[]>` (`MaintenanceRequest.cs`), `IRepository<T>` / `Repository<T>`, LINQ `GroupBy` (`Application/Services/ReportService.cs`) | ✅ |
+| 19 | İstisna yönetimi (try/catch) | `DomainException` hiyerarşisi; `Infrastructure/Repositories/UnitOfWork.cs` DbUpdateException çevirisi; Desktop `Common/UiOperation.cs` + `UiErrorHandler.cs`; DemoConsole `Program.cs` | ✅ (UI kısmı Windows'ta test edilmedi) |
+| 20 | Katmanlı yapı (arayüz — iş mantığı — veri erişimi) — tavsiye | Domain / Application / Infrastructure / AI / Desktop projeleri; referanslar katman kurallarına uygun (2026-12-20 kontrol) | ✅ |
+
+Ayrıntılı eşleme ve sunum örnekleri: `docs/OOP_CONCEPTS.md`.
+
+### §4 — Konu seçimi
+
+| # | Madde | Durum | Not |
+|---|---|---|---|
+| 21 | Konu öğrenci tarafından belirlenir; **aynı konu en fazla 3 öğrenci** | ❔ | "Apartman arıza/talep takibi" konusunun sınıf listesine kaydedildiğini ve kotanın dolmadığını öğrenci teyit etmeli |
+| 22 | Konu teknik gereksinimleri karşılayacak kadar kapsamlı | ✅ | 3 ilişkili tablo, CRUD, AI, raporlama |
+
+### §5 — Beklenen Asgari Kapsam
+
+| # | Madde | Zorunlu? | Kanıt | Durum | Gerekli değişiklik |
+|---|---|---|---|---|---|
+| 23 | Veritabanında **CRUD** (ekle/listele/güncelle/sil) | Evet | Servisler: `ApartmentService`, `ResidentService`, `MaintenanceRequestService`; 87 Application + 81 Infrastructure testi; DemoConsole `demo` senaryosu Linux'ta çalıştı | 🟡 | Servis/veri katmanı ✅; **arayüzden CRUD Windows'ta test edilmedi** |
+| 24 | **Birden fazla ilişkili tablo**, düşünülmüş tasarım | Evet | `Apartments`, `People` (TPH: Resident/BuildingManager), `MaintenanceRequests`; FK'ler Restrict; benzersiz indeks — `docs/DATABASE.md` | ✅ | — |
+| 25 | **DevExpress bileşenleriyle** düzenli ve kullanışlı arayüz | Evet | Arayüz var ama standart WinForms | ❌ | Madde 4 ile aynı |
+| 26 | **Girdi doğrulama** ve anlamlı hata/uyarı mesajları | Evet | Domain + `Application/Validators/*`; Türkçe güvenli mesajlar; UI `MessageBox` ile gösteriyor | 🟡 | Alan yanında doğrulama (DevExpress `DXErrorProvider` / `ErrorProvider`) ve Windows'ta test |
+| 27 | (Opsiyonel) Raporlama veya dışa aktarma | Hayır | Ekranda özet rapor (`Views/ReportsView`) + CSV (`IReportService.ExportRequestsCsvAsync`) | ✅ | Öneri: DevExpress `XtraReport` ile PDF/Excel (föy "rapor araçları"ndan söz ediyor) |
+| 28 | (Opsiyonel — bonus) Yapay zeka özelliği | — | Madde 13 | ✅ | Not: §2.5 ve rubrik AI'yı **zorunlu** sayıyor; §5 "opsiyonel" diyor — zorunlu kabul edin |
+
+### §6 — Teslim Edilecekler
+
+| # | Teslim | Durum | Gerekli değişiklik |
+|---|---|---|---|
+| 29 | **6.1 GitHub reposu:** çalışan kodun tamamı, anlamlı commit geçmişi, README | ❌ / ⚠️ | Repo oluştur, hocaya erişim ver; commit geçmişi notu (madde 10) |
+| 30 | **6.2 Yazılı rapor** — başlıklar: (1) Kapak: ad-soyad, numara, proje adı · (2) Özet ve amaç · (3) Kullanılan teknolojiler (VS, **DevExpress**, veritabanı, AI) · (4) Veritabanı tasarımı / ER şeması · (5) Sınıf yapısı ve mimari (UML, OOP kavramlarının yeri) · (6) **Ekran görüntüleri** · (7) Karşılaşılan zorluklar ve çözümler · (8) Sonuç, GitHub bağlantısı, kaynaklar | ❌ | Rapor yazılmalı (Word/PDF). Hazır içerik kaynakları: (2) `README.md`; (4) `docs/DATABASE.md` (Mermaid ER); (5) `docs/ARCHITECTURE.md`, `docs/OOP_CONCEPTS.md`; (7) `docs/QA_REPORT.md`. **Eksik:** kapak bilgileri (öğrenci yazar), ekran görüntüleri (Windows + DevExpress sonrası), GitHub bağlantısı, kaynakça, **yapay zeka kullanım beyanı** (§8) |
+| 31 | **6.3 Sunum / canlı demo:** canlı gösterim, kısa teknik anlatım, AI gösterimi | 🟡 | Senaryo hazır (`docs/DEMO_GUIDE.md`), ama canlı demo için uygulamanın Windows'ta DevExpress arayüzüyle çalışması gerekir |
+
+### §7 — Değerlendirme rubriği (tahmini durum)
+
+Föy metnindeki tablo kopyalamada karışmıştır; puanların toplamı 100 olacak şekilde en olası okuma aşağıdadır.
+**PDF ile teyit edilmelidir.**
+
+| Ölçüt | Puan (olası) | Şu anki durum |
+|---|---|---|
+| İşlevsellik ve tamlık (uygulama çalışıyor, özellikler eksiksiz) | 25 | 🟡 Servisler tam ve test edilmiş; arayüz Windows'ta çalıştırılmadı |
+| OOP ilkeleri ve kod kalitesi | 20 | ✅ Güçlü (madde 14–20; 379 test, 0 uyarı) |
+| Veritabanı tasarımı ve entegrasyonu | 15 | ✅ Güçlü |
+| DevExpress arayüz kalitesi | 10 | ❌ DevExpress yok → bu ölçütten puan alınamaz |
+| GitHub kullanımı (commit geçmişi, README) | 10 | ❌ / ⚠️ Repo yok; geçmiş tek gün |
+| Yazılı rapor | 10 | ❌ Yok |
+| Sunum / canlı demo | 10 | 🟡 Senaryo var, demo yapılamaz durumda |
+| Yapay zeka entegrasyonu (zorunlu) | +10 | ✅ ML.NET |
 
 ---
 
-## Durum değerleri (Status legend)
+## 3. Eksikler ve gerekli değişiklikler (öncelik sırasıyla)
 
-| Durum | Anlamı |
-|---|---|
-| **Planlandı** | Mimaride yeri belirlendi, kod henüz yazılmadı. |
-| **Uygulanıyor** | Kod yazılıyor; derleme/test kanıtı henüz yok. |
-| **Kısmen** | Bir bölümü çalışıyor ve kanıtlı; eksik kısım açıkça belirtilmiştir. |
-| **Tamamlandı (kanıt: …)** | Uygulandı **ve** kanıtı var (test adı, komut çıktısı, dosya yolu). Kanıtsız "Tamamlandı" yazılmaz. |
-| **Yapılmadı** | Bilinçli olarak yapılmadı (ör. DevExpress, GitHub push); nedeni satırda yazılıdır. |
-| **DOĞRULANMADI** | Bu ortamda doğrulanamıyor (ör. Linux'ta WinForms çalıştırma) veya hocanın şartı bilinmiyor. |
+| Öncelik | Eksik | Ne yapılmalı | Etkilenen yer |
+|---|---|---|---|
+| 1 — Kritik | DevExpress arayüzü | Windows + VS 2026'da DevExpress WinForms (deneme/lisans) kur; Desktop projesine paketleri ekle; ekranları DevExpress kontrolleriyle yeniden kur (GridControl, XtraForm, LookUpEdit, SimpleButton, AccordionControl); isteğe bağlı XtraReport ve ChartControl | **Yalnız** `src/ApartmentManagement.Desktop/` (Domain/Application/Infrastructure/AI değişmez) |
+| 2 — Kritik | Windows'ta çalıştırma ve test | Uygulamayı VS 2026'da çalıştır; `docs/BASSAM_TASKS.md` §5 el testi listesi | Desktop |
+| 3 — Kritik | GitHub reposu + hoca erişimi | Öğrencinin hesabında repo; hocaya erişim; anlamlı, düzenli commit'lerle devam | Git |
+| 4 — Yüksek | Akademik dürüstlük (bireysellik, AI beyanı) | §6'daki konuları hocayla netleştir; raporda AI kullanımını açıkça yaz | Rapor, süreç |
+| 5 — Yüksek | Yazılı rapor | Föyün 8 başlığıyla rapor; ER şeması, UML/sınıf açıklamaları, ekran görüntüleri, zorluklar, GitHub linki, kaynaklar | Yeni belge (öğrencinin) |
+| 6 — Orta | Alan bazlı doğrulama geri bildirimi | DevExpress `DXErrorProvider` ile alan yanında hata | Desktop |
+| 7 — Orta | Belgelerdeki eski ifadeler | "Föy bulunamadı", "DevExpress isteğe bağlı/ertelendi", "VS 2022 17.14+" ifadeleri güncellenmeli | `README.md`, `docs/FINAL_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/ARCHITECTURE.md` (ADR-003), `docs/UI_HANDOFF.md`, `docs/INSTALLATION.md` |
+| 8 — Düşük | Konu kotası | Konunun sınıf listesinde kayıtlı olduğunu teyit et | — |
 
-"Zorunlu mu?" sütunu için kullanılan ifadeler:
-- **Doğrulanamadı (PDF yok) — brief'te belirtilmiş**: Öğrencinin brief'i bu maddeyi istiyor; hocanın belgesinde olup olmadığı bilinmiyor.
-- **Doğrulanamadı (PDF yok) — brief'te "doğrulanacak" olarak geçiyor**: Brief bu teknolojinin zorunlu olup olmadığını açıkça sorguluyor.
-- **Doğrulanamadı (PDF yok) — mühendislik kararı**: Brief'te zorunlu değil ama kalite için eklendi.
-
----
-
-## Uyumluluk Matrisi
-
-> Durumlar 2026-12-19 tarihli doğrulamaya göredir: `dotnet build` → 0 uyarı / 0 hata;
-> `dotnet test` → 379 test geçti, 0 başarısız (Domain 119, Application 87, Infrastructure 81, AI 92);
-> DemoConsole komutları Linux'ta boş bir veritabanı üzerinde çalıştırıldı (çıkış kodu 0).
-> Ayrıntılar: `docs/TESTING.md`, `docs/PROJECT_STATUS.md`.
-> "Zorunlu mu?" sütunu **hâlâ doğrulanamadı** (PDF yok).
-
-| # | Gereksinim | Zorunlu mu? | Uygulama | Durum |
-|---|---|---|---|---|
-| 1 | **C#** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş (birincil dil) | Tüm katmanlar C# ile; .NET 10 LTS (SDK 10.0.405), `Nullable` ve `ImplicitUsings` açık (`Directory.Build.props`). | Tamamlandı (kanıt: `dotnet build --no-incremental` → 0 uyarı, 0 hata) |
-| 2 | **OOP kavramları** (kapsülleme, kalıtım, çok biçimlilik, soyutlama, arayüzler) | Doğrulanamadı (PDF yok) — brief'te belirtilmiş (dersin ana amacı) | Kapsülleme: private setter'lar, doğrulayan kurucular (`Apartment`, `MaintenanceRequest`). Kalıtım: `BaseEntity` → `Person` → `Resident` / `BuildingManager`. Soyutlama: `abstract BaseEntity`, `abstract Person.GetRoleDescription()`. Çok biçimlilik: `GetRoleDescription()` / `ToString()` override, polimorfik `List<Person>` rehberi. Arayüzler: `IRepository<T>`, `IUnitOfWork`, `I*Service`, `IRequestClassificationService`. Değer nesnesi: `PhoneNumber`. Ayrıntılı eşleme: `docs/OOP_CONCEPTS.md`. | Tamamlandı (kanıt: `docs/OOP_CONCEPTS.md`; `PolymorphismTests`, `PhoneNumberTests`, `DomainExceptionTests` geçiyor) |
-| 3 | **Windows Forms** | Doğrulanamadı (PDF yok) — brief'te "doğrulanacak" olarak geçiyor | `src/ApartmentManagement.Desktop` (`net10.0-windows`, `UseWindowsForms`, `EnableWindowsTargeting`). Ekranlar: Gösterge Paneli, Daireler, Sakinler, Arıza Talepleri ("AI ile Öner"), Raporlar, Rehber. Linux'ta **derlenir** ama **çalıştırılamaz**. | Kısmen — kod yazıldı ve derlendi (0 uyarı); **çalıştırma DOĞRULANMADI** (Windows gerekli) |
-| 4 | **DevExpress** | Doğrulanamadı (PDF yok) — brief'te "doğrulanacak" olarak geçiyor | **Kullanılmadı.** Ticari lisans ve özel NuGet beslemesi gerekiyor; bu ortamda mevcut değil. Geçiş notları: `docs/UI_HANDOFF.md` bölüm 12. Bkz. ADR-003. | Yapılmadı — zorunluysa eksik (DOĞRULANMADI) |
-| 5 | **Veritabanı** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş | SQLite + EF Core 10.0.16 (code-first). Dosya: `apartment_management.db` (`LocalApplicationData/ApartmentManagement/`). Migration: `20261219173040_InitialCreate`. İlişkiler: Daire 1-N Sakin, Sakin 1-N Talep, Daire 1-N Talep (Restrict). Sahte Türkçe tohum verisi. Ayrıntı: `docs/DATABASE.md`. | Tamamlandı (kanıt: `MigrationTests`, `DbSeederTests`, `MappingTests`; DemoConsole `init` → 8 daire, 10 sakin, 12 talep; `PRAGMA integrity_check` = ok, `foreign_key_check` boş) |
-| 6 | **CRUD** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş | Daire, Sakin ve Arıza Talebi için Ekle / Listele / Güncelle / Sil (+ arama, filtreleme, durum değiştirme) — Application servisleri üzerinden. Silme kuralları: sakini veya talebi olan daire, talebi olan sakin silinemez (`BusinessRuleException`). | Tamamlandı — servis katmanında (kanıt: `ApartmentServiceTests`, `ResidentServiceTests`, `MaintenanceRequestServiceTests`, `*RepositoryTests`, DemoConsole `demo`). Desktop ekranlarından CRUD **DOĞRULANMADI** |
-| 7 | **Yapay Zeka** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş ("gerekliyse") | ML.NET 5.0.1 ile **yerel, çevrimdışı** metin sınıflandırma: açıklamadan kategori ve öncelik tahmini (`FeaturizeText` + `SdcaMaximumEntropy`). Türkçe etiketli veri seti (`maintenance_requests_tr.csv`, 292 satır). Kullanıcı öneriyi kabul eder veya değiştirir (override); öneri ve güven değeri kaydedilir. Ücretli API / API anahtarı yok. Ayrıntı: `docs/AI_CLASSIFICATION.md`. | Tamamlandı (kanıt: AI.Tests 92/92; ayrılmış testte kategori MicroAccuracy 0,878, öncelik 0,633; DemoConsole `classify`) — öncelik modeli zayıf, bkz. sınırlamalar |
-| 8 | **Raporlama** | Doğrulanamadı (PDF yok) — brief'te "doğrulanacak" olarak geçiyor | Kategori / öncelik / durum bazında sayılar ve yüzdeler (LINQ `GroupBy`), açık yüksek öncelikli talepler, AI kabul oranı, Gösterge Paneli özeti. Dışa aktarma: CSV (`;` ayırıcı, UTF-8 BOM). **PDF / Excel / grafik yok** (format hocadan teyit edilmeli). | Kısmen (kanıt: `ReportServiceTests`, DemoConsole `report` ve `export-csv`). Desktop `ReportsView` çalıştırılmadı; PDF/Excel/grafik yok |
-| 9 | **Katmanlı mimari** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş ("basit katmanlı mimari") | Domain, Application, Infrastructure, AI, Desktop, DemoConsole projeleri; bağımlılık kuralları `docs/ARCHITECTURE.md`'de. UI'da veritabanı sorgusu ve iş kuralı yok. | Tamamlandı (kanıt: `.csproj` proje referansları; `docs/QA_REPORT.md` §6) |
-| 10 | **Test** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş (otomatik test) | xUnit 2.9.3: `Domain.Tests`, `Application.Tests` (el yazımı sahte nesneler/fakes), `Infrastructure.Tests` (gerçek SQLite in-memory), `AI.Tests`. WinForms arayüz testi yok. Ayrıntı: `docs/TESTING.md`. | Tamamlandı (kanıt: `dotnet test` → 379 geçti, 0 başarısız) — Desktop UI testi yok |
-| 11 | **GitHub** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş | Yerel git deposu, özellik dalı (`feat/apartment-management-oop-mvp`), açıklayıcı commit'ler, `.gitignore`, `LICENSE` (MIT). **Uzak depo (remote) tanımlı değil; push yapılmadı** — öğrencinin kendi hesabıyla yapması gerekir. | Kısmen — yerel commit'ler var; push **Yapılmadı** |
-| 12 | **Dokümantasyon** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş | `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS_COMPLIANCE.md` (bu belge), `docs/OOP_CONCEPTS.md`, `docs/DATABASE.md`, `docs/AI_CLASSIFICATION.md`, `docs/TESTING.md`, `docs/INSTALLATION.md`, `docs/DEMO_GUIDE.md`, `docs/PROJECT_STATUS.md`, `docs/UI_HANDOFF.md`, `docs/BASSAM_TASKS.md`, `docs/QA_REPORT.md`. | Tamamlandı (kanıt: dosyalar depoda) — Mermaid diyagramlarının GitHub'da görüntülenmesi DOĞRULANMADI |
-| 13 | **Sunum** | Doğrulanamadı (PDF yok) — brief'te belirtilmiş | `docs/DEMO_GUIDE.md`: 10–15 dakikalık sunum senaryosu ve olası sorular. Slayt dosyası hazırlanmadı; ekran görüntüleri yok. | Kısmen — senaryo hazır; slayt Yapılmadı; format DOĞRULANMADI |
-| 14 | **Linux'ta doğrulama** (DemoConsole) | Doğrulanamadı (PDF yok) — mühendislik kararı | `src/ApartmentManagement.DemoConsole`: `init`, `dashboard`, `apartments`, `residents`, `requests`, `contacts`, `classify`, `train`, `report`, `export-csv`, `demo`. Bkz. ADR-008. | Tamamlandı (kanıt: komutlar Linux'ta çalıştırıldı, çıkış kodu 0; `demo` art arda iki kez başarılı) |
-| 15 | **Hata yönetimi** (exception handling) | Doğrulanamadı (PDF yok) — brief'te belirtilmiş (OOP kontrol listesi) | `DomainException` hiyerarşisi; `UnitOfWork` veritabanı hatalarını `DatabaseOperationException`'a çevirir; arayüz Türkçe güvenli mesaj gösterir (`UiErrorHandler`, DemoConsole `Program.cs`), beklenmeyen hatalar genel mesaj + günlük. | Tamamlandı (kanıt: `DomainExceptionTests`, `DuplicateApartmentNumber_ThrowsUniqueConstraintError`, DemoConsole `demo` adımları 3, 7–10). Desktop'taki mesaj kutuları DOĞRULANMADI |
+Değiştirilmesi **gerekmeyenler:** veritabanı seçimi (SQLite + EF Core föye uygun), AI yaklaşımı (ML.NET föyde açıkça örnek),
+katmanlı mimari ve OOP yapısı. Mevcut iş mantığı yeniden yazılmamalıdır.
 
 ---
 
-## Hocaya sorulacak sorular (Professor's requirements to confirm)
+## 4. DevExpress ile ilgili teknik notlar
 
-PDF olmadığı için aşağıdaki sorular **hocaya veya ödev föyüne** sorulmalıdır. Cevaplar bu belgeye işlenmelidir.
-
-1. **Windows Forms zorunlu mu?** Yoksa başka bir masaüstü/web arayüzü (WPF, Avalonia, ASP.NET) kabul ediliyor mu?
-2. **DevExpress zorunlu mu, isteğe bağlı mı?** Zorunluysa, üniversite/öğrenci lisansı veya deneme sürümü sağlanıyor mu? (Lisans olmadan projeye eklenemez.)
-3. **Hangi veritabanlarına izin veriliyor?** SQLite kabul edilir mi, yoksa SQL Server / MySQL / PostgreSQL mi bekleniyor? ORM (Entity Framework Core) kullanımı serbest mi, yoksa ADO.NET ile ham SQL mi isteniyor?
-4. **Yapay zeka kısmı nasıl olmalı?** Makine öğrenmesi modeli (eğitim + tahmin) şart mı, yoksa herhangi bir "akıllı" özellik (kural tabanlı, hazır API) yeterli mi? Harici/ücretli API (ör. OpenAI) kullanımı serbest mi yasak mı?
-5. **Raporlama formatı ne olmalı?** Ekranda tablo/grafik yeterli mi, yoksa PDF veya Excel çıktısı mı bekleniyor? Grafik (chart) zorunlu mu?
-6. **Sunum:** Süresi ne kadar? Canlı demo gerekli mi? Slayt formatı ve teslim şekli nedir?
-7. **Kullanıcı girişi / yetkilendirme** (login, roller) bekleniyor mu? (Şu an kapsam dışı.)
-8. **GitHub teslimi:** Depo herkese açık mı olmalı, hocaya erişim mi verilmeli? Commit geçmişi değerlendiriliyor mu?
-9. **Hangi OOP kavramları puanlanıyor?** (ör. arayüz, soyut sınıf, kalıtım, çok biçimlilik, generic, LINQ, olaylar/events, hata yönetimi) — Belirli bir liste var mı?
-10. **Birim testi** zorunlu mu, ek puan mı?
-11. **Grup çalışması:** Ekip üyelerinin katkısının ayrıca belgelenmesi isteniyor mu?
-12. **.NET sürümü** konusunda kısıt var mı? (Laboratuvar bilgisayarlarında .NET 10 SDK kurulu mu?)
+- DevExpress WinForms paketleri **nuget.org** üzerinde yayınlanıyor (2026-12-20 kontrolü: `DevExpress.Win.Grid`,
+  `DevExpress.Win.Design`, `DevExpress.Win.Reporting` — en yeni kararlı sürüm **26.2.3**). Föy de bu yolu belirtiyor.
+- Paketler kurulabilse de **lisans/deneme etkinleştirmesi** (Unified Installer veya lisans anahtarı) gerekir; bu Linux
+  ortamında doğrulanmadı. Lisans anahtarı veya kişisel besleme URL'si **repoya eklenmemelidir.**
+- DevExpress tasarımcısı ve çalıştırma yalnız **Windows + Visual Studio 2026** üzerinde mümkündür.
+- Linux'taki 379 testin etkilenmemesi için DevExpress yalnız Desktop projesine eklenmelidir (test projeleri Desktop'a
+  bağımlı değil).
 
 ---
 
-## Yeniden denetim kontrol listesi (PDF geldiğinde)
+## 5. Git yazar e-postası
 
-- [ ] PDF'in tüm sayfaları okundu.
-- [ ] Her PDF maddesi bu matriste bir satıra karşılık geliyor (eksik madde eklendi).
-- [ ] "Zorunlu mu?" sütunu PDF'e göre güncellendi ("Doğrulanamadı" ifadeleri kaldırıldı).
-- [ ] Zorunlu olup eksik kalan maddeler (ör. DevExpress, PDF rapor) öncelikli görev listesine eklendi.
-- [ ] "Tamamlandı" satırlarının her biri bir kanıt (test adı, komut çıktısı, dosya yolu) içeriyor.
+- **Durum:** Mevcut 11 commit'in tamamında yazar e-postası **kişisel bir Gmail adresi** (`git config user.email`).
+- **Föy açısından:** Repo herkese açık yapılırsa bu adres herkese görünür; özel repo + hoca erişiminde hoca ve ortak
+  çalışanlar görür.
+- **Öneri:** Gelecek commit'ler için GitHub'ın gizli (noreply) adresine geçmek. Mevcut geçmişin yeniden yazılması
+  yalnız ilk push'tan önce ve onayla yapılmalı; tüm commit kimliklerini değiştirir (ayrıntı: `docs/FINAL_HANDOFF.md` §7).
+- **Daha önemli nokta:** Yazar adı/e-postası, projeyi **teslim eden öğrenciyi** doğru yansıtmalıdır (§6). Kimliğin
+  başka birine aitmiş gibi gösterilmesi yapılmamalıdır.
+- **Bu denetimde hiçbir git ayarı değiştirilmedi.**
+
+---
+
+## 6. Föy §8 (Kurallar ve Akademik Dürüstlük) — dikkat gerektiren konular
+
+Föy şunları söylüyor: proje **bireyseldir**; hazır bir projeyi kendi çalışması gibi teslim etmek kabul edilmez;
+commit geçmişi projenin **gerçekten öğrenci tarafından ve süreç içinde** geliştirildiğini yansıtmalıdır; yapay zeka
+araçlarından (kod yardımı dahil) yararlanıldıysa **raporda belirtilmelidir**.
+
+Bu projenin mevcut durumu:
+- Kodun ve belgelerin büyük bölümü **yapay zeka (Claude Code) ajanlarıyla** üretildi. Her commit bunu
+  `Co-Authored-By: Claude …` satırıyla açıkça gösteriyor — bu satırlar **silinmemeli**; şeffaflık föyün istediği şeydir.
+- Plan, arayüzün **başka bir geliştirici (Bassam)** tarafından tamamlanmasını içeriyor. Bireysel projede bunun nasıl
+  değerlendirileceği hocaya sorulmalıdır.
+- Commit geçmişi ≈4 saatte oluştu; föy süreç içinde gelişme bekliyor.
+
+**Öneriler (dürüst yol):**
+1. Hocaya, kod üretiminde yapay zeka kullanımının ve dış yardımın kabul edilebilir ölçüsünü sorun.
+2. Raporda yapay zeka kullanımını açıkça beyan edin (hangi kısımlar, nasıl kullanıldı).
+3. Teslim eden öğrenci kodun tamamını anlayıp sunumda açıklayabilmeli (`docs/OOP_CONCEPTS.md`, `docs/DEMO_GUIDE.md` bunun için hazırlandı).
+4. Kalan işi (DevExpress arayüzü, rapor) öğrencinin kendisi, gerçek ve düzenli commit'lerle yapmalı.
+5. Commit tarihleri geriye alınmamalı, yazar bilgisi başka birine aitmiş gibi değiştirilmemeli, AI satırları silinmemelidir.
+
+---
+
+## 7. Yeniden doğrulama
+
+- PDF dosyası depoya konunca: rubrik tablosu (§7), sayfa sayısı ve madde ifadeleri bu raporla karşılaştırılmalı.
+- Bu denetimde kod değiştirilmedi. Son doğrulanmış durum: `dotnet build --no-incremental` 0 uyarı/0 hata;
+  `dotnet test` 379/379 (2026-12-20).
