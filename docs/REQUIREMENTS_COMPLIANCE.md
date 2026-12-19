@@ -3,7 +3,7 @@
 **Proje:** Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
 (AI-Assisted Apartment Maintenance and Request Management System)
 **Ders:** Nesne Yönelimli Programlama (OOP) — Dönem Projesi
-**Son güncelleme:** 2026-12-19
+**Son güncelleme:** 2026-12-20 (ikinci denetim)
 
 ---
 
@@ -25,6 +25,39 @@
 > 3. Aşağıdaki **"Hocaya sorulacak sorular"** bölümündeki soruları hocaya iletin
 >    (özellikle Windows Forms / DevExpress ve raporlama formatı).
 > 4. PDF gelene kadar bu belgeye dayanarak "hocanın tüm şartları karşılandı" **denmemelidir**.
+
+---
+
+## Denetim kaydı (Audit log)
+
+### 2026-12-20 — İkinci denetim: PDF hâlâ yok (ENGEL / BLOCKER)
+
+- **Arama:** Çalışma alanı (`/var/home/cybrex/bessamodev`) ve kullanıcı klasörü dosya **adına göre** tekrar tarandı
+  (`Donem_Projesi*`, `*dönem*projesi*`, `*proje*föy*` vb.). `Donem_Projesi_Foyu.pdf` **bulunamadı**.
+  Kişisel belgeler açılmadı; yalnızca dosya adları karşılaştırıldı.
+- **Sonuç:** Hocanın zorunlu gereksinimleri **hâlâ doğrulanamıyor.** Aşağıdaki matristeki "Tamamlandı" değerleri
+  yalnızca öğrencinin brief'ine göre geçerlidir.
+- **DevExpress zorunlu mu?** → **DOĞRULANAMADI.** PDF olmadan bilinemez. Projede DevExpress yok (lisans + özel NuGet
+  beslemesi gerekir). Zorunluysa geçiş planı: `docs/FINAL_HANDOFF.md` §6.
+- **Raporlama şartı nedir?** → **DOĞRULANAMADI.** Mevcut: ekranda özet raporlar (`ReportsView`) + CSV dışa aktarma
+  (`IReportService.ExportRequestsCsvAsync`, `src/ApartmentManagement.Application/Services/ReportService.cs`).
+  PDF/Excel/grafikli rapor veya DevExpress XtraReports isteniyorsa **eksik**tir.
+- **Bu denetimde yeniden doğrulananlar (kanıt):** `dotnet build --no-incremental` → 0 uyarı, 0 hata;
+  `dotnet test` → 379/379 geçti (Domain 119, Application 87, Infrastructure 81, AI 92);
+  `scripts/run-demo.sh --db <geçici> --models <geçici>` → çıkış kodu 0; proje referansları katman kurallarına uygun.
+
+### Eksik veya doğrulanamayan gereksinimler (PDF gelene kadar)
+
+| # | Konu | Durum | Not |
+|---|---|---|---|
+| 1 | Hocanın föyündeki tüm zorunlu maddeler | **DOĞRULANAMADI** | PDF yok — en yüksek öncelikli engel. |
+| 2 | DevExpress kullanımı | **Yapılmadı / zorunluluğu bilinmiyor** | Lisans gerekir; plan `docs/FINAL_HANDOFF.md` §6. |
+| 3 | Windows Forms uygulamasının çalıştırılması | **DOĞRULANMADI** | Linux'ta derlendi, hiç çalıştırılmadı. Windows'ta test gerekli. |
+| 4 | Rapor formatı (PDF/Excel/grafik) | **DOĞRULANAMADI** | Şu an ekran + CSV. |
+| 5 | Sunum (slayt/video) | **Yapılmadı** | Yalnızca `docs/DEMO_GUIDE.md` senaryosu var. |
+| 6 | GitHub deposu | **Yapılmadı (bilinçli)** | Onay bekliyor; komutlar `docs/FINAL_HANDOFF.md` §7. |
+| 7 | Ekran görüntüleri | **Yapılmadı** | Windows'ta uygulama çalıştırılınca eklenecek. |
+| 8 | Giriş/rol sistemi (login) | **Yapılmadı** | Brief'te yok; föyde isteniyorsa eksik. |
 
 ---
 

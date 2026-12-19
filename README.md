@@ -202,6 +202,7 @@ Infrastructure 81, AI 92. Ayrıntı: [docs/TESTING.md](docs/TESTING.md).
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Kurulum ve sorun giderme |
 | [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | 10–15 dakikalık sunum senaryosu |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Tamamlanma kontrol listesi, kalan işler |
+| [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md) | **Son devir belgesi: başlangıç noktası** (durum, korunan sözleşmeler, UI görevleri, DevExpress planı, GitHub komutları) |
 | [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md) | Arayüz devir belgesi |
 | [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md) | Arayüz geliştiricisi için görev listesi |
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | Kalite ve güvenlik incelemesi |
@@ -210,6 +211,7 @@ Infrastructure 81, AI 92. Ayrıntı: [docs/TESTING.md](docs/TESTING.md).
 
 Arayüz çalışması **Bassam**'a devredilecek. Başlangıç noktaları:
 
+- [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md): önce bunu okuyun — sıralı UI görevleri ve korunacak sözleşmeler
 - [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md): ekranlar, DTO'lar, servis çağrıları, kapsam kuralı, hata deseni
 - [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md): somut görev listesi (Windows smoke testi önce)
 
