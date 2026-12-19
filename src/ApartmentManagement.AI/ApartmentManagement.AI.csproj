@@ -1,13 +1,28 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\ApartmentManagement.Application\ApartmentManagement.Application.csproj" />
-  </ItemGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <RootNamespace>ApartmentManagement.AI</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ApartmentManagement.Application\ApartmentManagement.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <!-- ML.NET 5.0.1: sözleşmede sabitlenen kararlı sürüm; net10.0 üzerinde Linux'ta eğitim/tahmin doğrulandı. -->
+    <PackageReference Include="Microsoft.ML" Version="5.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Veri seti iki şekilde dağıtılır:
+         1) EmbeddedResource: DLL'in içine gömülür; çalışma dizininden bağımsız olarak her zaman bulunur (varsayılan).
+         2) Çıktı klasörüne kopya: öğrenci/hoca CSV dosyasını açıp inceleyebilsin diye. -->
+    <EmbeddedResource Include="Datasets\maintenance_requests_tr.csv" LogicalName="ApartmentManagement.AI.Datasets.maintenance_requests_tr.csv" />
+    <None Update="Datasets\maintenance_requests_tr.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

@@ -1,0 +1,293 @@
+Description,Category,Priority
+Asansör iki kat arasında kaldı içinde yaşlı bir komşumuz var,Elevator,High
+"Asansörde mahsur kaldık, acil yardım lazım",Elevator,High
+Asansör tamamen çalışmıyor kapısı da açılmıyor,Elevator,High
+Asansor calismiyor kapisi acilmiyor,Elevator,High
+8. katta asansör durdu kapı açılmıyor içeride çocuk var,Elevator,High
+Asansör kapısı açıkken hareket etti çok tehlikeli,Elevator,High
+Asansör aniden sarsıldı ve katlar arasında durdu,Elevator,High
+Asansörün içinde biri kaldı alarm butonu da çalışmıyor,Elevator,High
+Asansör kabininde mahsur kalan var lütfen acil gelin,Elevator,High
+Asansör çalışmıyor yaşlı ve engelli sakinler merdiven kullanamıyor,Elevator,High
+asansör kat arasında kilitlendi,Elevator,High
+Asansör kapısı kapanmadan kalkıyor,Elevator,High
+12. kattaki asansör kapısı açılmıyor asansör hiç çalışmıyor,Elevator,High
+Asansör halatından ses geliyor ve kabin sallanıyor,Elevator,High
+Asansor kat arasinda durdu icerde insanlar var,Elevator,High
+Lift calismiyor kimse inip cikamiyor,Elevator,High
+Asansör kapı sensörü çalışmıyor kapı insanlara çarpıyor,Elevator,High
+"Asansör sabahtan beri çalışmıyor, 10. kattaki hasta komşu aşağı inemiyor",Elevator,High
+Asansör kapısı yarı açık kaldı kabin boşlukta görünüyor,Elevator,High
+asansörde kaldım telefonla yazıyorum kapı açılmıyor,Elevator,High
+Asansör çok gürültülü çalışıyor,Elevator,Medium
+Asansör bazen 3. katta durmuyor,Elevator,Medium
+Asansör çağrı butonu 5. katta çalışmıyor,Elevator,Medium
+Asansör kapısı geç kapanıyor,Elevator,Medium
+Asansör kat hizasında tam durmuyor küçük bir basamak oluşuyor,Elevator,Medium
+Asansör yavaş çalışıyor ve uzun süre bekletiyor,Elevator,Medium
+Asansör ekranı kat numarasını yanlış gösteriyor,Elevator,Medium
+Asansörün iç kapısı takılıyor zorla açılıyor,Elevator,Medium
+asansor arada bir duruyor sonra devam ediyor,Elevator,Medium
+Asansör hareket ederken sarsıntı yapıyor,Elevator,Medium
+Asansörün periyodik bakım tarihi geçmiş kontrol edilmeli,Elevator,Medium
+Asansör zemin katta çağırınca gelmiyor,Elevator,Medium
+Asansörün havalandırma fanı çalışmıyor içerisi çok sıcak,Elevator,Medium
+Asansörün alarm butonunu denedik ses çıkmıyor,Elevator,Medium
+asansör butonlarına basınca bazen tepki vermiyor,Elevator,Medium
+Asansör kabininin aynası çatlamış,Elevator,Low
+Asansörün içindeki lamba titriyor,Elevator,Low
+Asansör butonlarının üzerindeki yazılar silinmiş,Elevator,Low
+Asansör kabininin duvarında çizikler var,Elevator,Low
+Asansör müziği çok yüksek sesle çalıyor,Elevator,Low
+Asansör içindeki ilan panosu düşmüş,Elevator,Low
+Asansör kabininin zemin kaplaması yırtılmış,Elevator,Low
+Asansör kapısının paneli çizilmiş,Elevator,Low
+Asansörün iç aydınlatması biraz loş,Elevator,Low
+Asansör bekleme süresi sabahları biraz uzun oluyor,Elevator,Low
+asansor kabinindeki kat bilgilendirme etiketi eksik,Elevator,Low
+Elektrik panosundan kıvılcım çıkıyor,Electrical,High
+Prizden duman çıktı yanık kokusu var,Electrical,High
+Bodrumdaki elektrik panosu çok ısınmış yanık kokuyor,Electrical,High
+Merdivendeki açık kablolar tehlikeli çocuklar dokunabilir,Electrical,High
+Tüm binada elektrik kesildi,Electrical,High
+"Sigorta sürekli atıyor, evde elektrik yok",Electrical,High
+Duvarın içinden kablo yanıyor gibi koku geliyor,Electrical,High
+Daireye elektrik gelmiyor buzdolabı çalışmıyor,Electrical,High
+Çatıdaki elektrik hattı koptu ve sarkıyor,Electrical,High
+Prize dokununca elektrik çarptı,Electrical,High
+elektrik sayacindan kivilcim ve cizirti sesi geliyor,Electrical,High
+Bodrumda elektrik kabloları suyun içinde kalmış,Electrical,High
+Jeneratör çalışmıyor binada elektrik yok,Electrical,High
+Ana sigorta kutusunda yanma izi var,Electrical,High
+elektrik tamamen gitti bütün katlar karanlık,Electrical,High
+Merdiven boşluğundaki lambalar yanmıyor,Electrical,Medium
+Koridordaki ışıklar sürekli yanıp sönüyor,Electrical,Medium
+Salondaki priz çalışmıyor,Electrical,Medium
+Otoparkın aydınlatması çalışmıyor her yer karanlık,Electrical,Medium
+Kapı zili çalışmıyor misafirler kapıda kalıyor,Electrical,Medium
+Bina girişindeki otomatik ışık sensörü bozuk,Electrical,Medium
+Mutfaktaki bir priz gevşemiş yerinden çıkıyor,Electrical,Medium
+Elektrik bazen gidip geliyor,Electrical,Medium
+Bahçe aydınlatması akşamları yanmıyor,Electrical,Medium
+3. kat koridor lambası patladı,Electrical,Medium
+Sigorta ara sıra atıyor,Electrical,Medium
+Diafon çalışmıyor kapıyı yukarıdan açamıyoruz,Electrical,Medium
+merdiven otomatigi calismiyor isiklar hic yanmiyor,Electrical,Medium
+Çamaşır odasındaki priz çalışmıyor,Electrical,Medium
+Bodrum katta ampuller yanmıyor,Electrical,Medium
+Koridordaki bir ampul biraz loş yanıyor,Electrical,Low
+Priz kapağı kırılmış,Electrical,Low
+Lamba duyunun kapağı düşmüş,Electrical,Low
+Giriş holündeki avizenin bir ampulü yanmıyor,Electrical,Low
+Elektrik düğmesinin çerçevesi çatlamış,Electrical,Low
+Işık anahtarı biraz takılıyor,Electrical,Low
+Dış cephedeki dekoratif ışıklardan biri yanmıyor,Electrical,Low
+Merdiven lambasının camı kırık,Electrical,Low
+Elektrik sayaç dolabının kapağı kapanmıyor,Electrical,Low
+Otoparktaki bir floresan lamba titriyor,Electrical,Low
+Bahçedeki süs lambası bozuk,Electrical,Low
+Kablo kanalı duvardan ayrılmış,Electrical,Low
+Lobideki zaman ayarlı ışık çok erken kapanıyor,Electrical,Low
+lamba degisimi lazim koridorda bir ampul yanmiyor,Electrical,Low
+Banyoda boru patladı su her yere akıyor,Plumbing,High
+Mutfakta yoğun gaz kokusu var,Plumbing,High
+Doğalgaz kokusu geliyor merdivende,Plumbing,High
+Alt kattan tavana su sızıyor ve tavan damlıyor,Plumbing,High
+Bodrumu su bastı,Plumbing,High
+Ana su borusu patladı binada su yok,Plumbing,High
+Tuvalet taştı su koridora yayılıyor,Plumbing,High
+Kombiden su fışkırıyor,Plumbing,High
+Binada iki gündür su yok,Plumbing,High
+Lağım taştı bahçeye pis su akıyor,Plumbing,High
+Doğalgaz sayacının yanında gaz kokusu var,Plumbing,High
+"Su kaçağı var, parkeler kabardı",Plumbing,High
+Kalorifer borusu patladı daireyi su bastı,Plumbing,High
+su borusu patladi mutfak su icinde,Plumbing,High
+dogalgaz kokusu var kombi odasinda,Plumbing,High
+Mutfak lavabosu tıkandı,Plumbing,Medium
+Banyodaki musluk sürekli damlatıyor,Plumbing,Medium
+Sıcak su gelmiyor,Plumbing,Medium
+Kombi çalışmıyor kalorifer ısınmıyor,Plumbing,Medium
+Petekler ısınmıyor,Plumbing,Medium
+Tuvalet sifonu çalışmıyor,Plumbing,Medium
+Duşun gideri yavaş akıyor,Plumbing,Medium
+Su basıncı çok düşük,Plumbing,Medium
+Lavabonun altından su damlıyor,Plumbing,Medium
+Klozetin dibinden su sızıyor,Plumbing,Medium
+Banyo gideri kötü kokuyor tıkanmış olabilir,Plumbing,Medium
+kalorifer kazani calismiyor bina soguk,Plumbing,Medium
+Su sayacı sızdırıyor,Plumbing,Medium
+Çatı oluğu tıkanmış yağmur suyu taşıyor,Plumbing,Medium
+Sıcak su çok az geliyor,Plumbing,Medium
+Musluk biraz gevşek,Plumbing,Low
+Duş başlığında kireç birikmiş,Plumbing,Low
+Banyo bataryasının kolu sert dönüyor,Plumbing,Low
+Lavabonun silikonu kararmış,Plumbing,Low
+Petek vanası damla damla sızdırıyor,Plumbing,Low
+Mutfak musluğu ara sıra damlatıyor,Plumbing,Low
+Tuvalet kapağı kırılmış,Plumbing,Low
+Su borusunun izolasyonu yıpranmış,Plumbing,Low
+Banyo süzgecinin kapağı kayıp,Plumbing,Low
+Lavabo tıpası kayboldu,Plumbing,Low
+Peteklerin havası alınmalı biraz ses yapıyor,Plumbing,Low
+Bahçe musluğu az sızdırıyor,Plumbing,Low
+Kombi biraz ses yapıyor ama çalışıyor,Plumbing,Low
+musluk suyu biraz bulanik geliyor,Plumbing,Low
+Merdivenlere yağ dökülmüş kayma tehlikesi var,Cleaning,High
+Merdivende kırık camlar var çocuklar yaralanabilir,Cleaning,High
+Merdivenlerde kar ve buz birikmiş kayma tehlikesi var,Cleaning,High
+Çöp odasında yığılmış kartonlar yangın tehlikesi oluşturuyor,Cleaning,High
+Giriş holüne şırınga ve kırık şişe atılmış,Cleaning,High
+Çöpler üç gündür alınmadı,Cleaning,Medium
+Çöp konteyneri taşmış koku yayılıyor,Cleaning,Medium
+Bodrumda çok kötü koku var,Cleaning,Medium
+Merdivenlerde köpek pisliği var,Cleaning,Medium
+Çöp odası çok pis ve kokuyor,Cleaning,Medium
+Haşere ilaçlaması yapılmalı hamamböcekleri arttı,Cleaning,Medium
+Bina girişinde kusmuk var,Cleaning,Medium
+Otoparkta yağ lekesi ve çöp birikmiş,Cleaning,Medium
+Bodrum katta fare görüldü,Cleaning,Medium
+Çatıda güvercin pislikleri birikmiş,Cleaning,Medium
+Çöp kovaları yıkanmamış kurtlanmış,Cleaning,Medium
+cop toplanmiyor koridor kokuyor,Cleaning,Medium
+Merdivenler kirli temizlenmesi gerekiyor,Cleaning,Low
+Koridor uzun süredir silinmedi,Cleaning,Low
+Asansör önündeki paspas çok kirli,Cleaning,Low
+Giriş kapısının camları kirli,Cleaning,Low
+Bahçede kuru yapraklar birikmiş,Cleaning,Low
+Ortak alandaki pencereler tozlu,Cleaning,Low
+Merdiven korkuluklarında toz var,Cleaning,Low
+Bina önüne sigara izmaritleri atılıyor temizlenmeli,Cleaning,Low
+Posta kutularının üstü toz içinde,Cleaning,Low
+Duvarlarda çamur lekeleri var,Cleaning,Low
+Otoparkın zemini çok tozlu,Cleaning,Low
+Lobideki saksıların etrafına toprak dökülmüş,Cleaning,Low
+Merdivenlerde ayakkabı izleri ve çamur var,Cleaning,Low
+Temizlik görevlisi bu hafta gelmedi,Cleaning,Low
+Ortak alanlar haftada iki kez temizlensin,Cleaning,Low
+Çocuk parkında çöp ve boş şişeler var,Cleaning,Low
+Bodrum deposu çok dağınık ve tozlu,Cleaning,Low
+merdivenler cok pis kimse silmiyor,Cleaning,Low
+Kapı önlerine konan çöp poşetleri koridoru kirletiyor,Cleaning,Low
+Bina girişindeki paspas değiştirilmeli,Cleaning,Low
+Cam kenarlarında örümcek ağları var,Cleaning,Low
+Duvarlara yazı yazılmış silinmesi lazım,Cleaning,Low
+Teras katında kuş tüyleri ve pislik var,Cleaning,Low
+Çöp kutusunun etrafı çok dağınık,Cleaning,Low
+"Merdiven temizliği yapılmamış, her yer toz",Cleaning,Low
+koridorda yere dokulmus kahve lekesi var,Cleaning,Low
+Bina giriş kapısının kilidi kırık kapı kilitlenmiyor,Security,High
+Dış kapı kapanmıyor herkes içeri girebiliyor,Security,High
+Gece binaya tanımadığımız biri girdi,Security,High
+Depomuzun kilidi kırılmış hırsızlık olmuş,Security,High
+Daire kapısını zorlamışlar hırsızlık girişimi var,Security,High
+Otoparkta arabamın camı kırılmış içinden eşya çalınmış,Security,High
+Merdivende yangın var duman geliyor,Security,High
+Yangın alarmı çalıyor koridorda duman var,Security,High
+Bina giriş kapısı kilitlenmiyor,Security,High
+Çatı kapısı açık kalmış kilidi bozuk,Security,High
+Bodrum kapısının kilidi kırılmış yabancılar giriyor,Security,High
+giris kapisi kilidi bozuk kapi acik kaliyor,Security,High
+Binanın çevresinde şüpheli kişiler dolaşıyor,Security,High
+Yangın merdiveninin kapısı kilitli acil çıkış kapalı,Security,High
+"Ana giriş kapısının kilidi kırıldı, kapı açık duruyor",Security,High
+Güvenlik kamerası çalışmıyor,Security,Medium
+Giriş kapısının kartlı geçiş sistemi bozuk,Security,Medium
+Otopark kamerası kayıt yapmıyor,Security,Medium
+Yangın tüplerinin son kullanma tarihi geçmiş,Security,Medium
+Kapı otomatiği yavaş kapanıyor,Security,Medium
+Bahçe kapısının kilidi zor açılıyor,Security,Medium
+Kamera kayıtlarına erişilemiyor,Security,Medium
+Gece bekçisi görev yerinde değil,Security,Medium
+Yangın alarm paneli arıza uyarısı veriyor,Security,Medium
+Otopark bariyeri sürekli açık kalıyor,Security,Medium
+Arka kapının kilidi takılıyor,Security,Medium
+Duman dedektörü pil uyarısı veriyor,Security,Medium
+Kartlı giriş sistemi bazı kartları okumuyor,Security,Medium
+Bina kapısının hidroliği bozuk kapı sert çarpıyor,Security,Medium
+guvenlik kamerasi calismiyor goruntu yok,Security,Medium
+Giriş kapısının şifresi çok kişi tarafından biliniyor değiştirilmeli,Security,Medium
+Güvenlik kamerasının açısı biraz kaymış,Security,Low
+Giriş kapısındaki isim etiketleri eksik,Security,Low
+Yeni taşınan sakinler için ek giriş kartı istiyoruz,Security,Low
+Kapı anahtarının yedeği lazım,Security,Low
+Kamera uyarı tabelası düşmüş,Security,Low
+Ziyaretçi kayıt defteri dolmuş,Security,Low
+Güvenlik görevlisinin telefon numarası panoda yok,Security,Low
+Otopark giriş kartımı kaybettim yenisi gerekiyor,Security,Low
+Bahçe kapısı açılırken gıcırdıyor,Security,Low
+Kamera kayıtlarının kaç gün saklandığını öğrenmek istiyorum,Security,Low
+Posta kutumun kilidi bozuk,Security,Low
+guvenlik gorevlisi icin yeni yaka karti lazim,Security,Low
+Binanın dış cephesinde büyük bir çatlak oluştu,Other,High
+Balkon korkuluğu sallanıyor düşme tehlikesi var,Other,High
+Fırtınada çatıdan kiremitler uçtu yola düşüyor,Other,High
+Bahçedeki ağacın büyük dalı kırılmış arabaların üstüne düşebilir,Other,High
+Merdiven basamağı kırıldı biri düşebilir,Other,High
+Dış cephe kaplaması kopmuş aşağı düşebilir,Other,High
+Tavandaki sıva parçaları kafamıza dökülüyor,Other,High
+Çocuk parkındaki salıncak kırık çocuklar yaralanabilir,Other,High
+"Deprem sonrası taşıyıcı kolonda çatlak gördük, çok endişeliyiz",Other,High
+Komşu gece geç saatlere kadar gürültü yapıyor,Other,Medium
+Çatıdaki TV anteni yerinden oynamış yayın gelmiyor,Other,Medium
+Ortak alandaki pencere camı kırılmış,Other,Medium
+Otoparkta başkası benim yerime park ediyor,Other,Medium
+Bina internet altyapısında sorun var,Other,Medium
+Merdiven korkuluğu biraz gevşemiş,Other,Medium
+Uydu yayını gelmiyor,Other,Medium
+Kapı önüne bırakılan bisikletler geçişi engelliyor,Other,Medium
+Çatı katındaki pencere kapanmıyor,Other,Medium
+Duvarda nem ve küf oluşmuş,Other,Medium
+Bahçe çitleri yıkılmış,Other,Medium
+Teras kapısının menteşesi kırılmış,Other,Medium
+Komşu balkonda mangal yapıyor duman eve doluyor,Other,Medium
+Merdiven duvarlarının boyası dökülüyor,Other,Low
+Aidat ödemesi hakkında bilgi almak istiyorum,Other,Low
+Bahçedeki çimler biçilmeli,Other,Low
+Bina giriş tabelası solmuş,Other,Low
+Duyuru panosuna yeni ilan asılmalı,Other,Low
+Ortak alandaki bankın boyası soyuldu,Other,Low
+Bahçeye yeni çiçek dikilmesini öneriyorum,Other,Low
+Daire kapı numaraları silinmiş yenilenmeli,Other,Low
+Yönetim toplantısının tarihini öğrenmek istiyorum,Other,Low
+Bisiklet park yeri yapılmasını istiyoruz,Other,Low
+Bahçe sulama saati değiştirilmeli,Other,Low
+Bina dış boyası eskimiş,Other,Low
+Posta kutuları yenilenmeli,Other,Low
+Kargo paketleri lobide birikiyor,Other,Low
+Çocuk parkındaki kum havuzuna yeni kum lazım,Other,Low
+Otopark çizgileri silinmiş,Other,Low
+Toplantı salonunun anahtarı kimde bilmiyoruz,Other,Low
+Bahçe mobilyaları eskimiş,Other,Low
+aidat borcum ne kadar ogrenmek istiyorum,Other,Low
+Pencere pervazının boyası atmış,Other,Low
+Asansör kabininin aynası kırılmış,Elevator,Low
+Asansörün kapısındaki çıkartma soyulmuş,Elevator,Low
+Asansör zaman zaman gıcırdıyor,Elevator,Medium
+Asansör hiç gelmiyor kimse kullanamıyor,Elevator,High
+Asansörün içinde duman ve yanık kokusu var,Elevator,High
+Prizden kıvılcım çıktı fiş eridi,Electrical,High
+Elektrik panosundan duman geliyor,Electrical,High
+Kablolardan cızırtı ve yanık kokusu geliyor,Electrical,High
+Işık düğmesi yerinden çıkmış çıplak kablolar görünüyor,Electrical,High
+Lobideki bir lamba diğerlerinden sönük yanıyor,Electrical,Low
+Kombi su kaçırıyor yerde küçük bir birikinti var,Plumbing,Medium
+Tavandaki küçük su lekesi giderek büyüyor,Plumbing,Medium
+Gaz kokusu yüzünden başım dönüyor,Plumbing,High
+Musluğun başlığı biraz eğri,Plumbing,Low
+Lavabo yavaş boşalıyor,Plumbing,Medium
+Çöp kokusu merdivenlere yayılmış,Cleaning,Medium
+Koridorda kötü bir koku var,Cleaning,Medium
+Çöp poşetleri yırtılmış her yer pis kokuyor,Cleaning,Medium
+Merdivende cam kırıkları var biri yaralanabilir,Cleaning,High
+Lobideki halı biraz tozlu,Cleaning,Low
+Yangın çıktı bodrumdan alevler geliyor,Security,High
+Kapı kilidi zorlanmış hırsız girmiş olabilir,Security,High
+Bina kamerası görüntü vermiyor,Security,Medium
+Kamera ekranı bazen donuyor,Security,Medium
+Güvenlik kulübesinin tabelası eğilmiş,Security,Low
+Çatıdan kopan parça yola düştü yayalar tehlikede,Other,High
+Balkon zemini çöktü,Other,High
+Duvar kağıdı kabarmış,Other,Low
+Komşunun köpeği gece boyunca havlıyor,Other,Medium
+Bahçedeki banklardan biri biraz sallanıyor,Other,Low
