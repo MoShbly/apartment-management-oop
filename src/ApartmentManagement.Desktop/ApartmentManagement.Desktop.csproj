@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Windows Forms sunum katmanı (composition root).
+    Linux üzerinde EnableWindowsTargeting sayesinde DERLENEBİLİR, ancak ÇALIŞTIRILAMAZ.
+    Çalıştırmak için Windows + .NET 10 SDK gereklidir. Ayrıntılar: docs/UI_HANDOFF.md
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\ApartmentManagement.Application\ApartmentManagement.Application.csproj" />
+    <ProjectReference Include="..\ApartmentManagement.Infrastructure\ApartmentManagement.Infrastructure.csproj" />
+    <ProjectReference Include="..\ApartmentManagement.AI\ApartmentManagement.AI.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>ApartmentManagement.Desktop</RootNamespace>
+  </PropertyGroup>
+
+</Project>
