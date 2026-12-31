@@ -1,12 +1,13 @@
-# Windows uygulama ekran kanıtları
+# Gerçek Windows uygulama görüntüleri (31.12.2026)
 
-Bu dizinde sahte veya maket görüntü bulunmaz. .NET 10 SDK, yetkili DevExpress kurulumu ve çalışma tamamlandıktan sonra yalnızca gerçek uygulamada, ayrı test veritabanı ve örnek verilerle aşağıdaki görüntüler alınmalıdır:
+Tüm JPEG dosyaları çalışan standart WinForms uygulamasının gerçek pencere görüntüleridir. İzole sentetik test verileri kullanılmıştır. DevExpress etkin değildir; lisanslı DevExpress çalışma kanıtı olarak kullanılmamalıdır.
 
-- `01-dashboard.png` — gerçek sayılar ve dağılım grafikleri.
-- `02-apartments.png` — daire listesi ve CRUD kontrolleri.
-- `03-residents.png` — sakin listesi ve daire ataması; gerçek kişisel veri yok.
-- `04-maintenance-requests.png` — talep listesi, arama/filtre ve durum.
-- `05-ai-classification.png` — modellenmiş gerçek kategori, öncelik, güven ve açıklama.
-- `06-reports.png` — gerçek raporlar ve CSV işlevi.
+- 01-dashboard.jpg — özet kartları ve grafikler
+- 02-apartments.jpg — eklenen, aranan ve düzenlenen DEMO-TEST
+- 03-residents.jpg — örnek sakinler
+- 04-maintenance-requests.jpg — talep listesi
+- 05-ai-classification.jpg — gerçek ML.NET tahmini
+- 06-reports.jpg — güncel dağılımlar ve AI önerisi kabul oranı
+- 07-contacts.jpg — çok biçimli Person rehberi
 
-Görüntüleri raporun 6. bölümüne Türkçe açıklamalarıyla ekle. Sahte ekran görüntüsü oluşturma; uygulamanın açılmadığı veya özelliğin doğrulanmadığı durumda eksik olarak bırak.
+Aynı görüntüler Proje_Raporu.docx ve Proje_Raporu.pdf Ek A'da bulunur.

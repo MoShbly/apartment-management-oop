@@ -25,13 +25,13 @@ MaintenanceRequest sınıfındaki Status alanının set erişimi private olarak 
 ML.NET iki sınıflandırıcı kullanıyor: kategori ve öncelik. Kullanıcı açıklama yazdığında yerel model tahmin ve güven skoru üretiyor. Bir Windows DemoConsole denemesinde asansör arızası metni Asansör kategorisi için yüzde 99,9; Yüksek öncelik için yüzde 95,1 güven verdi. Bu oranlar tek girdinin tahmin güvenidir, modelin genel doğruluğunu göstermez. Son karar kullanıcıya bırakılır.
 
 ## 8. Canlı demo
-Lisanslı DevExpress sürümü doğrulanmışsa ayrı test veritabanını açın. DEMO-01 dairesi ve örnek sakin oluşturun. Yeni talep formunda asansör açıklamasını yazın, AI önerisini inceleyin, kaydedin ve durum değişikliklerini gösterin. Tamamlanmış talebi yeniden açmayı deneyin. Dashboard ve filtreleri kontrol edin. Silme işlemini uygun bir bağımsız deneme kaydında yapın. Lisanslı GUI doğrulanmamışsa mevcut konsol denemesini açıkça konsol olarak gösterin; bunu DevExpress canlı demosu olarak sunmayın.
+Lisanslı DevExpress sürümü doğrulanmışsa ayrı test veritabanını açın. DEMO-01 dairesi ve örnek sakin oluşturun. Yeni talep formunda asansör açıklamasını yazın, AI önerisini inceleyin, kaydedin ve durum değişikliklerini gösterin. Tamamlanmış talebi yeniden açmayı deneyin. Dashboard ve filtreleri kontrol edin. Silme işlemini uygun bir bağımsız deneme kaydında yapın. Lisanslı GUI doğrulanmamışsa standart WinForms önizlemesini açıkça bu adla gösterin; bunu DevExpress canlı demosu olarak sunmayın.
 
 ## 9. Testler
-31 Aralık 2026 tarihinde güncel standart WinForms çözümünün 10 projesi Windows'ta sıfır hata ve uyarıyla derlendi. Domain 119, Application 87, Infrastructure 81 ve AI 92 olmak üzere 379 test geçti; başarısız veya atlanan test yok. Güncel konsol gösterimi ve CSV dışa aktarma başarılı. Lisanslı DevExpress ve etkileşimli GUI doğrulaması henüz tamamlanmadı.
+31 Aralık 2026 tarihinde güncel standart WinForms çözümünün 10 projesi Windows'ta sıfır hata ve uyarıyla derlendi. Domain 119, Application 87, Infrastructure 81 ve AI 92 olmak üzere 379 test geçti; başarısız veya atlanan test yok. Güncel konsol gösterimi ve CSV dışa aktarma başarılı. Standart WinForms GUI'si açıldı; daire ekleme, düzenleme ve arama, AI tahmini, rapor ve rehber gözlendi. Yedi gerçek ekran raporda bulunmaktadır. DevExpress 26.2.3 paketleri restore edildi, 39 dosyalık semantik kontrol 0 hata; lisanslı DevExpress çalışma testi ve Visual Studio 2026 doğrulaması bekliyor.
 
 ## 10. Sonuç
-Projede ilişkisel veritabanı, katman ayrımı, OOP kavramları ve yerel AI sınıflandırma birlikte kullanılıyor. Teslim öncesinde lisanslı arayüzün testi, gerçek ekran görüntüleri ve öğretim elemanının GitHub erişimi tamamlanmalıdır. Teşekkür ederim. Sorularınızı alabilirim.
+Projede ilişkisel veritabanı, katman ayrımı, OOP kavramları ve yerel AI sınıflandırma birlikte kullanılıyor. Gerçek standart WinForms ekranları rapor Ek A'dadır. Lisanslı DevExpress testi ve öğretim elemanının GitHub erişimi tamamlanmalıdır. Teşekkür ederim. Sorularınızı alabilirim.
 
 ## Hazırlık notu
 Sunumu yapan öğrenci her sınıfın ve servis çağrısının anlamını kendisi açıklayabilmelidir. Geliştirme desteği ve katkılar raporda doğru biçimde belirtilmelidir.

@@ -26,8 +26,8 @@ pages = [
                    ["Sunan öğrenci", "Muhammed Elşibli"],
                    ["Öğrenci numarası", "220541609"],
                    ["Öğretim elemanı", "[Öğrenci dolduracak]"],
-                   ["Teslim tarihi", "[Öğrenci dolduracak]"]]),
-        ("note", "31 Aralık 2026: Taslak rapor. Lisanslı DevExpress doğrulaması ve GitHub teslimi tamamlanmadan nihai teslim belgesi olarak kullanılmamalıdır."),
+                   ["Teslim tarihi", "31.12.2026"]]),
+        ("note", "31 Aralık 2026: Çalışan standart WinForms sürümünün doğrulama raporu. DevExpress kaynak entegrasyonu mevcut; lisanslı çalışma ve Visual Studio 2026 doğrulaması bekliyor."),
     ]),
     ("İçindekiler", [
         ("toc", [["1. Kapak", "1"], ["2. Özet ve Projenin Amacı", "3"],
@@ -36,7 +36,7 @@ pages = [
                  ["6. Ekran Görüntüleri ile Uygulamanın Tanıtımı", "8"],
                  ["7. Karşılaşılan Zorluklar ve Çözümler", "9"],
                  ["8. Sonuç, GitHub Bağlantısı ve Kaynaklar", "10"],
-                 ["8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", "11"]]),
+                 ["8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", "11"], ["Ek A. Gerçek uygulama ekranları", "12–18"]]),
         ("note", "PDF içindekileri bu A4 sayfa düzenine karşılık gelir. Word dosyasında gerçek TOC alanı bulunur; düzenleme sonrasında içindekiler alanına sağ tıklayıp Alanı Güncelleştir seçilebilir."),
     ]),
     ("2. Özet ve Projenin Amacı", [
@@ -64,7 +64,7 @@ pages = [
                    ["Git", "Yerel geliştirme geçmişi ve kaynak kodu sürüm yönetimi."]]),
         ("caption", "Tablo 1. Kaynak kodunda kullanılan araçlar ve paketler."),
         ("h2", "Teslim ortamı ve eksik gereksinimler"),
-        ("p", "Föy Visual Studio 2026, C# ve DevExpress şartını belirtir (s. 1). .NET 10 SDK 10.0.405 ve Windows Desktop Runtime 10.0.16 kurulu. DevExpress modunda XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl kaynakta yer alır. Lisanslı derleme henüz doğrulanmamıştır; standart WinForms önizlemesi föyün DevExpress şartını karşılamaz."),
+        ("p", "Föy Visual Studio 2026, C# ve DevExpress şartını belirtir (s. 1). .NET 10 SDK 10.0.405 ve Windows Desktop Runtime 10.0.16 kurulu. DevExpress modunda XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl kaynakta yer alır. Resmi DevExpress 26.2.3 NuGet paketleri geri yüklendi; USE_DEVEXPRESS koşuluyla 39 kaynak dosyasında 291 metadata referansı üzerinden semantik inceleme sıfır hata verdi. Yetkili deneme/lisanslı derleme ve çalışma henüz doğrulanmadı. Standart WinForms önizlemesi föyün DevExpress şartını karşılamaz."),
     ]),
     ("4. Veritabanı Tasarımı", [
         ("p", "SQLite dosya tabanlıdır ve ayrı veritabanı sunucusu kurmayı gerektirmez. EF Core code-first yaklaşımı kullanılır. InitialCreate (20261219173040) migration dosyası aşağıdaki üç iş tablosunu, yabancı anahtarları ve indeksleri oluşturur."),
@@ -116,33 +116,33 @@ pages = [
         ("p", "Örneğin Domain/Entities/MaintenanceRequest.cs içindeki ChangeStatus(), tamamlanan veya iptal edilen talebin yeniden açılmasını engeller; izinli geçişler AllowedTransitions sözlüğünde tanımlıdır. Application/Services/ContactDirectoryService.cs içindeki List<Person> ve ToPersonDto() eşlemesi, rehberde her nesnenin gerçek rolünü gösterir."),
     ]),
     ("6. Ekran Görüntüleri ile Uygulamanın Tanıtımı", [
-        ("note", "Bu bölüm gerçek ekran görüntüsü olmayan ön rapor niteliğindedir. Windows üzerinde uygulama açılıp test edilmeden ekran kanıtı eklenmeyecektir."),
-        ("table", [["Ekran / kanıt dosyası", "Kodda bulunan işlev"],
-                   ["01-dashboard.png", "DashboardView: servis özeti, daire/sakin/talep sayıları, durum ve öncelik kartları."],
-                   ["02-apartments.png", "ApartmentsView + ApartmentEditForm: daire listeleme, arama, düzenleme ve silme."],
-                   ["03-residents.png", "ResidentsView + ResidentEditForm: kişi ve daire ilişkisi, CRUD."],
-                   ["04-maintenance-requests.png", "MaintenanceRequestsView: metin ve enum filtreleri, CRUD, durum değiştirme."],
-                   ["05-ai-classification.png", "RequestEditForm: tahminler, güvenler, açıklama, öneriyi kabul etme ve elle seçim."],
-                   ["06-reports.png", "ReportsView: dağılımlar, AI kategori kabul istatistiği ve CSV dışa aktarma."]]),
-        ("caption", "Tablo 4. Windows kanıtları için beklenen gerçek ekranlar; her biri henüz bekliyor."),
-        ("h2", "Örnek gösterim"),
-        ("p", "Yeni talep formuna “15. katta asansör çalışmıyor ve kapısı açılmıyor.” yazılır. AI ile Öner düğmesi başlık ve açıklamayı sınıflandırıcıya gönderir. Sonuç, gerçek modelden geldiğinde kategori ve öncelik güvenleriyle gösterilir. Öneriyi Kabul Et seçili alanları doldurur; kullanıcı kategori veya önceliği değiştirebilir ve ancak Kaydet ile kalıcı kayıt oluşturulur. Kabul oranı yalnızca önerilen kategori ile kalıcı kategori karşılaştırmasından hesaplanır; öncelik kabulünü ölçmez."),
-        ("p", "Ekran görüntülerinin test veritabanı ile, kişisel bilgi veya kimlik bilgisi göstermeden ve okunabilir çözünürlükte alınması planlanmıştır. Şimdilik yalnızca kaynak koddaki özellikleri açıklayan tablo sunulmaktadır; görsel arayüzün çalıştığına dair kanıt değildir."),
+        ("note", "Ek A'daki yedi görüntü gerçek Windows uygulamasından, izole SQLite test verileriyle alınmıştır. Görüntüler standart WinForms modunu gösterir; lisanslı DevExpress çalışmasının kanıtı değildir."),
+        ("table", [["Ekran", "Gözlenen davranış"],
+                   ["Gösterge Paneli", "9 daire (8 başlangıç + DEMO-TEST), 10 sakin, 12 talep, 7 açık talep; güncel kategori ve durum grafikleri."],
+                   ["Daireler", "DEMO-TEST oluşturuldu, arama ile bulundu ve katı 1'den 2'ye güncellendi."],
+                   ["Sakinler", "10 sentetik sakinin liste ve daire ilişkisi görüntülendi."],
+                   ["Arıza Talepleri", "12 kayıt, filtreler, seçili talebin açıklaması ve düzenleme formu görüntülendi."],
+                   ["AI Sınıflandırma", "Mevcut asansör talebinde gerçek model önerisi: Asansör %100, Yüksek %90 (ekrandaki yuvarlanmış güven)."],
+                   ["Raporlar", "12 talep, 4 kayıtlı AI önerisi, 2 değiştirilen öneri; kategori kabul oranı %50."],
+                   ["İletişim Rehberi", "10 sakin ve 1 bina yöneticisi aynı Person tabanlı listede; farklı rol açıklamaları."]]),
+        ("caption", "Tablo 4. 31.12.2026 etkileşimli GUI gözlemleri. Gerçek ekran görüntüleri Ek A'dadır."),
+        ("p", "AI ile Öner düğmesi yerel ML.NET modelini çağırır. Görüntülenen güven değerleri tek girdinin tahmin güvenidir, genel model doğruluğu değildir. Öneri kullanıcı kararı yerine geçmez. İstatistikler test verisindeki değişikliklerden etkilenir; ekranların çekildiği andaki değerlerdir."),
+        ("p", "Daire ekleme, güncelleme ve arama ile ekranlar arası geçiş doğrudan gözlendi. Sakin/talep CRUD işlemlerinin tamamı, silme, durum geçişleri ve CSV dosya içeriği GUI üzerinden ayrıca doğrulanmadı; servis ve konsol test sonuçları bölüm 7'de ayrı belirtilir."),
     ]),
     ("7. Karşılaşılan Zorluklar ve Çözümler", [
         ("h2", "Teknik sorunlar ve tasarım kararları"),
         ("p", "Türkçe karakter duyarsız arama için SQLite'ın varsayılan ASCII davranışı yerine TextSearch ile normalleştirme ve küçük veri kümesinde bellek içi arama tercih edilmiştir. Telefon numarası PhoneNumber değer nesnesinde normalleştirilir ve doğrulanır. Birden fazla katmanda tekrar eden iş kuralları servislere ve Domain metotlarına taşınmıştır."),
         ("p", "AI tarafında ModelTrainer Türkçe metni kelime 1-gram ve karakter 4-gram özelliklerine dönüştürür, SDCA Maximum Entropy çok sınıflı eğitimi kullanır. İki model farklı etiket için eğitilir. Ayrılmış test kümesinde ölçüm alınır, ardından son model tüm veriyle yeniden eğitilir. Önceki belgelerde 292 etiketli örnek ve kategori %87,8, öncelik %63,3 doğruluk bildirilmiştir; bu ölçümler mevcut Windows ortamında yeniden üretilmemiştir. Küçük/sentetik veri gerçek dünyadaki başarımı garanti etmez."),
         ("h2", "Test ve ortam durumu"),
-        ("table", [["Test projesi", "31.12.2026 g?ncel Windows testleri"],
+        ("table", [["Test projesi", "31.12.2026 güncel Windows testleri"],
                    ["Domain", "119"], ["Application", "87"], ["Infrastructure", "81"], ["AI", "92"],
                    ["Toplam", "379 / 379 başarılı"]]),
         ("caption", "Tablo 5. Güncel dört test projesinin Windows sonuçları; DevExpress GUI testi değildir."),
-        ("p", "31.12.2026 Windows denetiminde güncel çözümün 10 projesi standart WinForms yapılandırmasında restore ve build işlemlerini 0 hata ve 0 uyarıyla tamamladı. Dört güncel test projesinde 379 test geçti; başarısız ve atlanan test yok. İzole DemoConsole senaryosu ve CSV dışa aktarma başarılı. Lisanslı DevExpress ve etkileşimli GUI kontrolleri bekliyor."),
+        ("p", "31.12.2026 Windows denetiminde güncel çözümün 10 projesi standart WinForms yapılandırmasında restore ve build işlemlerini 0 hata ve 0 uyarıyla tamamladı. Dört güncel test projesinde 379 test geçti; başarısız ve atlanan test yok. İzole DemoConsole senaryosu ve CSV dışa aktarma başarılı. Standart WinForms etkileşimli GUI kontrolü tamamlanan senaryolarla belgelenmiştir. DevExpress 26.2.3 kaynak semantik incelemesi 0 hata; lisanslı derleme/çalışma bekliyor."),
     ]),
     ("8. Sonuç, GitHub Bağlantısı ve Kaynaklar", [
         ("p", "Bu proje, apartman kayıtlarının ve taleplerinin bir ilişkisel veritabanında yönetimini, yerel AI önerisini ve katmanlı bir C# tasarımını aynı çözümde birleştirir. OOP kavramları yalnızca tanım olarak kalmaz; veri modeli, iş kuralları ve raporlama servislerinde gerçek kod karşılıkları bulunur."),
-        ("p", "Güncel standart WinForms çözümü Windows’ta 0 hata, 0 uyarıyla derlendi ve 379 test başarıyla çalıştı. İzole konsol gösterimi tamamlandı. Özel GitHub geliştirme sürümü yüklendi. Lisanslı DevExpress, gerçek ekran kanıtları ve öğretim elemanı erişimi bekliyor."),
+        ("p", "Güncel standart WinForms çözümü Windows'ta 0 hata, 0 uyarıyla derlendi ve 379 test başarıyla çalıştı. İzole konsol gösterimi tamamlandı. Özel GitHub geliştirme sürümü yüklendi. Standart WinForms arayüzü gerçek ekran görüntüleriyle belgelenmiştir. Lisanslı DevExpress çalışma testi, Visual Studio 2026 ve öğretim elemanı erişimi bekliyor."),
         ("h2", "GitHub bilgisi"),
         ("table", [["Alan", "Durum"], ["Yerel dal", "feat/apartment-management-oop-mvp"],
                    ["Geçmiş", "İlk 12 commit korunarak güncel geliştirme sürümü GitHub’a yüklendi."],
@@ -151,7 +151,7 @@ pages = [
                    ["Öğretim elemanı erişimi", "MoShbly sahipliği API ile doğrulandı. Öğretim elemanının erişim daveti bekliyor."]]),
         ("caption", "Tablo 6. Güncel Git ve GitHub teslim durumu."),
         ("h2", "Öğrenme çıktıları"),
-        ("p", "Projeyi sunmaya hazırlanırken nesne, kalıtım, kapsülleme, çok biçimlilik ve soyutlama ilişkileri; repository ve Unit of Work; yabancı anahtar ve migration; metin sınıflandırması, güven ve doğruluk ayrımı açıklanabilmelidir. Sonraki adımlar Windows doğrulaması, gerçek ekran kanıtları ve öğretim elemanı erişimidir."),
+        ("p", "Projeyi sunmaya hazırlanırken nesne, kalıtım, kapsülleme, çok biçimlilik ve soyutlama ilişkileri; repository ve Unit of Work; yabancı anahtar ve migration; metin sınıflandırması, güven ve doğruluk ayrımı açıklanabilmelidir. Sonraki adımlar lisanslı DevExpress doğrulaması, Visual Studio 2026 ve öğretim elemanı erişimidir."),
     ]),
     ("8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", [
         ("h2", "Resmî teknik kaynaklar"),
@@ -159,7 +159,7 @@ pages = [
         ("ref", "2. Microsoft Learn — SQLite EF Core Database Provider. https://learn.microsoft.com/en-us/ef/core/providers/sqlite"),
         ("ref", "3. Microsoft Learn — Migrations Overview. https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/"),
         ("ref", "4. Microsoft Learn — Overview of ML.NET. https://learn.microsoft.com/en-us/dotnet/machine-learning/overview"),
-        ("ref", "5. DevExpress Documentation — WinForms Controls (planlanan entegrasyon kaynağı). https://docs.devexpress.com/WindowsForms/7874/winforms-controls"),
+        ("ref", "5. DevExpress Documentation — WinForms Controls (entegrasyon kaynağı). https://docs.devexpress.com/WindowsForms/7874/winforms-controls"),
         ("ref", "6. GitHub Docs — About repositories (teslim hazırlığı). https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"),
         ("ref", "7. xUnit.net — Resmî site. https://xunit.net/"),
         ("p", "Dönem Projesi Föyü, Nesne Tabanlı Programlama, 4 sayfa, §2–8 (öğrenci tarafından sağlandı). Kaynak kodu: src/ApartmentManagement.Domain, Application, Infrastructure, AI ve Desktop; ilişkili migration, testler ve docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI_CLASSIFICATION.md, docs/TESTING.md."),
@@ -167,6 +167,52 @@ pages = [
         ("p", "Uygulamanın yapay zekâ bileşeni, ML.NET ile çalışan yerel kategori ve öncelik sınıflandırıcılarıdır. Bu, yazılım geliştirme sırasında kullanılan üretken AI araçlarından farklıdır. Yerel Git geçmişindeki Co-Authored-By kayıtları, önceki geliştirme ve dokümantasyonda Claude (Opus 5.5) katkısı olduğunu göstermektedir. Bu rapor ve sunum hazırlığı, ChatGPT/Codex tarafından mevcut kaynak kodun incelenmesiyle hazırlanmıştır; yapay zekâ katkısı saklanmamıştır. Proje, Muhammed Elşibli (220541609) tarafından sunulacaktır. Yalnızca doğrulanmış sonuçlar sunulmalıdır."),
     ]),
 ]
+
+# Genuine window captures from the interactive test; preserve the original JPEG bytes.
+captures = [
+    ("01-dashboard.jpg", "Gösterge Paneli", "Şekil A.1. İzole test ortamının güncel özet değerleri: 9 daire, 10 sakin, 12 talep ve 7 açık talep. Kategori ve durum grafikleri gerçek kayıtlarla hesaplanır."),
+    ("02-apartments.jpg", "Daireler", "Şekil A.2. Ekleme ve düzenleme testinde oluşturulan DEMO-TEST kaydı: arama sonucunda ikinci katta, boş durumunda görünür."),
+    ("03-residents.jpg", "Sakinler", "Şekil A.3. Örnek sakinler ve daire eşleşmeleri. Ad, telefon ve e-posta bilgileri sentetiktir."),
+    ("04-maintenance-requests.jpg", "Arıza Talepleri", "Şekil A.4. Talep listesi, filtre seçenekleri ve seçili kaydın açıklaması. AI önerisi ile kullanıcı kategorisinin ayrımı saklanır."),
+    ("05-ai-classification.jpg", "Yapay Zekâ Önerisi", "Şekil A.5. Gerçek ML.NET tahmini: asansör arızası için Asansör (%100), Yüksek öncelik (%90). Ekrandaki yuvarlanmış güvenlerdir; genel doğruluk değildir."),
+    ("06-reports.jpg", "Raporlar", "Şekil A.6. 12 talep, 4 AI önerisi, 2 değiştirilen öneri ve %50 kategori kabul oranı; bu izole veritabanının o andaki durumudur."),
+    ("07-contacts.jpg", "İletişim Rehberi", "Şekil A.7. Person sınıfı üzerinden bina yöneticisi ve sakinler kendi rol tanımlarıyla aynı listede yer alır; çok biçimlilik örneği."),
+]
+for i, (filename, label, caption) in enumerate(captures, 1):
+    pages.append((f"Ek A.{i} — {label}", [
+        ("note", "Gerçek uygulama ekranı | Standart WinForms (DevExpress etkin değil) | Sentetik test verileri"),
+        ("image", filename), ("caption", caption),
+    ]))
+
+def jpeg_dimensions(data):
+    assert data[:2] == b"\xff\xd8"
+    i = 2
+    while i < len(data):
+        assert data[i] == 255
+        while data[i] == 255: i += 1
+        marker = data[i]; i += 1
+        if marker in (0xC0, 0xC1, 0xC2):
+            height, width = struct.unpack_from(">HH", data, i+3)
+            assert data[i+7] == 3
+            return width, height
+        size = struct.unpack_from(">H", data, i)[0]; i += size
+    raise ValueError("JPEG dimensions not found")
+
+def image_info(filename):
+    data=(OUT/"screenshots"/filename).read_bytes()
+    return data, *jpeg_dimensions(data)
+
+def wi(filename, idx):
+    data, w, h = image_info(filename)
+    cx = 5590000
+    cy = round(cx*h/w)
+    return f"""<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>
+    <wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>
+    <wp:docPr id="{idx}" name="{filename}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+    <pic:pic><pic:nvPicPr><pic:cNvPr id="{idx}" name="{filename}"/><pic:cNvPicPr/></pic:nvPicPr>
+    <pic:blipFill><a:blip r:embed="rId{idx+3}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+    <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+    </pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>"""
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 def esc(s): return html.escape(str(s), quote=True)
@@ -215,6 +261,7 @@ def style(id, name, size, color="223444", bold=False, before=0, after=110, align
 
 def docx():
     r = []
+    image_names = []
     for i, (head, blocks) in enumerate(pages):
         if i:
             r.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
@@ -230,12 +277,14 @@ def docx():
                 r.append('<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>')
             elif k in ("table", "diagram"): r.append(wt(v,k))
             elif k == "relations": r.extend(wp(x, "Relation") for x in v)
+            elif k == "image":
+                image_names.append(v); r.append(wi(v, len(image_names)))
             else:
                 r.append(wp(v, {"p":"Normal","h2":"Heading2","caption":"Caption","note":"Note",
                                 "cover":"Cover","title":"Title","subtitle":"Subtitle","ref":"Reference"}[k]))
     r.append('<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/>'
              '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1150" w:right="1180" w:bottom="1100" w:left="1180" w:header="500" w:footer="500"/></w:sectPr>')
-    doc = f'<w:document xmlns:w="{W}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>{"".join(r)}</w:body></w:document>'
+    doc = f'<w:document xmlns:w="{W}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>{"".join(r)}</w:body></w:document>'
     st = f'<w:styles xmlns:w="{W}">' + "".join([
         style("Normal","Normal",11),style("Heading1","heading 1",19,"123047",True,0,220),
         style("ContentsHeading","Contents heading",19,"123047",True,0,220),
@@ -253,16 +302,17 @@ def docx():
     relns = "http://schemas.openxmlformats.org/package/2006/relationships"
     officens = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
     files = {
-        "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + "".join(
+        "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/>' + "".join(
             f'<Override PartName="/word/{part}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{ctype}+xml"/>' for part,ctype in [("document","document.main"),("styles","styles"),("header1","header"),("footer1","footer")]) + "</Types>",
         "_rels/.rels": f'<Relationships xmlns="{relns}"><Relationship Id="rId1" Type="{officens}officeDocument" Target="word/document.xml"/></Relationships>',
-        "word/_rels/document.xml.rels": f'<Relationships xmlns="{relns}"><Relationship Id="rId1" Type="{officens}styles" Target="styles.xml"/><Relationship Id="rId2" Type="{officens}header" Target="header1.xml"/><Relationship Id="rId3" Type="{officens}footer" Target="footer1.xml"/></Relationships>',
+        "word/_rels/document.xml.rels": f'<Relationships xmlns="{relns}"><Relationship Id="rId1" Type="{officens}styles" Target="styles.xml"/><Relationship Id="rId2" Type="{officens}header" Target="header1.xml"/><Relationship Id="rId3" Type="{officens}footer" Target="footer1.xml"/>' + "".join(f'<Relationship Id="rId{idx+4}" Type="{officens}image" Target="media/{name}"/>' for idx,name in enumerate(image_names)) + '</Relationships>',
         "word/document.xml": doc, "word/styles.xml": st, "word/header1.xml": hdr, "word/footer1.xml": ftr,
     }
     with zipfile.ZipFile(OUT / "Proje_Raporu.docx","w",zipfile.ZIP_DEFLATED) as z:
         for n,v in files.items():
             ET.fromstring(v)
             z.writestr(n,v.encode("utf-8"))
+        for name in image_names: z.writestr("word/media/"+name,image_info(name)[0])
 
 # Minimal PDF generator with embedded TrueType fonts and Unicode ToUnicode map.
 class Font:
@@ -363,6 +413,11 @@ def pdf():
     fonts={"F1":Font(fp/"arial.ttf"),"F2":Font(fp/"arialbd.ttf")}
     W,H=595.28,841.89; L=56; CW=W-2*L
     streams=[]
+    image_resources={}
+    for idx,(filename,_,_) in enumerate(captures,1):
+        data,w,h=image_info(filename)
+        object_id=pdf.add(f"<< /Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length {len(data)} >>\nstream\n".encode()+data+b"\nendstream")
+        image_resources[filename]=(f"Im{idx}",object_id,w,h)
     def color(s):return " ".join(f"{int(s[i:i+2],16)/255:.4f}" for i in (0,2,4))
     for num,(title,blocks) in enumerate(pages,1):
         ops=[]; y=H-77
@@ -401,6 +456,11 @@ def pdf():
                 y-=7
             elif k=="relations":
                 for item in v:para(item,10,"F2","126F73",after=3)
+            elif k=="image":
+                name,_,w,h=image_resources[v]
+                iw=CW; ih=iw*h/w; y-=8
+                ops.append(f"q {iw:.2f} 0 0 {ih:.2f} {L:.2f} {y-ih:.2f} cm /{name} Do Q")
+                y-=ih+12
             elif k=="p":para(v)
             elif k=="h2":y-=7;para(v,13,"F2","126F73",after=7)
             elif k=="caption":para(v,9,"F1","536579",after=12)
@@ -413,7 +473,8 @@ def pdf():
         streams.append(pdf.stream("\n".join(ops)))
         print(f"PDF page {num}: bottom margin {y:.1f} pt")
     f1=pdf.add_font(fonts["F1"],"Arial");f2=pdf.add_font(fonts["F2"],"Arial-Bold")
-    kids=[pdf.add(f"<< /Type /Page /Parent {group} 0 R /MediaBox [0 0 {W} {H}] /Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> >> /Contents {s} 0 R >>") for s in streams]
+    xobjects=" ".join(f"/{name} {oid} 0 R" for name,oid,_,_ in image_resources.values())
+    kids=[pdf.add(f"<< /Type /Page /Parent {group} 0 R /MediaBox [0 0 {W} {H}] /Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> /XObject << {xobjects} >> >> /Contents {s} 0 R >>") for s in streams]
     pdf.set(group,f"<< /Type /Pages /Count {len(kids)} /Kids [{' '.join(f'{k} 0 R' for k in kids)}] >>")
     pdf.set(root,f"<< /Type /Catalog /Pages {group} 0 R >>")
     pdf.save(OUT/"Proje_Raporu.pdf",root)
@@ -423,6 +484,7 @@ if __name__=="__main__":
     pdf()
     with zipfile.ZipFile(OUT/"Proje_Raporu.docx") as z:
         assert z.testzip() is None
-        for n in z.namelist():ET.fromstring(z.read(n))
+        for n in z.namelist():
+            if not n.endswith(".jpg"): ET.fromstring(z.read(n))
     assert (OUT/"Proje_Raporu.pdf").read_bytes().endswith(b"%%EOF\n")
     print("DOCX package and PDF syntax checks passed.")

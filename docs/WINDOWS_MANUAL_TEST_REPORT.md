@@ -1,55 +1,30 @@
 # Windows manuel test raporu
 
-**Tarih:** 31.12.2026
-**Durum:** Lisanslı DevExpress ve etkileşimli GUI kontrolleri bekliyor. .NET 10 SDK/Windows Desktop Runtime kurulu; standart WinForms çözüm derlemesi başarılı.
-Gerçek etkileşimli GUI ekran görüntüsü veya başarı sonucu henüz üretilmedi.
+**Tarih:** 31.12.2026  
+**Ortam:** .NET SDK 10.0.405, Windows Desktop Runtime 10.0.16, standart WinForms, izole SQLite veritabanı. DevExpress etkin değil. Tüm kişi bilgileri sentetiktir.
 
-## Test ortamı (kurulum sonrası)
+| Test | Gerçek gözlem |
+|---|---|
+| Başlatma / dashboard | Başarılı. İlk açılışta 8 daire, 10 sakin, 12 talep, 7 açık talep; DEMO-TEST eklenince daire sayısı 9. |
+| Daire oluşturma | Başarılı. DEMO-TEST kaydı 1. katta oluşturuldu. |
+| Daire düzenleme ve arama | Başarılı. Kat 2 olarak güncellendi, DEMO-TEST araması tek doğru kaydı gösterdi. |
+| Daire silme | GUI üzerinde doğrulanmadı; servis testleri ayrıdır. |
+| Sakinler ekranı | Başarılı. 10 örnek sakin ve daireleri görüntülendi. |
+| Sakin oluşturma/düzenleme/silme/atama | GUI üzerinde ayrıca doğrulanmadı. |
+| Talepler ekranı | Başarılı. 12 kayıt, filtre seçenekleri, seçili açıklama ve düzenleme formu görüntülendi. |
+| Talep oluşturma/silme/durum geçişi | GUI üzerinde ayrıca doğrulanmadı; servis testleri ve konsol akışı ayrı kanıttır. |
+| AI önerisi | Başarılı. Asansör metni için gerçek ML.NET tahmini: Asansör %100, Yüksek %90 (yuvarlanmış güven). |
+| AI önerisi değiştirme | Son ekran görüntüsünde iki değiştirilmiş kayıt gözlendi; kayıt düzenleme akışının tamamı bu kontrol kapsamında yürütülmedi. |
+| Rapor ekranı | Başarılı. Son görüntüde 12 talep, 4 AI önerisi, 2 değiştirilen öneri, %50 kategori kabul oranı ve 3 açık yüksek öncelikli talep. |
+| CSV | GUI dışa aktarma diyaloğu açıldı; dosya kaydedilmedi. Güncel DemoConsole CSV dışa aktarma 12 kayıtla başarılı. |
+| Rehber | Başarılı. 10 sakin + 1 yönetici farklı Person rol açıklamalarıyla gösterildi. |
+| DevExpress GridControl/ChartControl | Lisanslı runtime doğrulaması bekliyor. |
+| GUI doğrulama/istisna/yeniden başlatma kalıcılığı | Bu manuel kontrol kapsamında ayrı ayrı doğrulanmadı. |
 
-- Windows + .NET 10 SDK + Visual Studio 2026 ve yetkili DevExpress WinForms kurulumu.
-- Çözümü uygun DevExpress yapılandırmasıyla derleyin.
-- Derleme çıktı klasörünü yeni bir geçici klasöre kopyalayın. Çalışan uygulamanın gerçek veritabanı ve model
-  klasörünü değiştirmeyin. Kopyadaki appsettings.json dosyasında ConnectionStrings:Default değerini
-  `Data Source=<geçici-klasör>/manual-test.db` ve Ai:ModelDirectory değerini
-  `<geçici-klasör>/models` olarak ayarlayın. Gerçek kullanıcı verilerini kullanmayın.
-- Uygulamayı yalnız geçici kopyadan açın; veritabanının bu klasörde oluşturulduğunu doğrulayın.
-- Aşağıdaki testlere gözlenen sonucu, gerekirse ekran görüntüsü veya hata metnini ekleyin.
+## Gerçek ekran görüntüleri
 
-| No | Test | Beklenen davranış | Gerçek sonuç |
-|---|---|---|---|
-| 1 | Başlatma | Pencere açılır, migration ve örnek veri hazırlanır | Çalıştırılmadı |
-| 2 | Dashboard | Sayılar ve grafikler gerçek test kayıtlarıyla uyuşur | Çalıştırılmadı |
-| 3 | Daire oluşturma | Benzersiz numara, kat, durum kaydedilir | Çalıştırılmadı |
-| 4 | Daire düzenleme | Değişiklik kaydedilir ve liste yenilenir | Çalıştırılmadı |
-| 5 | Daire silme | Bağımlı kayıt varsa silme engellenir; uygun kayıt onayla silinir | Çalıştırılmadı |
-| 6 | Sakin oluşturma | Geçerli ad, telefon, e-posta, daire kaydedilir | Çalıştırılmadı |
-| 7 | Sakin düzenleme | Bilgiler güncellenir | Çalıştırılmadı |
-| 8 | Sakin silme | Bağlı talepler için kural korunur | Çalıştırılmadı |
-| 9 | Daire atama | Sakin yeni geçerli daireye atanır | Çalıştırılmadı |
-| 10 | Talep oluşturma | Geçerli başlık, açıklama, kategori, öncelik ve ilişkiler kaydedilir | Çalıştırılmadı |
-| 11 | Talep düzenleme | Alanlar güncellenir, durum kuralları korunur | Çalıştırılmadı |
-| 12 | Durum değişimi | Geçerli geçiş yapılır, geçersiz geçiş reddedilir | Çalıştırılmadı |
-| 13 | Arama ve filtre | Sorguya uyan kayıtlar listelenir | Çalıştırılmadı |
-| 14 | AI sınıflandırma | Gerçek ML.NET tahmini ve güven bilgisi gösterilir | Çalıştırılmadı |
-| 15 | AI önerisini değiştirme | Manuel seçim korunur ve override kaydedilir | Çalıştırılmadı |
-| 16 | Raporlar | Kategori, öncelik ve durum dağılımları test verisiyle uyuşur | Çalıştırılmadı |
-| 17 | CSV | Dosya oluşur ve içerik kayıtlarla uyuşur | Çalıştırılmadı |
-| 18 | DevExpress grid | Gerçek GridControl/GridView, seçim, sıralama ve arama çalışır | Çalıştırılmadı |
-| 19 | Doğrulama | Boş/geçersiz veriye Türkçe hata gösterilir | Çalıştırılmadı |
-| 20 | İstisna | İş kuralı/teknik hata kullanıcıya kontrollü bildirilir | Çalıştırılmadı |
-| 21 | Kalıcılık | Kapatıp açınca test kayıtları korunur | Çalıştırılmadı |
+[report/screenshots](../report/screenshots) altında yedi özgün JPEG pencere görüntüsü vardır. Hepsinde standart WinForms modu kullanılmıştır; DevExpress kanıtı değildir. Tüm ekranlar ayrı test verileriyle açılmıştır. Tablo sütunlarının bir kısmı 1098×800 pencere genişliğinde kısalır ve yatay kaydırma gerekebilir; düzenleme formunun alt alanları dikey kaydırmayla erişilir.
 
-## Kanıt
+## DevExpress kaynak incelemesi
 
-Bu aşamada hiçbir manuel test başarılı veya başarısız olarak işaretlenmedi: test çalıştırılamadı.
-Ekran görüntüleri yalnız gerçek çalışan uygulamadan çekilecek; rapor/screenshots/ klasörüne eklenecek.
-
-
-## 30.12.2026 - bağımsız başlangıç denemesi
-
-Standart WinForms kaynaklarından, önceki bağımlılık DLL'leriyle oluşturulan önizleme uygulaması geçici veritabanıyla başlatıldı. Migration ve örnek veri doğrulandı; uygulama başlangıç günlüğü kaydedildi. Görsel/pencere etkileşimi ve lisanslı DevExpress modu doğrulanmadığı için yukarıdaki manuel senaryoların durumu değişmedi.
-
-
-## 31.12.2026 önizleme penceresi
-
-Ayrı test klasöründeki standart WinForms önizlemesi etkileşimli olarak başlatıldı. Başlatılan süreç 5 sn sonra çalışıyordu, MainWindowHandle 3018196 ve pencere başlığı standart WinForms olarak gözlendi. Kullanıcının masaüstü otomasyon erişimi onaylanmadığından gerçek pencere görseli, tıklama ve CRUD testi doğrulanmadı. Lisanslı DevExpress değildir. Gerçek ekran görüntüsü üretilmedi.
+Resmi DevExpress 26.2.3 NuGet paketleri indirildi ve restore edildi. USE_DEVEXPRESS koşulu ve gerçek resmi assembly metadata referanslarıyla bağımsız Roslyn semantik incelemesi: 39 kaynak dosyası, 291 referans, 0 hata. Bu inceleme lisanslı derleme veya runtime testi değildir. Resmi deneme/lisans dosyası ve Visual Studio 2026 doğrulaması gereklidir.

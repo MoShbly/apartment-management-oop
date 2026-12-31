@@ -196,18 +196,17 @@ DevExpress içermeyen yalın dotnet build derlemesi teslim şartını karşılam
 
 ## Ekran Görüntüleri
 
-> Henüz ekran görüntüsü yok: Desktop uygulaması Windows'ta çalıştırılınca eklenecek
-> (bkz. [docs/UI_TASKS.md](docs/UI_TASKS.md)).
+Aşağıdaki gerçek Windows görüntüleri izole test verileriyle standart WinForms modunda çekilmiştir. DevExpress etkin değildir; lisanslı mod kanıtı sayılmaz.
 
 | Ekran | Görüntü |
 |---|---|
-| Gösterge Paneli | *(eklenecek: `report/screenshots/01-dashboard.png`)* |
-| Daireler | *(eklenecek: `report/screenshots/02-apartments.png`)* |
-| Sakinler | *(eklenecek: `report/screenshots/03-residents.png`)* |
-| Arıza Talepleri | *(eklenecek: report/screenshots/04-maintenance-requests.png)* |
-| AI Sınıflandırma | *(eklenecek: `report/screenshots/05-ai-classification.png`)* |
-| Raporlar | *(eklenecek: `report/screenshots/06-reports.png`)* |
-| DemoConsole `demo` | *(eklenecek: `docs/images/democonsole.png`)* |
+| Gösterge Paneli | [01-dashboard](report/screenshots/01-dashboard.jpg) |
+| Daireler | [02-apartments](report/screenshots/02-apartments.jpg) |
+| Sakinler | [03-residents](report/screenshots/03-residents.jpg) |
+| Arıza Talepleri | [04-maintenance-requests](report/screenshots/04-maintenance-requests.jpg) |
+| AI Sınıflandırma | [05-ai-classification](report/screenshots/05-ai-classification.jpg) |
+| Raporlar | [06-reports](report/screenshots/06-reports.jpg) |
+| Rehber (OOP) | [07-contacts](report/screenshots/07-contacts.jpg) |
 
 ## Belgeler
 
@@ -227,26 +226,21 @@ DevExpress içermeyen yalın dotnet build derlemesi teslim şartını karşılam
 | [docs/UI_TASKS.md](docs/UI_TASKS.md) | Arayüz geliştiricisi için görev listesi |
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | Kalite ve güvenlik incelemesi |
 
-## Geliştirme devri
+## Güncel proje durumu
 
-Arayüz çalışması **Bassam**'a devredilecek. Başlangıç noktaları:
-
-- [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md): önce bunu okuyun — sıralı UI görevleri ve korunacak sözleşmeler
-- [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md): ekranlar, DTO'lar, servis çağrıları, kapsam kuralı, hata deseni
-- [docs/UI_TASKS.md](docs/UI_TASKS.md): somut görev listesi (Windows smoke testi önce)
-
-## Proje durumu
-
-- Domain, Application, Infrastructure, AI ve DemoConsole: **tamamlandı ve test edildi** (Linux).
-- Desktop (WinForms): **kod tamamlandı ve derlendi; çalıştırılmadı** (Windows gerekli).
-- DevExpress kaynak entegrasyonu doğrulama bekliyor; GitHub gönderimi ve gerçek ekran görüntüleri henüz yapılmadı.
-
-Ayrıntı: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+- 31.12.2026: Windows standart WinForms çözümü 10 projede 0 hata/uyarı ile derlendi; 379/379 test başarılı.
+- Gerçek GUI açıldı; daire ekleme, düzenleme, arama, AI önerisi ve rapor ekranı gözlendi. [Manuel test raporu](docs/WINDOWS_MANUAL_TEST_REPORT.md).
+- Resmi DevExpress 26.2.3 paketleri restore edildi; gerçek assembly metadata ile 39 kaynakta semantik hata yok. Yetkili DevExpress çalışma testi ve Visual Studio 2026 kurulumu bekliyor.
+- Özel GitHub deposu: https://github.com/MoShbly/apartment-management-oop. Öğretim elemanına erişim verilmelidir.
 
 ## Üniversite teslim belgeleri
 
-- Türkçe proje raporu: report/Proje_Raporu.docx ve report/Proje_Raporu.pdf (Windows kanıtları ve GitHub adresi henüz eksik).
-- Sunum planı ve öğretim elemanı soruları: report/ klasörü.
+**Muhammed Elşibli — 220541609**  
+Fırat Üniversitesi, Teknoloji Fakültesi, Yazılım Mühendisliği Bölümü — Nesne Tabanlı Programlama.
+
+- [Proje raporu (PDF)](report/Proje_Raporu.pdf) ve [düzenlenebilir DOCX](report/Proje_Raporu.docx)
+- [Sunum konuşma metni](report/Sunum_Konusma_Metni_TR.md) ve [örnek sorular](report/Hoca_Sorulari_ve_Cevaplari_TR.md)
+- [Windows teslim durumu](docs/WINDOWS_DELIVERY_STATUS.md)
 
 ## Lisans
 
