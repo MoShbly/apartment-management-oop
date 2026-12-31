@@ -36,7 +36,7 @@ namespace ApartmentManagement.Desktop
             //
             // panelNav
             //
-            this.panelNav.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.panelNav.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.panelNav.Controls.Add(this.btnContacts);
             this.panelNav.Controls.Add(this.btnReports);
             this.panelNav.Controls.Add(this.btnRequests);
@@ -47,25 +47,25 @@ namespace ApartmentManagement.Desktop
             this.panelNav.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelNav.Location = new System.Drawing.Point(0, 0);
             this.panelNav.Name = "panelNav";
-            this.panelNav.Size = new System.Drawing.Size(210, 699);
+            this.panelNav.Size = new System.Drawing.Size(230, 699);
             this.panelNav.TabIndex = 0;
             //
             // lblAppTitle
             //
             this.lblAppTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblAppTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblAppTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblAppTitle.ForeColor = System.Drawing.Color.White;
             this.lblAppTitle.Location = new System.Drawing.Point(0, 0);
             this.lblAppTitle.Name = "lblAppTitle";
             this.lblAppTitle.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.lblAppTitle.Size = new System.Drawing.Size(210, 80);
+            this.lblAppTitle.Size = new System.Drawing.Size(230, 104);
             this.lblAppTitle.TabIndex = 0;
-            this.lblAppTitle.Text = "Apartman\r\nArıza ve Talep Takip";
+            this.lblAppTitle.Text = "Apartman Yönetimi\r\nArıza ve Talep Takip";
             this.lblAppTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // btnDashboard
             //
-            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnDashboard.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnDashboard.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnDashboard.FlatAppearance.BorderSize = 0;
             this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -74,7 +74,7 @@ namespace ApartmentManagement.Desktop
             this.btnDashboard.Location = new System.Drawing.Point(0, 80);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnDashboard.Size = new System.Drawing.Size(210, 46);
+            this.btnDashboard.Size = new System.Drawing.Size(230, 50);
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Gösterge Paneli";
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -83,7 +83,7 @@ namespace ApartmentManagement.Desktop
             //
             // btnApartments
             //
-            this.btnApartments.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnApartments.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnApartments.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnApartments.FlatAppearance.BorderSize = 0;
             this.btnApartments.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -92,7 +92,7 @@ namespace ApartmentManagement.Desktop
             this.btnApartments.Location = new System.Drawing.Point(0, 126);
             this.btnApartments.Name = "btnApartments";
             this.btnApartments.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnApartments.Size = new System.Drawing.Size(210, 46);
+            this.btnApartments.Size = new System.Drawing.Size(230, 50);
             this.btnApartments.TabIndex = 2;
             this.btnApartments.Text = "Daireler";
             this.btnApartments.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -101,7 +101,7 @@ namespace ApartmentManagement.Desktop
             //
             // btnResidents
             //
-            this.btnResidents.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnResidents.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnResidents.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnResidents.FlatAppearance.BorderSize = 0;
             this.btnResidents.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -110,7 +110,7 @@ namespace ApartmentManagement.Desktop
             this.btnResidents.Location = new System.Drawing.Point(0, 172);
             this.btnResidents.Name = "btnResidents";
             this.btnResidents.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnResidents.Size = new System.Drawing.Size(210, 46);
+            this.btnResidents.Size = new System.Drawing.Size(230, 50);
             this.btnResidents.TabIndex = 3;
             this.btnResidents.Text = "Sakinler";
             this.btnResidents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -119,7 +119,7 @@ namespace ApartmentManagement.Desktop
             //
             // btnRequests
             //
-            this.btnRequests.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnRequests.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnRequests.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnRequests.FlatAppearance.BorderSize = 0;
             this.btnRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -128,7 +128,7 @@ namespace ApartmentManagement.Desktop
             this.btnRequests.Location = new System.Drawing.Point(0, 218);
             this.btnRequests.Name = "btnRequests";
             this.btnRequests.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnRequests.Size = new System.Drawing.Size(210, 46);
+            this.btnRequests.Size = new System.Drawing.Size(230, 50);
             this.btnRequests.TabIndex = 4;
             this.btnRequests.Text = "Arıza Talepleri";
             this.btnRequests.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -137,7 +137,7 @@ namespace ApartmentManagement.Desktop
             //
             // btnReports
             //
-            this.btnReports.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnReports.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnReports.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -146,7 +146,7 @@ namespace ApartmentManagement.Desktop
             this.btnReports.Location = new System.Drawing.Point(0, 264);
             this.btnReports.Name = "btnReports";
             this.btnReports.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnReports.Size = new System.Drawing.Size(210, 46);
+            this.btnReports.Size = new System.Drawing.Size(230, 50);
             this.btnReports.TabIndex = 5;
             this.btnReports.Text = "Raporlar";
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -155,7 +155,7 @@ namespace ApartmentManagement.Desktop
             //
             // btnContacts
             //
-            this.btnContacts.BackColor = System.Drawing.Color.FromArgb(37, 47, 63);
+            this.btnContacts.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Navy;
             this.btnContacts.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnContacts.FlatAppearance.BorderSize = 0;
             this.btnContacts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -164,7 +164,7 @@ namespace ApartmentManagement.Desktop
             this.btnContacts.Location = new System.Drawing.Point(0, 310);
             this.btnContacts.Name = "btnContacts";
             this.btnContacts.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnContacts.Size = new System.Drawing.Size(210, 46);
+            this.btnContacts.Size = new System.Drawing.Size(230, 50);
             this.btnContacts.TabIndex = 6;
             this.btnContacts.Text = "Rehber";
             this.btnContacts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -173,12 +173,12 @@ namespace ApartmentManagement.Desktop
             //
             // panelContent
             //
-            this.panelContent.BackColor = System.Drawing.Color.FromArgb(240, 243, 247);
+            this.panelContent.BackColor = ApartmentManagement.Desktop.Common.UiTheme.Canvas;
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelContent.Location = new System.Drawing.Point(210, 0);
+            this.panelContent.Location = new System.Drawing.Point(230, 0);
             this.panelContent.Name = "panelContent";
             this.panelContent.Padding = new System.Windows.Forms.Padding(12);
-            this.panelContent.Size = new System.Drawing.Size(990, 699);
+            this.panelContent.Size = new System.Drawing.Size(970, 699);
             this.panelContent.TabIndex = 1;
             //
             // statusStrip

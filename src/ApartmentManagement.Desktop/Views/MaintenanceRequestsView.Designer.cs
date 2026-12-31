@@ -24,38 +24,27 @@ namespace ApartmentManagement.Desktop.Views
         /// </summary>
         private void InitializeComponent()
         {
-            this.gridRequests = new System.Windows.Forms.DataGridView();
-            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTitle = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPriority = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colResident = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colApartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAiCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAiConfidence = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAiOverridden = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colCreatedAt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridRequests = new DesktopGrid();
             this.lblDescription = new System.Windows.Forms.Label();
-            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.txtDescription = new DesktopMemo();
             this.actionPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnChangeStatus = new System.Windows.Forms.Button();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnAdd = new DesktopButton();
+            this.btnEdit = new DesktopButton();
+            this.btnDelete = new DesktopButton();
+            this.btnChangeStatus = new DesktopButton();
+            this.btnRefresh = new DesktopButton();
             this.lblCount = new System.Windows.Forms.Label();
             this.filterPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.lblCategory = new System.Windows.Forms.Label();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblPriority = new System.Windows.Forms.Label();
-            this.cmbPriority = new System.Windows.Forms.ComboBox();
+            this.cmbPriority = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblStatus = new System.Windows.Forms.Label();
-            this.cmbStatus = new System.Windows.Forms.ComboBox();
+            this.cmbStatus = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblSearch = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.btnFilter = new System.Windows.Forms.Button();
-            this.btnClearFilter = new System.Windows.Forms.Button();
+            this.txtSearch = new DesktopTextEdit();
+            this.btnFilter = new DesktopButton();
+            this.btnClearFilter = new DesktopButton();
             this.lblTitle = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.gridRequests)).BeginInit();
             this.actionPanel.SuspendLayout();
@@ -64,114 +53,24 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridRequests
             //
-            this.gridRequests.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colId,
-            this.colTitle,
-            this.colCategory,
-            this.colPriority,
-            this.colStatus,
-            this.colResident,
-            this.colApartment,
-            this.colAiCategory,
-            this.colAiConfidence,
-            this.colAiOverridden,
-            this.colCreatedAt});
-            this.gridRequests.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridRequests,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Id", "No", 40),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Title", "Başlık", 160),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("CategoryDisplay", "Kategori", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("PriorityDisplay", "Öncelik", 60),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("StatusDisplay", "Durum", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ResidentFullName", "Sakin", 110),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ApartmentNumber", "Daire", 50),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("AiSuggestedCategoryDisplay", "AI Önerisi", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("AiConfidence", "AI Güveni", 60, Format: "P0"),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("IsAiSuggestionOverridden", "Öneri Değişti", 60, IsCheckBox: true),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("CreatedAt", "Oluşturma", 90));
             this.gridRequests.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridRequests.Size = new System.Drawing.Size(800, 400);
             this.gridRequests.Name = "gridRequests";
             this.gridRequests.TabIndex = 0;
-            this.gridRequests.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridRequests_CellDoubleClick);
-            this.gridRequests.SelectionChanged += new System.EventHandler(this.gridRequests_SelectionChanged);
-            //
-            // colId
-            //
-            this.colId.DataPropertyName = "Id";
-            this.colId.FillWeight = 40F;
-            this.colId.HeaderText = "No";
-            this.colId.Name = "colId";
-            this.colId.ReadOnly = true;
-            //
-            // colTitle
-            //
-            this.colTitle.DataPropertyName = "Title";
-            this.colTitle.FillWeight = 160F;
-            this.colTitle.HeaderText = "Başlık";
-            this.colTitle.Name = "colTitle";
-            this.colTitle.ReadOnly = true;
-            //
-            // colCategory
-            //
-            this.colCategory.DataPropertyName = "CategoryDisplay";
-            this.colCategory.FillWeight = 80F;
-            this.colCategory.HeaderText = "Kategori";
-            this.colCategory.Name = "colCategory";
-            this.colCategory.ReadOnly = true;
-            //
-            // colPriority
-            //
-            this.colPriority.DataPropertyName = "PriorityDisplay";
-            this.colPriority.FillWeight = 60F;
-            this.colPriority.HeaderText = "Öncelik";
-            this.colPriority.Name = "colPriority";
-            this.colPriority.ReadOnly = true;
-            //
-            // colStatus
-            //
-            this.colStatus.DataPropertyName = "StatusDisplay";
-            this.colStatus.FillWeight = 80F;
-            this.colStatus.HeaderText = "Durum";
-            this.colStatus.Name = "colStatus";
-            this.colStatus.ReadOnly = true;
-            //
-            // colResident
-            //
-            this.colResident.DataPropertyName = "ResidentFullName";
-            this.colResident.FillWeight = 110F;
-            this.colResident.HeaderText = "Sakin";
-            this.colResident.Name = "colResident";
-            this.colResident.ReadOnly = true;
-            //
-            // colApartment
-            //
-            this.colApartment.DataPropertyName = "ApartmentNumber";
-            this.colApartment.FillWeight = 50F;
-            this.colApartment.HeaderText = "Daire";
-            this.colApartment.Name = "colApartment";
-            this.colApartment.ReadOnly = true;
-            //
-            // colAiCategory
-            //
-            this.colAiCategory.DataPropertyName = "AiSuggestedCategoryDisplay";
-            this.colAiCategory.FillWeight = 80F;
-            this.colAiCategory.HeaderText = "AI Önerisi";
-            this.colAiCategory.Name = "colAiCategory";
-            this.colAiCategory.ReadOnly = true;
-            //
-            // colAiConfidence
-            //
-            this.colAiConfidence.DataPropertyName = "AiConfidence";
-            this.colAiConfidence.DefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { Format = "P0" };
-            this.colAiConfidence.FillWeight = 60F;
-            this.colAiConfidence.HeaderText = "AI Güveni";
-            this.colAiConfidence.Name = "colAiConfidence";
-            this.colAiConfidence.ReadOnly = true;
-            //
-            // colAiOverridden
-            //
-            this.colAiOverridden.DataPropertyName = "IsAiSuggestionOverridden";
-            this.colAiOverridden.FillWeight = 60F;
-            this.colAiOverridden.HeaderText = "Öneri Değişti";
-            this.colAiOverridden.Name = "colAiOverridden";
-            this.colAiOverridden.ReadOnly = true;
-            //
-            // colCreatedAt
-            //
-            this.colCreatedAt.DataPropertyName = "CreatedAt";
-            this.colCreatedAt.FillWeight = 90F;
-            this.colCreatedAt.HeaderText = "Oluşturma";
-            this.colCreatedAt.Name = "colCreatedAt";
-            this.colCreatedAt.ReadOnly = true;
+            ApartmentManagement.Desktop.Common.GridStyler.OnRowActivated(this.gridRequests, this.gridRequests_CellDoubleClick);
+            ApartmentManagement.Desktop.Common.GridStyler.OnSelectionChanged(this.gridRequests, this.gridRequests_SelectionChanged);
             //
             // lblDescription
             //
@@ -186,9 +85,17 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.txtDescription.BackColor = System.Drawing.SystemColors.Window;
             this.txtDescription.Dock = System.Windows.Forms.DockStyle.Bottom;
+#if !USE_DEVEXPRESS
             this.txtDescription.Multiline = true;
+#endif
+#if USE_DEVEXPRESS
+            this.txtDescription.Properties.ReadOnly = true;
+#else
             this.txtDescription.ReadOnly = true;
+#endif
+#if !USE_DEVEXPRESS
             this.txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+#endif
             this.txtDescription.Size = new System.Drawing.Size(800, 70);
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.TabIndex = 2;
@@ -212,7 +119,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnAdd.Size = new System.Drawing.Size(100, 30);
             this.btnAdd.Text = "Yeni Talep";
+#if !USE_DEVEXPRESS
             this.btnAdd.UseVisualStyleBackColor = true;
+#endif
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.TabIndex = 0;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
@@ -221,7 +130,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnEdit.Size = new System.Drawing.Size(90, 30);
             this.btnEdit.Text = "Düzenle";
+#if !USE_DEVEXPRESS
             this.btnEdit.UseVisualStyleBackColor = true;
+#endif
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.TabIndex = 1;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
@@ -230,7 +141,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnDelete.Size = new System.Drawing.Size(90, 30);
             this.btnDelete.Text = "Sil";
+#if !USE_DEVEXPRESS
             this.btnDelete.UseVisualStyleBackColor = true;
+#endif
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.TabIndex = 2;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -239,7 +152,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnChangeStatus.Size = new System.Drawing.Size(120, 30);
             this.btnChangeStatus.Text = "Durum Değiştir";
+#if !USE_DEVEXPRESS
             this.btnChangeStatus.UseVisualStyleBackColor = true;
+#endif
             this.btnChangeStatus.Name = "btnChangeStatus";
             this.btnChangeStatus.TabIndex = 3;
             this.btnChangeStatus.Click += new System.EventHandler(this.btnChangeStatus_Click);
@@ -248,7 +163,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnRefresh.Size = new System.Drawing.Size(90, 30);
             this.btnRefresh.Text = "Yenile";
+#if !USE_DEVEXPRESS
             this.btnRefresh.UseVisualStyleBackColor = true;
+#endif
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.TabIndex = 4;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
@@ -290,8 +207,12 @@ namespace ApartmentManagement.Desktop.Views
             //
             // cmbCategory
             //
+#if !USE_DEVEXPRESS
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbCategory.FormattingEnabled = true;
+#endif
             this.cmbCategory.Size = new System.Drawing.Size(120, 23);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.TabIndex = 1;
@@ -306,8 +227,12 @@ namespace ApartmentManagement.Desktop.Views
             //
             // cmbPriority
             //
+#if !USE_DEVEXPRESS
             this.cmbPriority.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbPriority.FormattingEnabled = true;
+#endif
             this.cmbPriority.Size = new System.Drawing.Size(100, 23);
             this.cmbPriority.Name = "cmbPriority";
             this.cmbPriority.TabIndex = 3;
@@ -322,8 +247,12 @@ namespace ApartmentManagement.Desktop.Views
             //
             // cmbStatus
             //
+#if !USE_DEVEXPRESS
             this.cmbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbStatus.FormattingEnabled = true;
+#endif
             this.cmbStatus.Size = new System.Drawing.Size(120, 23);
             this.cmbStatus.Name = "cmbStatus";
             this.cmbStatus.TabIndex = 5;
@@ -347,7 +276,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnFilter.Size = new System.Drawing.Size(80, 30);
             this.btnFilter.Text = "Filtrele";
+#if !USE_DEVEXPRESS
             this.btnFilter.UseVisualStyleBackColor = true;
+#endif
             this.btnFilter.Name = "btnFilter";
             this.btnFilter.TabIndex = 8;
             this.btnFilter.Click += new System.EventHandler(this.btnFilter_Click);
@@ -356,7 +287,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnClearFilter.Size = new System.Drawing.Size(80, 30);
             this.btnClearFilter.Text = "Temizle";
+#if !USE_DEVEXPRESS
             this.btnClearFilter.UseVisualStyleBackColor = true;
+#endif
             this.btnClearFilter.Name = "btnClearFilter";
             this.btnClearFilter.TabIndex = 9;
             this.btnClearFilter.Click += new System.EventHandler(this.btnClearFilter_Click);
@@ -397,38 +330,27 @@ namespace ApartmentManagement.Desktop.Views
 
         #endregion
 
-        private System.Windows.Forms.DataGridView gridRequests;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTitle;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colPriority;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colResident;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colApartment;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAiCategory;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAiConfidence;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colAiOverridden;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCreatedAt;
+        private DesktopGrid gridRequests;
         private System.Windows.Forms.Label lblDescription;
-        private System.Windows.Forms.TextBox txtDescription;
+        private DesktopMemo txtDescription;
         private System.Windows.Forms.FlowLayoutPanel actionPanel;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnChangeStatus;
-        private System.Windows.Forms.Button btnRefresh;
+        private DesktopButton btnAdd;
+        private DesktopButton btnEdit;
+        private DesktopButton btnDelete;
+        private DesktopButton btnChangeStatus;
+        private DesktopButton btnRefresh;
         private System.Windows.Forms.Label lblCount;
         private System.Windows.Forms.FlowLayoutPanel filterPanel;
         private System.Windows.Forms.Label lblCategory;
-        private System.Windows.Forms.ComboBox cmbCategory;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbCategory;
         private System.Windows.Forms.Label lblPriority;
-        private System.Windows.Forms.ComboBox cmbPriority;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbPriority;
         private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.ComboBox cmbStatus;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbStatus;
         private System.Windows.Forms.Label lblSearch;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Button btnFilter;
-        private System.Windows.Forms.Button btnClearFilter;
+        private DesktopTextEdit txtSearch;
+        private DesktopButton btnFilter;
+        private DesktopButton btnClearFilter;
         private System.Windows.Forms.Label lblTitle;
     }
 }

@@ -248,7 +248,7 @@ DemoConsole `demo` komutu 4.–5. adımlarda aynı akışı çalıştırır: ön
 talebi oluşturur ("Değiştirildi: Hayır (öneri kabul edildi)").
 
 Bilinen boşluk: talep **düzenlenirken** yeni bir öneri alınırsa saklanmaz (`UpdateMaintenanceRequestDto`'da
-AI alanları yok). Bkz. `docs/BASSAM_TASKS.md`.
+AI alanları yok). Bkz. `docs/UI_TASKS.md`.
 
 ## 9. Yeniden eğitme
 

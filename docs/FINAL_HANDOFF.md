@@ -3,10 +3,10 @@
 **Proje:** Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
 **Tarih:** 2026-12-20
 **Dal (branch):** `feat/apartment-management-oop-mvp`
-**Hedef okuyucu:** Bassam (UI geliştirici) ve proje sahibi öğrenci
+**Hedef okuyucu:** Proje sahibi öğrenci
 
 Bu belge bir **başlangıç noktasıdır**; ayrıntılar için şu belgelere bağlantı verir:
-[`UI_HANDOFF.md`](UI_HANDOFF.md) (ekran ve alan ayrıntıları), [`BASSAM_TASKS.md`](BASSAM_TASKS.md) (görev ve el testi listesi),
+[`UI_HANDOFF.md`](UI_HANDOFF.md) (ekran ve alan ayrıntıları), [`UI_TASKS.md`](UI_TASKS.md) (görev ve el testi listesi),
 [`REQUIREMENTS_COMPLIANCE.md`](REQUIREMENTS_COMPLIANCE.md) (gereksinim durumu), [`QA_REPORT.md`](QA_REPORT.md) (bilinen bulgular).
 
 ---
@@ -79,7 +79,7 @@ dotnet run --project src/ApartmentManagement.Desktop
 
 ---
 
-## 4. Bassam için UI görevleri
+## 4. UI görevleri
 
 Mevcut durum: 6 ekran (`Views/*`) + 4 diyalog (`Forms/*`) + `MainForm` gezinme menüsü. Hepsi Designer uyumlu
 `partial class` + `.Designer.cs`. Meşgul durumu `Common/UiOperation.cs` (ekranı kilitler + bekleme imleci),
@@ -98,7 +98,7 @@ hata gösterimi `MessageBox` ile yapılıyor; alan bazlı doğrulama geri bildir
 | 7 | Tutarlı gezinme | `MainForm*` | Sol menü + aktif buton rengi, ekran önbelleği | Ortak başlık/araç çubuğu düzeni, klavye kısayolları (Ctrl+1..6), sekme sırası | Her ekranda aynı buton yerleşimi; Tab sırası mantıklı |
 | 8 | Yükleme ve hata durumları | `Common/UiOperation.cs`, `Common/UiErrorHandler.cs`, `Views/ViewBase.cs` | Ekran kilitlenir + bekleme imleci; MessageBox | "Yükleniyor..." etiketi/ilerleme çubuğu, boş liste mesajı ("Kayıt bulunamadı"), AI ilk eğitim için belirgin gösterge | Hiçbir işlemde çift tıklama iki kayıt oluşturmaz; ham istisna metni kullanıcıya görünmez |
 | 9 | Form doğrulama geri bildirimi | `Forms/*EditForm.cs` | Hatalar kaydette MessageBox ile | `ErrorProvider` ile alan yanında uyarı; `DomainValidationException.FieldName` ile ilgili alanı işaretle | Boş/hatalı alan, kaydetmeden önce alan yanında gösterilir; mesajlar Türkçe |
-| 10 | Tüm UI etkileşimlerini test et | Tüm ekranlar | **Hiç çalıştırılmadı** | `BASSAM_TASKS.md` §5 el testi listesini Windows'ta uygula; ekran görüntüsü al (`README.md` "Ekran Görüntüleri") | Liste tamamen geçti; bulunan hatalar not edildi |
+| 10 | Tüm UI etkileşimlerini test et | Tüm ekranlar | **Hiç çalıştırılmadı** | `UI_TASKS.md` §5 el testi listesini Windows'ta uygula; ekran görüntüsü al (`README.md` "Ekran Görüntüleri") | Liste tamamen geçti; bulunan hatalar not edildi |
 
 **Bilinen UI eksikleri** (ayrıntı: `UI_HANDOFF.md` §13–14): raporda CSV filtreyi yok sayıyor · mevcut talebi düzenlerken
 alınan AI önerisi saklanmıyor (servis değişikliği gerekebilir — önce konuşun) · yenilemede seçim kayboluyor · log temizliği yok.
@@ -137,7 +137,7 @@ Zorunluluğu **doğrulanamadı**. Zorunluysa, iş mantığına dokunmadan yalnı
    · `MessageBox` → `XtraMessageBox` · rapor → `XtraReport` (PDF/Excel dışa aktarma) · gösterge → `ChartControl`/`TileControl`.
 5. **Sıra:** önce `MainForm` + bir ekran (Daireler) ile kanıt (proof of concept) → onay → diğer ekranlar.
    `ServiceRunner`, `UiOperation`, `UiErrorHandler` aynen kullanılmaya devam eder.
-6. **Kabul:** aynı el testi listesi (`BASSAM_TASKS.md` §5) DevExpress sürümünde de geçmeli; `dotnet test` 379/379 kalmalı.
+6. **Kabul:** aynı el testi listesi (`UI_TASKS.md` §5) DevExpress sürümünde de geçmeli; `dotnet test` 379/379 kalmalı.
 
 ---
 
@@ -176,8 +176,6 @@ gh repo create ApartmentManagement --private --source . --remote origin \
 git push -u origin main
 git push -u origin feat/apartment-management-oop-mvp
 
-# Bassam'ı ortak çalışan olarak ekle (yalnız GitHub kullanıcı adı biliniyorsa):
-gh api -X PUT repos/<github-kullanici-adi>/ApartmentManagement/collaborators/<bassam-kullanici-adi> -f permission=push
 ```
 
 ---
@@ -198,10 +196,18 @@ gh api -X PUT repos/<github-kullanici-adi>/ApartmentManagement/collaborators/<ba
 ## 9. Sıradaki incelenecek belgeler ve dosyalar
 
 1. `docs/REQUIREMENTS_COMPLIANCE.md` — föy gelince ilk güncellenecek belge.
-2. `docs/FINAL_HANDOFF.md` (bu belge) ve `docs/BASSAM_TASKS.md` §5 — Windows el testi listesi.
+2. `docs/FINAL_HANDOFF.md` (bu belge) ve `docs/UI_TASKS.md` §5 — Windows el testi listesi.
 3. `docs/UI_HANDOFF.md` — ekran/alan/servis ayrıntıları.
 4. `src/ApartmentManagement.Desktop/Program.cs` — composition root ve başlangıç hata yönetimi.
 5. `src/ApartmentManagement.Desktop/Common/ServiceRunner.cs`, `UiOperation.cs`, `UiErrorHandler.cs` — UI altyapısı.
 6. `src/ApartmentManagement.Desktop/Forms/RequestEditForm.cs` — AI öneri/kabul/override akışı.
 7. `docs/QA_REPORT.md` ve `docs/PROJECT_STATUS.md` — açık bulgular ve tamamlanma listesi.
 8. `docs/DEMO_GUIDE.md` — sunum senaryosu (Desktop çalışınca güncellenmeli).
+
+## 31.12.2026 — Güncel durum (önceki denetimlerin yerine geçer)
+- .NET SDK 10.0.405 ve WindowsDesktop Runtime 10.0.16 kurulu; Visual Studio 2022 mevcut, 2026 ve yetkili DevExpress kurulumu bekliyor.
+- Standart WinForms yapılandırmasında güncel 10 proje restore/build başarılı, 0 hata ve 0 uyarı.
+- Dört güncel test projesi VSTest ile çalıştırıldı: 119 + 87 + 81 + 92 = 379/379 başarılı, 0 başarısız, 0 atlanan.
+- Güncel DemoConsole, izole SQLite ve model dosyalarıyla 11 adımlı gösterimi tamamladı; AI tahmini ve 12 kayıtlık CSV dışa aktarma başarılı.
+- Lisanslı DevExpress modu ve etkileşimli GUI henüz doğrulanmadı; gerçek ekran görüntüleri bekliyor.
+- Özel geliştirme sürümünün yüklenmesi kullanıcı tarafından onaylandı. GitHub CLI 2.108.0 kurulu; MoShbly oturumunda HTTP 401 alındı, yeniden kimlik doğrulaması gerekiyor. Henüz doğrulanmış uzak depo veya push yok.

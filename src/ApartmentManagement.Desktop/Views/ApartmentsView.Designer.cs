@@ -24,21 +24,16 @@ namespace ApartmentManagement.Desktop.Views
         /// </summary>
         private void InitializeComponent()
         {
-            this.gridApartments = new System.Windows.Forms.DataGridView();
-            this.colNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colFloor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colResidentCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCreatedAt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridApartments = new DesktopGrid();
             this.toolbar = new System.Windows.Forms.FlowLayoutPanel();
             this.lblSearch = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnChangeStatus = new System.Windows.Forms.Button();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.txtSearch = new DesktopTextEdit();
+            this.btnSearch = new DesktopButton();
+            this.btnAdd = new DesktopButton();
+            this.btnEdit = new DesktopButton();
+            this.btnDelete = new DesktopButton();
+            this.btnChangeStatus = new DesktopButton();
+            this.btnRefresh = new DesktopButton();
             this.lblTitle = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.gridApartments)).BeginInit();
             this.toolbar.SuspendLayout();
@@ -46,58 +41,17 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridApartments
             //
-            this.gridApartments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colNumber,
-            this.colFloor,
-            this.colStatus,
-            this.colResidentCount,
-            this.colCreatedAt});
-            this.gridApartments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridApartments,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ApartmentNumber", "Daire No", 100),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Floor", "Kat", 60),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("StatusDisplay", "Durum", 90),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ResidentCount", "Sakin Sayısı", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("CreatedAt", "Kayıt Tarihi", 90));
             this.gridApartments.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridApartments.Size = new System.Drawing.Size(800, 400);
             this.gridApartments.Name = "gridApartments";
             this.gridApartments.TabIndex = 0;
-            this.gridApartments.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridApartments_CellDoubleClick);
-            //
-            // colNumber
-            //
-            this.colNumber.DataPropertyName = "ApartmentNumber";
-            this.colNumber.FillWeight = 100F;
-            this.colNumber.HeaderText = "Daire No";
-            this.colNumber.Name = "colNumber";
-            this.colNumber.ReadOnly = true;
-            //
-            // colFloor
-            //
-            this.colFloor.DataPropertyName = "Floor";
-            this.colFloor.FillWeight = 60F;
-            this.colFloor.HeaderText = "Kat";
-            this.colFloor.Name = "colFloor";
-            this.colFloor.ReadOnly = true;
-            //
-            // colStatus
-            //
-            this.colStatus.DataPropertyName = "StatusDisplay";
-            this.colStatus.FillWeight = 90F;
-            this.colStatus.HeaderText = "Durum";
-            this.colStatus.Name = "colStatus";
-            this.colStatus.ReadOnly = true;
-            //
-            // colResidentCount
-            //
-            this.colResidentCount.DataPropertyName = "ResidentCount";
-            this.colResidentCount.FillWeight = 80F;
-            this.colResidentCount.HeaderText = "Sakin Sayısı";
-            this.colResidentCount.Name = "colResidentCount";
-            this.colResidentCount.ReadOnly = true;
-            //
-            // colCreatedAt
-            //
-            this.colCreatedAt.DataPropertyName = "CreatedAt";
-            this.colCreatedAt.FillWeight = 90F;
-            this.colCreatedAt.HeaderText = "Kayıt Tarihi";
-            this.colCreatedAt.Name = "colCreatedAt";
-            this.colCreatedAt.ReadOnly = true;
+            ApartmentManagement.Desktop.Common.GridStyler.OnRowActivated(this.gridApartments, this.gridApartments_CellDoubleClick);
             //
             // toolbar
             //
@@ -135,7 +89,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnSearch.Size = new System.Drawing.Size(80, 30);
             this.btnSearch.Text = "Ara";
+#if !USE_DEVEXPRESS
             this.btnSearch.UseVisualStyleBackColor = true;
+#endif
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.TabIndex = 2;
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
@@ -144,7 +100,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnAdd.Size = new System.Drawing.Size(90, 30);
             this.btnAdd.Text = "Ekle";
+#if !USE_DEVEXPRESS
             this.btnAdd.UseVisualStyleBackColor = true;
+#endif
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.TabIndex = 3;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
@@ -153,7 +111,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnEdit.Size = new System.Drawing.Size(90, 30);
             this.btnEdit.Text = "Düzenle";
+#if !USE_DEVEXPRESS
             this.btnEdit.UseVisualStyleBackColor = true;
+#endif
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.TabIndex = 4;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
@@ -162,7 +122,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnDelete.Size = new System.Drawing.Size(90, 30);
             this.btnDelete.Text = "Sil";
+#if !USE_DEVEXPRESS
             this.btnDelete.UseVisualStyleBackColor = true;
+#endif
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.TabIndex = 5;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -171,7 +133,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnChangeStatus.Size = new System.Drawing.Size(120, 30);
             this.btnChangeStatus.Text = "Durum Değiştir";
+#if !USE_DEVEXPRESS
             this.btnChangeStatus.UseVisualStyleBackColor = true;
+#endif
             this.btnChangeStatus.Name = "btnChangeStatus";
             this.btnChangeStatus.TabIndex = 6;
             this.btnChangeStatus.Click += new System.EventHandler(this.btnChangeStatus_Click);
@@ -180,7 +144,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnRefresh.Size = new System.Drawing.Size(90, 30);
             this.btnRefresh.Text = "Yenile";
+#if !USE_DEVEXPRESS
             this.btnRefresh.UseVisualStyleBackColor = true;
+#endif
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.TabIndex = 7;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
@@ -216,21 +182,16 @@ namespace ApartmentManagement.Desktop.Views
 
         #endregion
 
-        private System.Windows.Forms.DataGridView gridApartments;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colNumber;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colFloor;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colResidentCount;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCreatedAt;
+        private DesktopGrid gridApartments;
         private System.Windows.Forms.FlowLayoutPanel toolbar;
         private System.Windows.Forms.Label lblSearch;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnChangeStatus;
-        private System.Windows.Forms.Button btnRefresh;
+        private DesktopTextEdit txtSearch;
+        private DesktopButton btnSearch;
+        private DesktopButton btnAdd;
+        private DesktopButton btnEdit;
+        private DesktopButton btnDelete;
+        private DesktopButton btnChangeStatus;
+        private DesktopButton btnRefresh;
         private System.Windows.Forms.Label lblTitle;
     }
 }

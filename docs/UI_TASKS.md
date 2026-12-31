@@ -1,10 +1,10 @@
-# Bassam İçin Görev Listesi (UI Developer Tasks)
+# UI Görev Listesi (UI Developer Tasks)
 
 **Tarih:** 2026-12-19 · **Hazırlayan:** proje ekibi · **Ana referans:** `docs/UI_HANDOFF.md` (ekranlar, DTO'lar,
 kapsam kuralı, hata deseni, DevExpress notları)
 
-Merhaba Bassam. İş mantığı, veritabanı ve yapay zeka hazır ve test edildi (379 test). WinForms arayüzü yazıldı ve
-**derleniyor**, ama **hiç çalıştırılmadı**: geliştirme Linux'ta yapıldı. Senin ilk işin Windows'ta açıp denemek.
+İş mantığı, veritabanı ve yapay zeka hazır ve test edildi (379 test). WinForms arayüzü yazıldı ve
+**derleniyor**, ama **hiç çalıştırılmadı**: geliştirme Linux'ta yapıldı. İlk adım Windows'ta açıp denemektir.
 
 Temel kural: **arayüzde iş kuralı veya veritabanı kodu yazma.** Her şey `ServiceRunner` üzerinden `I*Service`
 arayüzleriyle yapılır (`docs/UI_HANDOFF.md` §8–10). Bir kural eksikse arayüze değil Application/Domain'e eklenmeli,

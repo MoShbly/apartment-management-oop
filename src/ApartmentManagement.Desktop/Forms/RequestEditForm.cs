@@ -14,7 +14,7 @@ namespace ApartmentManagement.Desktop.Forms;
 /// veya kategoriyi/önceliği elle seçer (override). Yeni talepte AI önerisi (AiSuggestedCategory/AiConfidence)
 /// kabul edilsin ya da edilmesin kaydedilir; böylece raporlarda "öneri değiştirildi mi" görülebilir.
 /// </summary>
-public partial class RequestEditForm : Form
+public partial class RequestEditForm : DesktopForm
 {
     private readonly ServiceRunner? _runner;
     private readonly MaintenanceRequestDto? _existing;
@@ -24,6 +24,7 @@ public partial class RequestEditForm : Form
     public RequestEditForm()
     {
         InitializeComponent();
+        ApplyDialogLayout();
     }
 
     /// <param name="runner">Servis çalıştırıcı.</param>
@@ -31,13 +32,14 @@ public partial class RequestEditForm : Form
     public RequestEditForm(ServiceRunner runner, MaintenanceRequestDto? existing)
     {
         InitializeComponent();
+        ApplyDialogLayout();
         _runner = runner;
         _existing = existing;
 
         cmbCategory.SetOptions(EnumOptions.Categories(), existing?.Category ?? RequestCategory.Other);
         cmbPriority.SetOptions(EnumOptions.Priorities(), existing?.Priority ?? RequestPriority.Medium);
-        cmbCategory.SelectedIndexChanged += (_, _) => UpdateAiState();
-        cmbPriority.SelectedIndexChanged += (_, _) => UpdateAiState();
+        cmbCategory.OptionChanged += (_, _) => UpdateAiState();
+        cmbPriority.OptionChanged += (_, _) => UpdateAiState();
 
         if (existing is null)
         {
@@ -81,12 +83,44 @@ public partial class RequestEditForm : Form
             cmbResident.SetOptions(options);
         });
 
-        if (cmbResident.Items.Count == 0)
+        if (cmbResident.OptionCount == 0)
         {
             btnSave.Enabled = false;
             MessageBox.Show(this, "Kayıtlı sakin yok. Talep oluşturmadan önce Sakinler ekranından bir sakin ekleyin.",
                 "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+    }
+
+    private void ApplyDialogLayout()
+    {
+        var body = DialogLayout.Create(this, "Arıza ve talep bilgileri", new Size(820, 750), btnSave, btnCancel);
+        DialogLayout.AddField(body, lblResident, cmbResident);
+        DialogLayout.AddField(body, lblTitleField, txtTitle);
+        DialogLayout.AddField(body, lblDescriptionField, txtDescription, 100);
+        DialogLayout.AddFullRow(body, btnSuggest);
+        DialogLayout.AddFullRow(body, lblAiBusy);
+        grpAi.SuspendLayout();
+        grpAi.Controls.Clear();
+        grpAi.AutoSize = true;
+        grpAi.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        grpAi.Font = UiTheme.Strong;
+        grpAi.ForeColor = UiTheme.TealDark;
+        grpAi.BackColor = UiTheme.Surface;
+        grpAi.Padding = new Padding(10, 14, 10, 8);
+        var suggestion = DialogLayout.CreateFields();
+        DialogLayout.AddField(suggestion, lblAiCategoryCaption, lblAiCategory);
+        DialogLayout.AddField(suggestion, lblAiConfidenceCaption, lblAiConfidence);
+        DialogLayout.AddField(suggestion, lblAiPriorityCaption, lblAiPriority);
+        DialogLayout.AddField(suggestion, lblAiScoresCaption, lblAiScores);
+        DialogLayout.AddFullRow(suggestion, lblAiExplanation);
+        DialogLayout.AddFullRow(suggestion, lblLowConfidence);
+        DialogLayout.AddFullRow(suggestion, btnAcceptSuggestion);
+        grpAi.Controls.Add(suggestion);
+        grpAi.ResumeLayout(true);
+        DialogLayout.AddFullRow(body, grpAi);
+        DialogLayout.AddField(body, lblCategory, cmbCategory);
+        DialogLayout.AddField(body, lblPriority, cmbPriority);
+        DialogLayout.AddFullRow(body, lblAiState);
     }
 
     private async void btnSuggest_Click(object? sender, EventArgs e)

@@ -15,12 +15,14 @@ public partial class ResidentsView : ViewBase
     public ResidentsView()
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
     }
 
     public ResidentsView(ServiceRunner runner)
         : base(runner)
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
         GridStyler.Apply(gridResidents);
     }
 
@@ -57,13 +59,7 @@ public partial class ResidentsView : ViewBase
 
     private async void btnEdit_Click(object? sender, EventArgs e) => await EditSelectedAsync();
 
-    private async void gridResidents_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
-    {
-        if (e.RowIndex >= 0)
-        {
-            await EditSelectedAsync();
-        }
-    }
+    private async void gridResidents_CellDoubleClick(object? sender, EventArgs e) => await EditSelectedAsync();
 
     private async Task EditSelectedAsync()
     {

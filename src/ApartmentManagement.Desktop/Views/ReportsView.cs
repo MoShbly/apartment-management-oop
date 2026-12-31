@@ -17,12 +17,14 @@ public partial class ReportsView : ViewBase
     public ReportsView()
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
     }
 
     public ReportsView(ServiceRunner runner)
         : base(runner)
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
         foreach (var grid in new[] { gridCategory, gridPriority, gridStatus, gridOpenHigh })
         {
             GridStyler.Apply(grid);

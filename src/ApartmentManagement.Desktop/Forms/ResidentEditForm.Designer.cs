@@ -25,19 +25,19 @@ namespace ApartmentManagement.Desktop.Forms
         private void InitializeComponent()
         {
             this.lblFirstName = new System.Windows.Forms.Label();
-            this.txtFirstName = new System.Windows.Forms.TextBox();
+            this.txtFirstName = new DesktopTextEdit();
             this.lblLastName = new System.Windows.Forms.Label();
-            this.txtLastName = new System.Windows.Forms.TextBox();
+            this.txtLastName = new DesktopTextEdit();
             this.lblPhone = new System.Windows.Forms.Label();
-            this.txtPhone = new System.Windows.Forms.TextBox();
+            this.txtPhone = new DesktopTextEdit();
             this.lblPhoneHint = new System.Windows.Forms.Label();
             this.lblEmail = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.txtEmail = new DesktopTextEdit();
             this.lblApartment = new System.Windows.Forms.Label();
-            this.cmbApartment = new System.Windows.Forms.ComboBox();
+            this.cmbApartment = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblOptional = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new DesktopButton();
+            this.btnCancel = new DesktopButton();
             this.SuspendLayout();
             //
             // lblFirstName
@@ -119,8 +119,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbApartment
             //
+#if !USE_DEVEXPRESS
             this.cmbApartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbApartment.FormattingEnabled = true;
+#endif
             this.cmbApartment.Location = new System.Drawing.Point(130, 160);
             this.cmbApartment.Size = new System.Drawing.Size(270, 23);
             this.cmbApartment.Name = "cmbApartment";
@@ -140,7 +144,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnSave.Location = new System.Drawing.Point(214, 222);
             this.btnSave.Size = new System.Drawing.Size(90, 30);
             this.btnSave.Text = "Kaydet";
+#if !USE_DEVEXPRESS
             this.btnSave.UseVisualStyleBackColor = true;
+#endif
             this.btnSave.Name = "btnSave";
             this.btnSave.TabIndex = 12;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -150,7 +156,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnCancel.Location = new System.Drawing.Point(310, 222);
             this.btnCancel.Size = new System.Drawing.Size(90, 30);
             this.btnCancel.Text = "İptal";
+#if !USE_DEVEXPRESS
             this.btnCancel.UseVisualStyleBackColor = true;
+#endif
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.TabIndex = 13;
@@ -190,18 +198,18 @@ namespace ApartmentManagement.Desktop.Forms
         #endregion
 
         private System.Windows.Forms.Label lblFirstName;
-        private System.Windows.Forms.TextBox txtFirstName;
+        private DesktopTextEdit txtFirstName;
         private System.Windows.Forms.Label lblLastName;
-        private System.Windows.Forms.TextBox txtLastName;
+        private DesktopTextEdit txtLastName;
         private System.Windows.Forms.Label lblPhone;
-        private System.Windows.Forms.TextBox txtPhone;
+        private DesktopTextEdit txtPhone;
         private System.Windows.Forms.Label lblPhoneHint;
         private System.Windows.Forms.Label lblEmail;
-        private System.Windows.Forms.TextBox txtEmail;
+        private DesktopTextEdit txtEmail;
         private System.Windows.Forms.Label lblApartment;
-        private System.Windows.Forms.ComboBox cmbApartment;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbApartment;
         private System.Windows.Forms.Label lblOptional;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
+        private DesktopButton btnSave;
+        private DesktopButton btnCancel;
     }
 }

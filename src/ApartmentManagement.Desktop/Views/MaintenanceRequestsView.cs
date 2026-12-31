@@ -17,12 +17,14 @@ public partial class MaintenanceRequestsView : ViewBase
     public MaintenanceRequestsView()
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
     }
 
     public MaintenanceRequestsView(ServiceRunner runner)
         : base(runner)
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
         GridStyler.Apply(gridRequests);
         ResetFilterControls();
     }
@@ -53,7 +55,7 @@ public partial class MaintenanceRequestsView : ViewBase
         cmbCategory.SetOptions(EnumOptions.WithAll(EnumOptions.Categories()));
         cmbPriority.SetOptions(EnumOptions.WithAll(EnumOptions.Priorities()));
         cmbStatus.SetOptions(EnumOptions.WithAll(EnumOptions.Statuses()));
-        txtSearch.Clear();
+        txtSearch.Text = string.Empty;
     }
 
     private void ShowSelectedDescription() => txtDescription.Text = SelectedRequest?.Description ?? string.Empty;
@@ -90,13 +92,7 @@ public partial class MaintenanceRequestsView : ViewBase
 
     private async void btnEdit_Click(object? sender, EventArgs e) => await EditSelectedAsync();
 
-    private async void gridRequests_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
-    {
-        if (e.RowIndex >= 0)
-        {
-            await EditSelectedAsync();
-        }
-    }
+    private async void gridRequests_CellDoubleClick(object? sender, EventArgs e) => await EditSelectedAsync();
 
     private async Task EditSelectedAsync()
     {

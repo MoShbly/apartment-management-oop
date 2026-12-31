@@ -34,7 +34,7 @@ namespace ApartmentManagement.Desktop.Views
             this.cardCompleted = new ApartmentManagement.Desktop.Controls.StatCard();
             this.cardHighPriority = new ApartmentManagement.Desktop.Controls.StatCard();
             this.toolbar = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnRefresh = new DesktopButton();
             this.lblLastUpdated = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.flowCards.SuspendLayout();
@@ -137,7 +137,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnRefresh.Size = new System.Drawing.Size(100, 30);
             this.btnRefresh.Text = "Yenile";
+#if !USE_DEVEXPRESS
             this.btnRefresh.UseVisualStyleBackColor = true;
+#endif
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.TabIndex = 0;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
@@ -192,7 +194,7 @@ namespace ApartmentManagement.Desktop.Views
         private ApartmentManagement.Desktop.Controls.StatCard cardCompleted;
         private ApartmentManagement.Desktop.Controls.StatCard cardHighPriority;
         private System.Windows.Forms.FlowLayoutPanel toolbar;
-        private System.Windows.Forms.Button btnRefresh;
+        private DesktopButton btnRefresh;
         private System.Windows.Forms.Label lblLastUpdated;
         private System.Windows.Forms.Label lblTitle;
     }

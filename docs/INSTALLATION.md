@@ -3,7 +3,7 @@
 **Son güncelleme:** 2026-12-19
 
 Linux adımları bu tarihte doğrulandı (Fedora tabanlı sistem, .NET SDK 10.0.405, kullanıcı kurulumu).
-Windows adımları **DOĞRULANMADI**: bu ortamda Windows yok. Adımlar Microsoft'un standart kurulum
+Windows adımları 30.12.2026 tarihinde denetlendi fakat çalışma doğrulanamadı: .NET 10 SDK ve DevExpress kurulumu eksik. Adımlar Microsoft'un standart kurulum
 yöntemine göre yazıldı.
 
 ---
@@ -13,12 +13,12 @@ yöntemine göre yazıldı.
 | | Linux | Windows |
 |---|---|---|
 | .NET SDK | **10.0** (doğrulanan: 10.0.405) | **10.0** |
-| IDE (isteğe bağlı) | VS Code + C# Dev Kit veya JetBrains Rider | **Visual Studio 2022 17.14+** veya **Visual Studio 2026**, ".NET masaüstü geliştirme" iş yükü |
+| IDE (isteğe bağlı) | VS Code + C# Dev Kit veya JetBrains Rider | **Visual Studio 2026 (18.0+)**, ".NET masaüstü geliştirme" iş yükü |
 | Git | Evet | Evet |
 | `sqlite3` (isteğe bağlı) | Veritabanını incelemek için | [DB Browser for SQLite](https://sqlitebrowser.org/) önerilir |
 | Desktop çalıştırma | **Mümkün değil** (WinForms yalnızca Windows'ta çalışır) | Evet |
 
-DevExpress, ücretli API anahtarı veya internet bağlantısı **gerekmez**. NuGet paketlerinin ilk indirilmesi
+DemoConsole ve eski WinForms modu DevExpress gerektirmez; üniversite teslimi için gerçek DevExpress modu zorunludur. Ücretli AI API anahtarı gerekmez. NuGet paketlerinin ilk indirilmesi
 için bir kez internet gerekir.
 
 ## 2. .NET 10 SDK kurulumu
@@ -39,7 +39,7 @@ dağıtıma göre değişebilir.
 
 ### Windows
 
-- Visual Studio 2022 (17.14 veya üstü) ya da Visual Studio 2026 kurulumunda **".NET masaüstü geliştirme"**
+- Visual Studio 2026 (18.0+) kurulumunda **".NET masaüstü geliştirme"**
   iş yükünü seçin. .NET 10 SDK bununla gelir.
 - Yalnızca komut satırı için: <https://dotnet.microsoft.com/download/dotnet/10.0> adresinden SDK'yı kurun veya
   `winget install Microsoft.DotNet.SDK.10` komutunu çalıştırın.
@@ -179,4 +179,16 @@ Betik `.db`, `.db-wal` ve `.db-shm` dosyalarını siler. **ML modellerine dokunm
 | Bir listeyi açınca "Geçerli bir telefon numarası giriniz" hatası | Veritabanına elle geçersiz telefon yazılmış (QA L10) | DB Browser ile numarayı 11 haneli biçime (`05551234567`) düzeltin |
 | Yapay zeka önerisi ilk seferde gecikiyor | Model ilk kullanımda eğitiliyor | Normal. Sonraki çağrılar diskteki modeli kullanır. |
 | Türkçe karakterler Excel'de bozuk | Dosya BOM'suz açılmış veya farklı ayırıcı | Uygulamanın ürettiği CSV UTF-8 BOM'lu ve `;` ayırıcılıdır. Excel'de doğrudan açın. Başka bir araçla kaydettiyseniz yeniden dışa aktarın. |
-| Visual Studio tasarımcısı formu açmıyor | **DOĞRULANMADI**: tasarımcı hiç denenmedi | `docs/UI_HANDOFF.md` ve `docs/BASSAM_TASKS.md`'deki adımları izleyin |
+| Visual Studio tasarımcısı formu açmıyor | **DOĞRULANMADI**: tasarımcı hiç denenmedi | `docs/UI_HANDOFF.md` ve `docs/UI_TASKS.md`'deki adımları izleyin |
+
+## 10. Windows teslimi için DevExpress doğrulaması (30.12.2026)
+
+Bkz. [WINDOWS_ENVIRONMENT_AUDIT.md](WINDOWS_ENVIRONMENT_AUDIT.md). Kurulumlar kullanıcı tarafından
+tamamlandıktan sonra yetkili DevExpress paket sürümünü belirleyin; resmi WinForms deneme/lisans
+ve NuGet yapılandırması dışında yöntem kullanmayın.
+
+    .\scripts\validate-windows-devexpress.ps1 -DevExpressVersion <kurulu-tam-surum> -LaunchIsolated
+
+Otomatik başarılı derleme, 21 maddeli manuel testin yerine geçmez. Ayrı test veritabanında
+[WINDOWS_MANUAL_TEST_REPORT.md](WINDOWS_MANUAL_TEST_REPORT.md) adımlarını uygulayın; gerçek
+ekran görüntülerini yalnız çalıştırılan uygulamadan alın.

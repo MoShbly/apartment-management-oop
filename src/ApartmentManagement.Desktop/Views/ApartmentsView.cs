@@ -16,12 +16,14 @@ public partial class ApartmentsView : ViewBase
     public ApartmentsView()
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
     }
 
     public ApartmentsView(ServiceRunner runner)
         : base(runner)
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
         GridStyler.Apply(gridApartments);
     }
 
@@ -58,13 +60,7 @@ public partial class ApartmentsView : ViewBase
 
     private async void btnEdit_Click(object? sender, EventArgs e) => await EditSelectedAsync();
 
-    private async void gridApartments_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
-    {
-        if (e.RowIndex >= 0)
-        {
-            await EditSelectedAsync();
-        }
-    }
+    private async void gridApartments_CellDoubleClick(object? sender, EventArgs e) => await EditSelectedAsync();
 
     private async Task EditSelectedAsync()
     {

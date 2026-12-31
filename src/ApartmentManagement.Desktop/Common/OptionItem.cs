@@ -37,41 +37,34 @@ public static class EnumOptions
 /// <summary>ComboBox'a OptionItem doldurma / seçili değeri okuma yardımcıları.</summary>
 public static class ComboBoxExtensions
 {
-    public static void SetOptions<T>(this ComboBox comboBox, IEnumerable<OptionItem<T>> items, T? selectedValue = default)
+    public static void SetOptions<T>(this OptionPicker comboBox, IEnumerable<OptionItem<T>> items, T? selectedValue = default)
     {
         ArgumentNullException.ThrowIfNull(comboBox);
-        comboBox.BeginUpdate();
-        comboBox.Items.Clear();
-        foreach (var item in items)
-        {
-            comboBox.Items.Add(item);
-        }
-
-        comboBox.EndUpdate();
+        comboBox.SetRawOptions(items);
         comboBox.SelectValue(selectedValue);
     }
 
     /// <summary>Değeri eşleşen öğeyi seçer; bulunamazsa ilk öğe seçilir.</summary>
-    public static void SelectValue<T>(this ComboBox comboBox, T? value)
+    public static void SelectValue<T>(this OptionPicker comboBox, T? value)
     {
         ArgumentNullException.ThrowIfNull(comboBox);
-        for (var i = 0; i < comboBox.Items.Count; i++)
+        for (var i = 0; i < comboBox.OptionCount; i++)
         {
-            if (comboBox.Items[i] is OptionItem<T> item && EqualityComparer<T>.Default.Equals(item.Value, value))
+            if (comboBox.GetRawOption(i) is OptionItem<T> item && EqualityComparer<T>.Default.Equals(item.Value, value))
             {
-                comboBox.SelectedIndex = i;
+                comboBox.SelectRawIndex(i);
                 return;
             }
         }
 
-        comboBox.SelectedIndex = comboBox.Items.Count > 0 ? 0 : -1;
+        comboBox.SelectRawIndex(comboBox.OptionCount > 0 ? 0 : -1);
     }
 
     /// <summary>Seçili öğenin değeri; seçim yoksa false döner.</summary>
-    public static bool TryGetSelectedValue<T>(this ComboBox comboBox, out T value)
+    public static bool TryGetSelectedValue<T>(this OptionPicker comboBox, out T value)
     {
         ArgumentNullException.ThrowIfNull(comboBox);
-        if (comboBox.SelectedItem is OptionItem<T> item)
+        if (comboBox.SelectedOption is OptionItem<T> item)
         {
             value = item.Value;
             return true;

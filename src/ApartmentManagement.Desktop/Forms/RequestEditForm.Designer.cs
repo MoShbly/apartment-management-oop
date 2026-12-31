@@ -25,12 +25,12 @@ namespace ApartmentManagement.Desktop.Forms
         private void InitializeComponent()
         {
             this.lblResident = new System.Windows.Forms.Label();
-            this.cmbResident = new System.Windows.Forms.ComboBox();
+            this.cmbResident = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblTitleField = new System.Windows.Forms.Label();
-            this.txtTitle = new System.Windows.Forms.TextBox();
+            this.txtTitle = new DesktopTextEdit();
             this.lblDescriptionField = new System.Windows.Forms.Label();
-            this.txtDescription = new System.Windows.Forms.TextBox();
-            this.btnSuggest = new System.Windows.Forms.Button();
+            this.txtDescription = new DesktopMemo();
+            this.btnSuggest = new DesktopButton();
             this.lblAiBusy = new System.Windows.Forms.Label();
             this.grpAi = new System.Windows.Forms.GroupBox();
             this.lblAiCategoryCaption = new System.Windows.Forms.Label();
@@ -43,14 +43,14 @@ namespace ApartmentManagement.Desktop.Forms
             this.lblAiScores = new System.Windows.Forms.Label();
             this.lblAiExplanation = new System.Windows.Forms.Label();
             this.lblLowConfidence = new System.Windows.Forms.Label();
-            this.btnAcceptSuggestion = new System.Windows.Forms.Button();
+            this.btnAcceptSuggestion = new DesktopButton();
             this.lblCategory = new System.Windows.Forms.Label();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblPriority = new System.Windows.Forms.Label();
-            this.cmbPriority = new System.Windows.Forms.ComboBox();
+            this.cmbPriority = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblAiState = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new DesktopButton();
+            this.btnCancel = new DesktopButton();
             this.grpAi.SuspendLayout();
             this.SuspendLayout();
             //
@@ -64,8 +64,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbResident
             //
+#if !USE_DEVEXPRESS
             this.cmbResident.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbResident.FormattingEnabled = true;
+#endif
             this.cmbResident.Location = new System.Drawing.Point(130, 17);
             this.cmbResident.Size = new System.Drawing.Size(480, 23);
             this.cmbResident.Name = "cmbResident";
@@ -97,9 +101,15 @@ namespace ApartmentManagement.Desktop.Forms
             // txtDescription
             //
             this.txtDescription.Location = new System.Drawing.Point(130, 87);
+#if !USE_DEVEXPRESS
             this.txtDescription.AcceptsReturn = true;
+#endif
+#if !USE_DEVEXPRESS
             this.txtDescription.Multiline = true;
+#endif
+#if !USE_DEVEXPRESS
             this.txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+#endif
             this.txtDescription.Size = new System.Drawing.Size(480, 90);
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.TabIndex = 5;
@@ -109,7 +119,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnSuggest.Location = new System.Drawing.Point(130, 187);
             this.btnSuggest.Size = new System.Drawing.Size(130, 30);
             this.btnSuggest.Text = "AI ile Öner";
+#if !USE_DEVEXPRESS
             this.btnSuggest.UseVisualStyleBackColor = true;
+#endif
             this.btnSuggest.Name = "btnSuggest";
             this.btnSuggest.TabIndex = 6;
             this.btnSuggest.Click += new System.EventHandler(this.btnSuggest_Click);
@@ -231,7 +243,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnAcceptSuggestion.Location = new System.Drawing.Point(440, 200);
             this.btnAcceptSuggestion.Size = new System.Drawing.Size(145, 30);
             this.btnAcceptSuggestion.Text = "Öneriyi Kabul Et";
+#if !USE_DEVEXPRESS
             this.btnAcceptSuggestion.UseVisualStyleBackColor = true;
+#endif
             this.btnAcceptSuggestion.Enabled = false;
             this.btnAcceptSuggestion.Name = "btnAcceptSuggestion";
             this.btnAcceptSuggestion.TabIndex = 10;
@@ -247,8 +261,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbCategory
             //
+#if !USE_DEVEXPRESS
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbCategory.FormattingEnabled = true;
+#endif
             this.cmbCategory.Location = new System.Drawing.Point(130, 480);
             this.cmbCategory.Size = new System.Drawing.Size(200, 23);
             this.cmbCategory.Name = "cmbCategory";
@@ -264,8 +282,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbPriority
             //
+#if !USE_DEVEXPRESS
             this.cmbPriority.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbPriority.FormattingEnabled = true;
+#endif
             this.cmbPriority.Location = new System.Drawing.Point(420, 480);
             this.cmbPriority.Size = new System.Drawing.Size(190, 23);
             this.cmbPriority.Name = "cmbPriority";
@@ -285,7 +307,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnSave.Location = new System.Drawing.Point(424, 562);
             this.btnSave.Size = new System.Drawing.Size(90, 30);
             this.btnSave.Text = "Kaydet";
+#if !USE_DEVEXPRESS
             this.btnSave.UseVisualStyleBackColor = true;
+#endif
             this.btnSave.Name = "btnSave";
             this.btnSave.TabIndex = 14;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -295,7 +319,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnCancel.Location = new System.Drawing.Point(520, 562);
             this.btnCancel.Size = new System.Drawing.Size(90, 30);
             this.btnCancel.Text = "İptal";
+#if !USE_DEVEXPRESS
             this.btnCancel.UseVisualStyleBackColor = true;
+#endif
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.TabIndex = 15;
@@ -339,12 +365,12 @@ namespace ApartmentManagement.Desktop.Forms
         #endregion
 
         private System.Windows.Forms.Label lblResident;
-        private System.Windows.Forms.ComboBox cmbResident;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbResident;
         private System.Windows.Forms.Label lblTitleField;
-        private System.Windows.Forms.TextBox txtTitle;
+        private DesktopTextEdit txtTitle;
         private System.Windows.Forms.Label lblDescriptionField;
-        private System.Windows.Forms.TextBox txtDescription;
-        private System.Windows.Forms.Button btnSuggest;
+        private DesktopMemo txtDescription;
+        private DesktopButton btnSuggest;
         private System.Windows.Forms.Label lblAiBusy;
         private System.Windows.Forms.GroupBox grpAi;
         private System.Windows.Forms.Label lblAiCategoryCaption;
@@ -357,13 +383,13 @@ namespace ApartmentManagement.Desktop.Forms
         private System.Windows.Forms.Label lblAiScores;
         private System.Windows.Forms.Label lblAiExplanation;
         private System.Windows.Forms.Label lblLowConfidence;
-        private System.Windows.Forms.Button btnAcceptSuggestion;
+        private DesktopButton btnAcceptSuggestion;
         private System.Windows.Forms.Label lblCategory;
-        private System.Windows.Forms.ComboBox cmbCategory;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbCategory;
         private System.Windows.Forms.Label lblPriority;
-        private System.Windows.Forms.ComboBox cmbPriority;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbPriority;
         private System.Windows.Forms.Label lblAiState;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
+        private DesktopButton btnSave;
+        private DesktopButton btnCancel;
     }
 }

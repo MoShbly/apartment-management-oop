@@ -1,6 +1,6 @@
 # Test Belgesi (Testing)
 
-**Son çalıştırma:** 2026-12-19, Linux, .NET SDK 10.0.405. Sonuç: **379 test geçti, 0 başarısız, 0 atlandı.**
+**Son çalıştırma:** 31.12.2026, Windows, .NET SDK 10.0.405, VSTest 18.7.1; güncel çözüm restore/build ardından. Sonuç: **379 test geçti, 0 başarısız, 0 atlandı.**
 
 ---
 
@@ -141,11 +141,11 @@ Otomatik testlere ek olarak DemoConsole komutları boş bir deneme veritabanınd
 ## 7. Test EDİLMEYENLER
 
 - **Desktop (WinForms) arayüzü:** otomatik UI testi yok ve uygulama **hiç çalıştırılmadı**. Formlar, gezinme,
-  mesaj kutuları, DPI ve Visual Studio tasarımcısı **DOĞRULANMADI**. Bkz. `docs/BASSAM_TASKS.md` → "Gerekli testler".
+  mesaj kutuları, DPI ve Visual Studio tasarımcısı **DOĞRULANMADI**. Bkz. `docs/UI_TASKS.md` → "Gerekli testler".
 - `Desktop/Program.cs` başlatma akışı ve genel hata yakalayıcılar, `AppLog` günlük dosyası.
 - DemoConsole için otomatik test yok (yalnızca bölüm 6'daki elle doğrulama).
 - PowerShell betikleri (`scripts/*.ps1`): bu ortamda `pwsh` olmadığı için **çalıştırılmadı**.
-- Windows'ta `dotnet test`: **DOĞRULANMADI** (yalnızca Linux'ta çalıştırıldı).
+- Windows'ta dört güncel test DLL'i VSTest 18.7.1 ile çalıştırıldı, 379/379 geçti; doğrudan `dotnet test` komutu bu oturumda kullanılmadı.
 - Kod kapsamı (coverage) ölçülmedi. `coverlet.collector` kurulu:
   `dotnet test --collect:"XPlat Code Coverage"` ile ölçülebilir.
 - Performans ve büyük veri (binlerce kayıt) testi yok.
@@ -155,3 +155,9 @@ Otomatik testlere ek olarak DemoConsole komutları boş bir deneme veritabanınd
 `Infrastructure.Tests` içindeki `DatabasePaths_DefaultPath_IsInLocalApplicationDataFolder` testi, varsayılan
 klasörü (`~/.local/share/ApartmentManagement/`, Windows'ta `%LOCALAPPDATA%\ApartmentManagement\`) **boş olarak
 oluşturur**. Veritabanı dosyası oluşturmaz (QA bulgusu L11, kabul edildi).
+
+## 31.12.2026 — Güncel Windows doğrulaması
+.NET SDK 10.0.405, MSBuild restore ve seri build: 10 proje başarılı, 0 hata, 0 uyarı.
+VSTest 18.7.1: Domain 119/119, Application 87/87, Infrastructure 81/81, AI 92/92; 379/379 geçti, 0 başarısız, 0 atlanan.
+Güncel DemoConsole, ayrı SQLite ve model klasörüyle 11 adımlı senaryoyu tamamladı; asansör örneği kategori %99,9, öncelik %95,1 tahmin güveni üretti. 12 talep CSV'ye aktarıldı.
+Bu sonuçlar lisanslı DevExpress derlemesi veya etkileşimli GUI testi değildir.

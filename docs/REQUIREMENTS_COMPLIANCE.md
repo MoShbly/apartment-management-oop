@@ -35,7 +35,7 @@ Durum değerleri: **✅ Karşılanıyor (kanıtlı)** · **🟡 Kısmen** · **�
 
 | # | Föy maddesi | Zorunlu? | Mevcut uygulama ve kanıt | Durum | Gerekli değişiklik |
 |---|---|---|---|---|---|
-| 1 | Proje türü: **bireysel** (künye, §1, §8) | Evet | Proje tek depoda; ancak plan bir başka geliştiricinin (Bassam) arayüzü geliştirmesini içeriyor ve kodun büyük bölümü yapay zeka ajanlarıyla üretildi | ⚠️ | §6'ya bakın; hocaya danışılmalı ve raporda belirtilmeli |
+| 1 | Proje türü: **bireysel** (künye, §1, §8) | Evet | Proje tek depoda; Muhammed Elşibli sunan öğrenci olarak bildirildi, diğer öğrencinin projesi ayrıdır. Kod geliştirmede yapay zekâ araçları kullanıldı | ⚠️ | §6'ya bakın; hocaya danışılmalı ve raporda belirtilmeli |
 | 2 | Geliştirme ortamı: **Visual Studio 2026 & C#** (künye, §2.1) | Evet | C# / .NET 10 (`Directory.Build.props`, tüm `*.csproj`). Proje Linux'ta .NET SDK 10.0.405 ile geliştirildi; **Visual Studio 2026'da hiç açılmadı** | 🟡 | Çözümü VS 2026'da açıp derle/çalıştır; belgelerde "VS 2022 17.14+" yerine **VS 2026** yaz |
 | 3 | **Masaüstü (Windows Forms)** uygulaması (§2.1) | Evet ("beklenir") | `src/ApartmentManagement.Desktop` — `net10.0-windows`, `UseWindowsForms`; 6 ekran + 4 form; Linux'ta 0 uyarıyla derleniyor | 🟡 | Windows'ta çalıştırılmadı → çalıştırıp test et |
 | 4 | **DevExpress bileşenleri** (GridControl, form kontrolleri, rapor araçları); standart WinForms tek başına yeterli değil (§2.2) | **Evet (zorunlu)** | Yok. Arayüz standart `DataGridView`, `Button`, `TextBox`, `ComboBox` kullanıyor | ❌ | DevExpress WinForms ekle (deneme veya lisans): `GridControl`, `XtraForm`, `TextEdit`/`LookUpEdit`, `SimpleButton`, gezinme için `AccordionControl`, rapor için `XtraReport`. Plan: `docs/FINAL_HANDOFF.md` §6. Paketler nuget.org'da mevcut (ör. `DevExpress.Win.Grid` 26.2.3 — 2026-12-20'de doğrulandı) |
@@ -112,7 +112,7 @@ Föy metnindeki tablo kopyalamada karışmıştır; puanların toplamı 100 olac
 | Öncelik | Eksik | Ne yapılmalı | Etkilenen yer |
 |---|---|---|---|
 | 1 — Kritik | DevExpress arayüzü | Windows + VS 2026'da DevExpress WinForms (deneme/lisans) kur; Desktop projesine paketleri ekle; ekranları DevExpress kontrolleriyle yeniden kur (GridControl, XtraForm, LookUpEdit, SimpleButton, AccordionControl); isteğe bağlı XtraReport ve ChartControl | **Yalnız** `src/ApartmentManagement.Desktop/` (Domain/Application/Infrastructure/AI değişmez) |
-| 2 — Kritik | Windows'ta çalıştırma ve test | Uygulamayı VS 2026'da çalıştır; `docs/BASSAM_TASKS.md` §5 el testi listesi | Desktop |
+| 2 — Kritik | Windows'ta çalıştırma ve test | Uygulamayı VS 2026'da çalıştır; `docs/UI_TASKS.md` §5 el testi listesi | Desktop |
 | 3 — Kritik | GitHub reposu + hoca erişimi | Öğrencinin hesabında repo; hocaya erişim; anlamlı, düzenli commit'lerle devam | Git |
 | 4 — Yüksek | Akademik dürüstlük (bireysellik, AI beyanı) | §6'daki konuları hocayla netleştir; raporda AI kullanımını açıkça yaz | Rapor, süreç |
 | 5 — Yüksek | Yazılı rapor | Föyün 8 başlığıyla rapor; ER şeması, UML/sınıf açıklamaları, ekran görüntüleri, zorluklar, GitHub linki, kaynaklar | Yeni belge (öğrencinin) |
@@ -159,8 +159,7 @@ araçlarından (kod yardımı dahil) yararlanıldıysa **raporda belirtilmelidir
 Bu projenin mevcut durumu:
 - Kodun ve belgelerin büyük bölümü **yapay zeka (Claude Code) ajanlarıyla** üretildi. Her commit bunu
   `Co-Authored-By: Claude …` satırıyla açıkça gösteriyor — bu satırlar **silinmemeli**; şeffaflık föyün istediği şeydir.
-- Plan, arayüzün **başka bir geliştirici (Bassam)** tarafından tamamlanmasını içeriyor. Bireysel projede bunun nasıl
-  değerlendirileceği hocaya sorulmalıdır.
+- Öğrencinin açıklamasına göre proje bireysel olarak sunulacak; başka öğrencinin projesi ayrıdır.
 - Commit geçmişi ≈4 saatte oluştu; föy süreç içinde gelişme bekliyor.
 
 **Öneriler (dürüst yol):**
@@ -177,3 +176,8 @@ Bu projenin mevcut durumu:
 - PDF dosyası depoya konunca: rubrik tablosu (§7), sayfa sayısı ve madde ifadeleri bu raporla karşılaştırılmalı.
 - Bu denetimde kod değiştirilmedi. Son doğrulanmış durum: `dotnet build --no-incremental` 0 uyarı/0 hata;
   `dotnet test` 379/379 (2026-12-20).
+
+
+## 30.12.2026 Güncellemesi
+
+Gerçek dört sayfalık PDF incelendi. Güncel durum ve rubrik için [FOY_GUNCEL_TESLIM_DENETIMI.md](FOY_GUNCEL_TESLIM_DENETIMI.md) belgesine bakınız. Yukarıdaki denetim tarihsel kayıttır.

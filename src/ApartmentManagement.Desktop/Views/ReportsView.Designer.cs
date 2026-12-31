@@ -27,33 +27,17 @@ namespace ApartmentManagement.Desktop.Views
             this.components = new System.ComponentModel.Container();
             this.tableLayout = new System.Windows.Forms.TableLayoutPanel();
             this.grpCategory = new System.Windows.Forms.GroupBox();
-            this.gridCategory = new System.Windows.Forms.DataGridView();
-            this.gridCategoryLabel = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridCategoryCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridCategoryPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridCategory = new DesktopGrid();
             this.grpPriority = new System.Windows.Forms.GroupBox();
-            this.gridPriority = new System.Windows.Forms.DataGridView();
-            this.gridPriorityLabel = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridPriorityCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridPriorityPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridPriority = new DesktopGrid();
             this.grpStatus = new System.Windows.Forms.GroupBox();
-            this.gridStatus = new System.Windows.Forms.DataGridView();
-            this.gridStatusLabel = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridStatusCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gridStatusPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridStatus = new DesktopGrid();
             this.grpOpenHigh = new System.Windows.Forms.GroupBox();
-            this.gridOpenHigh = new System.Windows.Forms.DataGridView();
-            this.colHighId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighTitle = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighResident = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighApartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHighCreatedAt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gridOpenHigh = new DesktopGrid();
             this.lblSummary = new System.Windows.Forms.Label();
             this.toolbar = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnRefresh = new System.Windows.Forms.Button();
-            this.btnExportCsv = new System.Windows.Forms.Button();
+            this.btnRefresh = new DesktopButton();
+            this.btnExportCsv = new DesktopButton();
             this.lblGeneratedAt = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.saveCsvDialog = new System.Windows.Forms.SaveFileDialog();
@@ -99,40 +83,14 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridCategory
             //
-            this.gridCategory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.gridCategoryLabel,
-            this.gridCategoryCount,
-            this.gridCategoryPercent});
-            this.gridCategory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridCategory,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Label", "Grup", 120),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Count", "Adet", 60),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Percentage", "Yüzde (%)", 70, Format: "0.0"));
             this.gridCategory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridCategory.Size = new System.Drawing.Size(800, 400);
             this.gridCategory.Name = "gridCategory";
             this.gridCategory.TabIndex = 0;
-            //
-            // gridCategoryLabel
-            //
-            this.gridCategoryLabel.DataPropertyName = "Label";
-            this.gridCategoryLabel.FillWeight = 120F;
-            this.gridCategoryLabel.HeaderText = "Grup";
-            this.gridCategoryLabel.Name = "gridCategoryLabel";
-            this.gridCategoryLabel.ReadOnly = true;
-            //
-            // gridCategoryCount
-            //
-            this.gridCategoryCount.DataPropertyName = "Count";
-            this.gridCategoryCount.FillWeight = 60F;
-            this.gridCategoryCount.HeaderText = "Adet";
-            this.gridCategoryCount.Name = "gridCategoryCount";
-            this.gridCategoryCount.ReadOnly = true;
-            //
-            // gridCategoryPercent
-            //
-            this.gridCategoryPercent.DataPropertyName = "Percentage";
-            this.gridCategoryPercent.DefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { Format = "0.0" };
-            this.gridCategoryPercent.FillWeight = 70F;
-            this.gridCategoryPercent.HeaderText = "Yüzde (%)";
-            this.gridCategoryPercent.Name = "gridCategoryPercent";
-            this.gridCategoryPercent.ReadOnly = true;
             //
             // grpPriority
             //
@@ -145,40 +103,14 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridPriority
             //
-            this.gridPriority.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.gridPriorityLabel,
-            this.gridPriorityCount,
-            this.gridPriorityPercent});
-            this.gridPriority.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridPriority,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Label", "Grup", 120),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Count", "Adet", 60),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Percentage", "Yüzde (%)", 70, Format: "0.0"));
             this.gridPriority.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridPriority.Size = new System.Drawing.Size(800, 400);
             this.gridPriority.Name = "gridPriority";
             this.gridPriority.TabIndex = 0;
-            //
-            // gridPriorityLabel
-            //
-            this.gridPriorityLabel.DataPropertyName = "Label";
-            this.gridPriorityLabel.FillWeight = 120F;
-            this.gridPriorityLabel.HeaderText = "Grup";
-            this.gridPriorityLabel.Name = "gridPriorityLabel";
-            this.gridPriorityLabel.ReadOnly = true;
-            //
-            // gridPriorityCount
-            //
-            this.gridPriorityCount.DataPropertyName = "Count";
-            this.gridPriorityCount.FillWeight = 60F;
-            this.gridPriorityCount.HeaderText = "Adet";
-            this.gridPriorityCount.Name = "gridPriorityCount";
-            this.gridPriorityCount.ReadOnly = true;
-            //
-            // gridPriorityPercent
-            //
-            this.gridPriorityPercent.DataPropertyName = "Percentage";
-            this.gridPriorityPercent.DefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { Format = "0.0" };
-            this.gridPriorityPercent.FillWeight = 70F;
-            this.gridPriorityPercent.HeaderText = "Yüzde (%)";
-            this.gridPriorityPercent.Name = "gridPriorityPercent";
-            this.gridPriorityPercent.ReadOnly = true;
             //
             // grpStatus
             //
@@ -191,40 +123,14 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridStatus
             //
-            this.gridStatus.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.gridStatusLabel,
-            this.gridStatusCount,
-            this.gridStatusPercent});
-            this.gridStatus.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridStatus,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Label", "Grup", 120),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Count", "Adet", 60),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Percentage", "Yüzde (%)", 70, Format: "0.0"));
             this.gridStatus.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridStatus.Size = new System.Drawing.Size(800, 400);
             this.gridStatus.Name = "gridStatus";
             this.gridStatus.TabIndex = 0;
-            //
-            // gridStatusLabel
-            //
-            this.gridStatusLabel.DataPropertyName = "Label";
-            this.gridStatusLabel.FillWeight = 120F;
-            this.gridStatusLabel.HeaderText = "Grup";
-            this.gridStatusLabel.Name = "gridStatusLabel";
-            this.gridStatusLabel.ReadOnly = true;
-            //
-            // gridStatusCount
-            //
-            this.gridStatusCount.DataPropertyName = "Count";
-            this.gridStatusCount.FillWeight = 60F;
-            this.gridStatusCount.HeaderText = "Adet";
-            this.gridStatusCount.Name = "gridStatusCount";
-            this.gridStatusCount.ReadOnly = true;
-            //
-            // gridStatusPercent
-            //
-            this.gridStatusPercent.DataPropertyName = "Percentage";
-            this.gridStatusPercent.DefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { Format = "0.0" };
-            this.gridStatusPercent.FillWeight = 70F;
-            this.gridStatusPercent.HeaderText = "Yüzde (%)";
-            this.gridStatusPercent.Name = "gridStatusPercent";
-            this.gridStatusPercent.ReadOnly = true;
             //
             // grpOpenHigh
             //
@@ -237,75 +143,18 @@ namespace ApartmentManagement.Desktop.Views
             //
             // gridOpenHigh
             //
-            this.gridOpenHigh.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colHighId,
-            this.colHighTitle,
-            this.colHighCategory,
-            this.colHighStatus,
-            this.colHighResident,
-            this.colHighApartment,
-            this.colHighCreatedAt});
-            this.gridOpenHigh.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ApartmentManagement.Desktop.Common.GridStyler.AddColumns(this.gridOpenHigh,
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Id", "No", 40),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("Title", "Başlık", 180),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("CategoryDisplay", "Kategori", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("StatusDisplay", "Durum", 80),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ResidentFullName", "Sakin", 110),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("ApartmentNumber", "Daire", 50),
+                new ApartmentManagement.Desktop.Common.GridColumnSpec("CreatedAt", "Oluşturma", 90));
             this.gridOpenHigh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridOpenHigh.Size = new System.Drawing.Size(800, 400);
             this.gridOpenHigh.Name = "gridOpenHigh";
             this.gridOpenHigh.TabIndex = 0;
-            //
-            // colHighId
-            //
-            this.colHighId.DataPropertyName = "Id";
-            this.colHighId.FillWeight = 40F;
-            this.colHighId.HeaderText = "No";
-            this.colHighId.Name = "colHighId";
-            this.colHighId.ReadOnly = true;
-            //
-            // colHighTitle
-            //
-            this.colHighTitle.DataPropertyName = "Title";
-            this.colHighTitle.FillWeight = 180F;
-            this.colHighTitle.HeaderText = "Başlık";
-            this.colHighTitle.Name = "colHighTitle";
-            this.colHighTitle.ReadOnly = true;
-            //
-            // colHighCategory
-            //
-            this.colHighCategory.DataPropertyName = "CategoryDisplay";
-            this.colHighCategory.FillWeight = 80F;
-            this.colHighCategory.HeaderText = "Kategori";
-            this.colHighCategory.Name = "colHighCategory";
-            this.colHighCategory.ReadOnly = true;
-            //
-            // colHighStatus
-            //
-            this.colHighStatus.DataPropertyName = "StatusDisplay";
-            this.colHighStatus.FillWeight = 80F;
-            this.colHighStatus.HeaderText = "Durum";
-            this.colHighStatus.Name = "colHighStatus";
-            this.colHighStatus.ReadOnly = true;
-            //
-            // colHighResident
-            //
-            this.colHighResident.DataPropertyName = "ResidentFullName";
-            this.colHighResident.FillWeight = 110F;
-            this.colHighResident.HeaderText = "Sakin";
-            this.colHighResident.Name = "colHighResident";
-            this.colHighResident.ReadOnly = true;
-            //
-            // colHighApartment
-            //
-            this.colHighApartment.DataPropertyName = "ApartmentNumber";
-            this.colHighApartment.FillWeight = 50F;
-            this.colHighApartment.HeaderText = "Daire";
-            this.colHighApartment.Name = "colHighApartment";
-            this.colHighApartment.ReadOnly = true;
-            //
-            // colHighCreatedAt
-            //
-            this.colHighCreatedAt.DataPropertyName = "CreatedAt";
-            this.colHighCreatedAt.FillWeight = 90F;
-            this.colHighCreatedAt.HeaderText = "Oluşturma";
-            this.colHighCreatedAt.Name = "colHighCreatedAt";
-            this.colHighCreatedAt.ReadOnly = true;
             //
             // lblSummary
             //
@@ -333,7 +182,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnRefresh.Size = new System.Drawing.Size(90, 30);
             this.btnRefresh.Text = "Yenile";
+#if !USE_DEVEXPRESS
             this.btnRefresh.UseVisualStyleBackColor = true;
+#endif
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.TabIndex = 0;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
@@ -342,7 +193,9 @@ namespace ApartmentManagement.Desktop.Views
             //
             this.btnExportCsv.Size = new System.Drawing.Size(130, 30);
             this.btnExportCsv.Text = "CSV Dışa Aktar";
+#if !USE_DEVEXPRESS
             this.btnExportCsv.UseVisualStyleBackColor = true;
+#endif
             this.btnExportCsv.Name = "btnExportCsv";
             this.btnExportCsv.TabIndex = 1;
             this.btnExportCsv.Click += new System.EventHandler(this.btnExportCsv_Click);
@@ -408,33 +261,17 @@ namespace ApartmentManagement.Desktop.Views
 
         private System.Windows.Forms.TableLayoutPanel tableLayout;
         private System.Windows.Forms.GroupBox grpCategory;
-        private System.Windows.Forms.DataGridView gridCategory;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridCategoryLabel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridCategoryCount;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridCategoryPercent;
+        private DesktopGrid gridCategory;
         private System.Windows.Forms.GroupBox grpPriority;
-        private System.Windows.Forms.DataGridView gridPriority;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridPriorityLabel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridPriorityCount;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridPriorityPercent;
+        private DesktopGrid gridPriority;
         private System.Windows.Forms.GroupBox grpStatus;
-        private System.Windows.Forms.DataGridView gridStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridStatusLabel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridStatusCount;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gridStatusPercent;
+        private DesktopGrid gridStatus;
         private System.Windows.Forms.GroupBox grpOpenHigh;
-        private System.Windows.Forms.DataGridView gridOpenHigh;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighTitle;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighCategory;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighResident;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighApartment;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHighCreatedAt;
+        private DesktopGrid gridOpenHigh;
         private System.Windows.Forms.Label lblSummary;
         private System.Windows.Forms.FlowLayoutPanel toolbar;
-        private System.Windows.Forms.Button btnRefresh;
-        private System.Windows.Forms.Button btnExportCsv;
+        private DesktopButton btnRefresh;
+        private DesktopButton btnExportCsv;
         private System.Windows.Forms.Label lblGeneratedAt;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.SaveFileDialog saveCsvDialog;

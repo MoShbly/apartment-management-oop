@@ -1,15 +1,22 @@
 # Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
 
 *AI-Assisted Apartment Maintenance and Request Management System*
+> **Windows teslim durumu (31.12.2026):** .NET 10 SDK ve GitHub CLI kurulu.
+> Güncel standart WinForms çözümünün 10 projesi restore ve build işlemlerini tamamladı (0 uyarı, 0 hata);
+> dört güncel test projesinde 379/379 test geçti. İzole DemoConsole senaryosu, AI tahmini ve CSV dışa aktarma başarılı.
+> Lisanslı DevExpress, Visual Studio 2026 ve gerçek manuel GUI testleri bekliyor. Özel GitHub geliştirme sürümü için öğrenci onayı var; MoShbly hesabının yeniden doğrulanması gerekiyor.
+> Standart WinForms önizlemesi DevExpress şartını karşılamaz.
+> [Ortam denetimi](docs/WINDOWS_ENVIRONMENT_AUDIT.md) · [Windows test raporu](docs/WINDOWS_MANUAL_TEST_REPORT.md) · [GitHub teslimi](docs/GITHUB_SETUP_AND_SUBMISSION.md).
+
 
 Nesne Yönelimli Programlama (OOP) dersi dönem projesi. C# / .NET 10 ile yazılmış, katmanlı bir masaüstü
 uygulamasıdır. Uygulama bir apartmanın **dairelerini**, **sakinlerini** ve **arıza/bakım taleplerini**
 yönetir. Talep açıklaması yazıldığında **yerel bir makine öğrenmesi modeli** (ML.NET) talebin kategorisini
 ve önceliğini önerir. Son kararı her zaman kullanıcı verir.
 
-> **Önemli not:** Hocanın ödev föyü (`Donem_Projesi_Foyu.pdf`) projeye eklenmedi. Gereksinimler öğrencinin
-> brief'ine göre uygulandı. Hangi maddenin zorunlu olduğu **DOĞRULANMADI**. Ayrıntı:
-> [docs/REQUIREMENTS_COMPLIANCE.md](docs/REQUIREMENTS_COMPLIANCE.md).
+> **Dönem projesi föyü:** 30.12.2026 tarihinde dört sayfalık gerçek PDF incelendi. DevExpress, GitHub,
+> yapay zekâ, yazılı rapor ve canlı demo zorunludur. Teslim ölçütleri ve güncel eksikler:
+> [docs/FOY_GUNCEL_TESLIM_DENETIMI.md](docs/FOY_GUNCEL_TESLIM_DENETIMI.md).
 
 ---
 
@@ -69,7 +76,7 @@ Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | xUnit / Microsoft.NET.Test.Sdk | 2.9.3 / 17.14.1 |
 | dotnet-ef (yerel araç) | 10.0.16 |
 
-DevExpress **kullanılmadı** (ticari lisans gerekir). Bkz. [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md) bölüm 12.
+DevExpress kaynak kodu entegrasyonu ayrı, yetkili paket sürümüyle etkinleşen yapılandırmadadır; restore/derleme/çalıştırma henüz doğrulanmamıştır.
 
 ## OOP kavramları (özet)
 
@@ -109,7 +116,7 @@ kelime kuralı yoktur, ücretli API yoktur, internet gerekmez. Ayrıntı ve sın
 
 ## Kurulum
 
-Gereken tek şey **.NET 10 SDK**'dır. Ayrıntılı adımlar ve sorun giderme:
+Komut satırı için **.NET 10 SDK**, teslim edilecek Windows arayüzü için ayrıca uyumlu Visual Studio ve yetkili DevExpress kurulumu gerekir. Ayrıntılı adımlar ve sorun giderme:
 [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ```bash
@@ -122,7 +129,7 @@ dotnet build
 
 - **Linux:** .NET SDK'yı `dotnet-install.sh` ile kullanıcı klasörüne kurabilirsiniz (sudo gerekmez).
   Desktop projesi derlenir ama **çalıştırılamaz**. DemoConsole kullanın.
-- **Windows:** Visual Studio 2022 17.14+ veya Visual Studio 2026 (".NET masaüstü geliştirme" iş yükü).
+- **Windows:** Visual Studio 2026 (18.0+) (".NET masaüstü geliştirme" iş yükü).
 
 ## Çalıştırma
 
@@ -155,7 +162,7 @@ dotnet run --project src/ApartmentManagement.Desktop
 ```
 
 Visual Studio'da `ApartmentManagement.Desktop` projesini başlangıç projesi yapıp F5'e de basabilirsiniz.
-**Desktop uygulaması henüz hiç çalıştırılmadı (DOĞRULANMADI).** Yalnızca Linux'ta hatasız derlendi.
+**Güncel standart Desktop derlemesi Windows üzerinde başarılıdır.** Lisanslı DevExpress ve etkileşimli GUI henüz doğrulanmadı.
 
 Varsayılan dosya konumları:
 
@@ -172,21 +179,34 @@ dotnet test                           # yalnızca testler
 dotnet test tests/ApartmentManagement.Domain.Tests --filter "FullyQualifiedName~PolymorphismTests"
 ```
 
-Son çalıştırma (2026-12-19, Linux): **379 test geçti, 0 başarısız**. Dağılım: Domain 119, Application 87,
+Güncel Windows test sonucu (31.12.2026, .NET SDK 10.0.405, VSTest 18.7.1): **379 test geçti, 0 başarısız, 0 atlanan**. Dağılım: Domain 119, Application 87,
 Infrastructure 81, AI 92. Ayrıntı: [docs/TESTING.md](docs/TESTING.md).
+
+
+### Zorunlu DevExpress yapılandırması (Windows)
+
+DevExpress WinForms deneme/lisans kurulumu ve resmi NuGet kaynağı yapılandırıldıktan sonra, kurulu
+tam paket sürümünü kullanın (25.2 veya sonrası .NET 10 desteği; en güncel uyumlu sürümü seçin):
+
+    .\scripts\validate-windows-devexpress.ps1 -DevExpressVersion <kurulu-tam-surum> -LaunchIsolated
+
+Bu betik DevExpress modunu açıkça etkinleştirir, restore/build/test yapar ve isteğe bağlı olarak ayrı
+test veritabanıyla uygulamayı açar. Betik sözdizimi denetlendi; gerçek çalıştırma henüz yapılmadı.
+DevExpress içermeyen yalın dotnet build derlemesi teslim şartını karşılamaz.
 
 ## Ekran Görüntüleri
 
 > Henüz ekran görüntüsü yok: Desktop uygulaması Windows'ta çalıştırılınca eklenecek
-> (bkz. [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md)).
+> (bkz. [docs/UI_TASKS.md](docs/UI_TASKS.md)).
 
 | Ekran | Görüntü |
 |---|---|
-| Gösterge Paneli | *(eklenecek: `docs/images/dashboard.png`)* |
-| Daireler | *(eklenecek: `docs/images/apartments.png`)* |
-| Sakinler | *(eklenecek: `docs/images/residents.png`)* |
-| Arıza Talebi + "AI ile Öner" | *(eklenecek: `docs/images/request-ai.png`)* |
-| Raporlar | *(eklenecek: `docs/images/reports.png`)* |
+| Gösterge Paneli | *(eklenecek: `report/screenshots/01-dashboard.png`)* |
+| Daireler | *(eklenecek: `report/screenshots/02-apartments.png`)* |
+| Sakinler | *(eklenecek: `report/screenshots/03-residents.png`)* |
+| Arıza Talepleri | *(eklenecek: report/screenshots/04-maintenance-requests.png)* |
+| AI Sınıflandırma | *(eklenecek: `report/screenshots/05-ai-classification.png`)* |
+| Raporlar | *(eklenecek: `report/screenshots/06-reports.png`)* |
 | DemoConsole `demo` | *(eklenecek: `docs/images/democonsole.png`)* |
 
 ## Belgeler
@@ -204,7 +224,7 @@ Infrastructure 81, AI 92. Ayrıntı: [docs/TESTING.md](docs/TESTING.md).
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Tamamlanma kontrol listesi, kalan işler |
 | [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md) | **Son devir belgesi: başlangıç noktası** (durum, korunan sözleşmeler, UI görevleri, DevExpress planı, GitHub komutları) |
 | [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md) | Arayüz devir belgesi |
-| [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md) | Arayüz geliştiricisi için görev listesi |
+| [docs/UI_TASKS.md](docs/UI_TASKS.md) | Arayüz geliştiricisi için görev listesi |
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | Kalite ve güvenlik incelemesi |
 
 ## Geliştirme devri
@@ -213,15 +233,20 @@ Arayüz çalışması **Bassam**'a devredilecek. Başlangıç noktaları:
 
 - [docs/FINAL_HANDOFF.md](docs/FINAL_HANDOFF.md): önce bunu okuyun — sıralı UI görevleri ve korunacak sözleşmeler
 - [docs/UI_HANDOFF.md](docs/UI_HANDOFF.md): ekranlar, DTO'lar, servis çağrıları, kapsam kuralı, hata deseni
-- [docs/BASSAM_TASKS.md](docs/BASSAM_TASKS.md): somut görev listesi (Windows smoke testi önce)
+- [docs/UI_TASKS.md](docs/UI_TASKS.md): somut görev listesi (Windows smoke testi önce)
 
 ## Proje durumu
 
 - Domain, Application, Infrastructure, AI ve DemoConsole: **tamamlandı ve test edildi** (Linux).
 - Desktop (WinForms): **kod tamamlandı ve derlendi; çalıştırılmadı** (Windows gerekli).
-- DevExpress, GitHub'a push, ekran görüntüleri ve sunum slaytları: **yapılmadı**.
+- DevExpress kaynak entegrasyonu doğrulama bekliyor; GitHub gönderimi ve gerçek ekran görüntüleri henüz yapılmadı.
 
 Ayrıntı: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+## Üniversite teslim belgeleri
+
+- Türkçe proje raporu: report/Proje_Raporu.docx ve report/Proje_Raporu.pdf (Windows kanıtları ve GitHub adresi henüz eksik).
+- Sunum planı ve öğretim elemanı soruları: report/ klasörü.
 
 ## Lisans
 

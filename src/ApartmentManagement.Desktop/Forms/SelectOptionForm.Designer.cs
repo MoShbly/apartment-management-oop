@@ -25,9 +25,9 @@ namespace ApartmentManagement.Desktop.Forms
         private void InitializeComponent()
         {
             this.lblPrompt = new System.Windows.Forms.Label();
-            this.cmbOptions = new System.Windows.Forms.ComboBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.cmbOptions = new ApartmentManagement.Desktop.Common.OptionPicker();
+            this.btnSave = new DesktopButton();
+            this.btnCancel = new DesktopButton();
             this.SuspendLayout();
             //
             // lblPrompt
@@ -40,8 +40,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbOptions
             //
+#if !USE_DEVEXPRESS
             this.cmbOptions.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbOptions.FormattingEnabled = true;
+#endif
             this.cmbOptions.Location = new System.Drawing.Point(20, 55);
             this.cmbOptions.Size = new System.Drawing.Size(340, 23);
             this.cmbOptions.Name = "cmbOptions";
@@ -52,7 +56,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnSave.Location = new System.Drawing.Point(174, 100);
             this.btnSave.Size = new System.Drawing.Size(90, 30);
             this.btnSave.Text = "Tamam";
+#if !USE_DEVEXPRESS
             this.btnSave.UseVisualStyleBackColor = true;
+#endif
             this.btnSave.Name = "btnSave";
             this.btnSave.TabIndex = 2;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -62,7 +68,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnCancel.Location = new System.Drawing.Point(270, 100);
             this.btnCancel.Size = new System.Drawing.Size(90, 30);
             this.btnCancel.Text = "İptal";
+#if !USE_DEVEXPRESS
             this.btnCancel.UseVisualStyleBackColor = true;
+#endif
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.TabIndex = 3;
@@ -92,8 +100,8 @@ namespace ApartmentManagement.Desktop.Forms
         #endregion
 
         private System.Windows.Forms.Label lblPrompt;
-        private System.Windows.Forms.ComboBox cmbOptions;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbOptions;
+        private DesktopButton btnSave;
+        private DesktopButton btnCancel;
     }
 }

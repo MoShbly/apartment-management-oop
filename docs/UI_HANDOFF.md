@@ -1,7 +1,7 @@
 # Arayüz (UI) Devir Belgesi — UI Handoff
 
 **Proje:** Yapay Zeka Destekli Apartman Arıza ve Talep Takip Sistemi
-**Hedef okuyucu:** Arayüzü Windows üzerinde geliştirecek/cilalayacak geliştirici (Bassam)
+**Hedef okuyucu:** Arayüzü Windows üzerinde geliştirecek/cilalayacak öğrenci
 **Son güncelleme:** 2026-12-19
 
 > Bu belge önce Türkçe yazılmıştır. Kod tanımlayıcıları (sınıf, metot adları) İngilizcedir.
@@ -360,7 +360,7 @@ private async void btnDelete_Click(object? sender, EventArgs e)
 
 ---
 
-## 11. Tasarım önerileri (Bassam için)
+## 11. Tasarım önerileri
 
 - Ekranlar sade WinForms kontrolleriyle, `Dock` ve `FlowLayoutPanel` kullanılarak kuruldu; diyaloglar sabit
   boyutlu ve mutlak konumludur. Windows'ta ilk iş: her ekranı açıp hizalama/taşma kontrolü (özellikle %125/%150 DPI).

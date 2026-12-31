@@ -55,7 +55,7 @@ yapıldı ama çalıştığı gösterilemedi veya hiç denenmedi.
 ### Devir ve teslim
 - [x] `README.md`, `LICENSE` (MIT).
 - [x] Türkçe belgeler: OOP, mimari, veritabanı, yapay zeka, test, kurulum, sunum, gereksinim uyumu, QA.
-- [x] Arayüz devir belgesi (`docs/UI_HANDOFF.md`) ve Bassam görev listesi (`docs/BASSAM_TASKS.md`).
+- [x] Arayüz devir belgesi (`docs/UI_HANDOFF.md`) ve UI görev listesi (`docs/UI_TASKS.md`).
 - [x] Betikler: `scripts/build-and-test.sh`, `run-demo.sh`, `reset-database.sh` çalıştırıldı (çıkış kodu 0).
   `reset-database.sh` yalnızca geçici bir dosyada denendi.
 - [ ] PowerShell betikleri (`scripts/*.ps1`): **DOĞRULANMADI** (bu ortamda `pwsh` yok).
@@ -87,12 +87,20 @@ yapıldı ama çalıştığı gösterilemedi veya hiç denenmedi.
 | Öncelik | İş | Sorumlu / not |
 |---|---|---|
 | **P0** | Ödev föyünü (`Donem_Projesi_Foyu.pdf`) bulup `docs/REQUIREMENTS_COMPLIANCE.md` tablosunu doğrulamak (özellikle DevExpress, rapor formatı, sunum biçimi) | Öğrenci |
-| **P0** | Desktop'u Windows'ta çalıştırıp smoke testi yapmak (`docs/BASSAM_TASKS.md` §5) | Bassam |
-| **P1** | DevExpress zorunluysa lisans edinip geçiş yapmak (`docs/UI_HANDOFF.md` §12) | Bassam / öğrenci |
+| **P0** | Desktop'u Windows'ta çalıştırıp smoke testi yapmak (`docs/UI_TASKS.md` §5) | Öğrenci |
+| **P1** | DevExpress zorunluysa lisans edinip geçiş yapmak (`docs/UI_HANDOFF.md` §12) | Öğrenci |
 | **P1** | GitHub'da depo oluşturup push etmek. Önce commit yazar e-postasını GitHub noreply adresiyle değiştirmeyi düşünün (`docs/QA_REPORT.md`). | Öğrenci |
-| **P1** | Ekran görüntülerini almak ve `README.md` içine eklemek | Bassam |
-| **P2** | Rapor ekranında CSV'yi filtreli dışa aktarmak. Düzenlemede AI önerisini saklamak (DTO değişikliği gerekir). | Bassam (+ Application için küçük değişiklik) |
-| **P2** | `scripts/*.ps1` betiklerini Windows'ta denemek | Bassam |
+| **P1** | Ekran görüntülerini almak ve `README.md` içine eklemek | Öğrenci |
+| **P2** | Rapor ekranında CSV'yi filtreli dışa aktarmak. Düzenlemede AI önerisini saklamak (DTO değişikliği gerekir). | Öğrenci (+ Application için küçük değişiklik) |
+| **P2** | `scripts/*.ps1` betiklerini Windows'ta denemek | Öğrenci |
 | **P2** | Sunum slaytları ve sunum provası (`docs/DEMO_GUIDE.md`) | Öğrenci |
 | **P3** | Veri setini büyütmek (özellikle Diğer/Güvenlik/Temizlik ve öncelik örnekleri) ve modeli yeniden eğitmek | İsteğe bağlı |
 | **P3** | QA L1, L8, L10, L11 bulgularını düzeltmek | İsteğe bağlı |
+
+## 31.12.2026 — Güncel durum (önceki denetimlerin yerine geçer)
+- .NET SDK 10.0.405 ve WindowsDesktop Runtime 10.0.16 kurulu; Visual Studio 2022 mevcut, 2026 ve yetkili DevExpress kurulumu bekliyor.
+- Standart WinForms yapılandırmasında güncel 10 proje restore/build başarılı, 0 hata ve 0 uyarı.
+- Dört güncel test projesi VSTest ile çalıştırıldı: 119 + 87 + 81 + 92 = 379/379 başarılı, 0 başarısız, 0 atlanan.
+- Güncel DemoConsole, izole SQLite ve model dosyalarıyla 11 adımlı gösterimi tamamladı; AI tahmini ve 12 kayıtlık CSV dışa aktarma başarılı.
+- Lisanslı DevExpress modu ve etkileşimli GUI henüz doğrulanmadı; gerçek ekran görüntüleri bekliyor.
+- Özel geliştirme sürümünün yüklenmesi kullanıcı tarafından onaylandı. GitHub CLI 2.108.0 kurulu; MoShbly oturumunda HTTP 401 alındı, yeniden kimlik doğrulaması gerekiyor. Henüz doğrulanmış uzak depo veya push yok.

@@ -25,14 +25,14 @@ namespace ApartmentManagement.Desktop.Forms
         private void InitializeComponent()
         {
             this.lblNumber = new System.Windows.Forms.Label();
-            this.txtNumber = new System.Windows.Forms.TextBox();
+            this.txtNumber = new DesktopTextEdit();
             this.lblFloor = new System.Windows.Forms.Label();
             this.numFloor = new System.Windows.Forms.NumericUpDown();
             this.lblStatus = new System.Windows.Forms.Label();
-            this.cmbStatus = new System.Windows.Forms.ComboBox();
+            this.cmbStatus = new ApartmentManagement.Desktop.Common.OptionPicker();
             this.lblHint = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new DesktopButton();
+            this.btnCancel = new DesktopButton();
             ((System.ComponentModel.ISupportInitialize)(this.numFloor)).BeginInit();
             this.SuspendLayout();
             //
@@ -76,8 +76,12 @@ namespace ApartmentManagement.Desktop.Forms
             //
             // cmbStatus
             //
+#if !USE_DEVEXPRESS
             this.cmbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+#endif
+#if !USE_DEVEXPRESS
             this.cmbStatus.FormattingEnabled = true;
+#endif
             this.cmbStatus.Location = new System.Drawing.Point(130, 90);
             this.cmbStatus.Size = new System.Drawing.Size(220, 23);
             this.cmbStatus.Name = "cmbStatus";
@@ -97,7 +101,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnSave.Location = new System.Drawing.Point(164, 162);
             this.btnSave.Size = new System.Drawing.Size(90, 30);
             this.btnSave.Text = "Kaydet";
+#if !USE_DEVEXPRESS
             this.btnSave.UseVisualStyleBackColor = true;
+#endif
             this.btnSave.Name = "btnSave";
             this.btnSave.TabIndex = 7;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -107,7 +113,9 @@ namespace ApartmentManagement.Desktop.Forms
             this.btnCancel.Location = new System.Drawing.Point(260, 162);
             this.btnCancel.Size = new System.Drawing.Size(90, 30);
             this.btnCancel.Text = "İptal";
+#if !USE_DEVEXPRESS
             this.btnCancel.UseVisualStyleBackColor = true;
+#endif
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.TabIndex = 8;
@@ -143,13 +151,13 @@ namespace ApartmentManagement.Desktop.Forms
         #endregion
 
         private System.Windows.Forms.Label lblNumber;
-        private System.Windows.Forms.TextBox txtNumber;
+        private DesktopTextEdit txtNumber;
         private System.Windows.Forms.Label lblFloor;
         private System.Windows.Forms.NumericUpDown numFloor;
         private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.ComboBox cmbStatus;
+        private ApartmentManagement.Desktop.Common.OptionPicker cmbStatus;
         private System.Windows.Forms.Label lblHint;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
+        private DesktopButton btnSave;
+        private DesktopButton btnCancel;
     }
 }

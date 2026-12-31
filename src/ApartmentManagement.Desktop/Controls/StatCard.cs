@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
+using ApartmentManagement.Desktop.Common;
 
 namespace ApartmentManagement.Desktop.Controls;
 
@@ -12,6 +13,17 @@ public partial class StatCard : UserControl
     public StatCard()
     {
         InitializeComponent();
+        BorderStyle = BorderStyle.None;
+        Padding = new Padding(1);
+        BackColor = UiTheme.Surface;
+        lblTitle.Font = UiTheme.Strong;
+        lblTitle.ForeColor = UiTheme.Muted;
+        lblTitle.Padding = new Padding(13, 8, 7, 0);
+        lblTitle.Height = 43;
+        lblValue.Font = UiTheme.CardValue;
+        lblValue.ForeColor = UiTheme.Ink;
+        lblValue.Padding = new Padding(13, 0, 8, 4);
+        panelAccent.Width = 4;
     }
 
     /// <summary>Kart başlığı (örn. "Toplam Daire").</summary>
@@ -34,7 +46,17 @@ public partial class StatCard : UserControl
         set
         {
             panelAccent.BackColor = value;
-            lblValue.ForeColor = value;
+            lblValue.ForeColor = UiTheme.Ink;
+        }
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        if (Width > 1 && Height > 1)
+        {
+            using var pen = new Pen(UiTheme.Line);
+            e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
         }
     }
 

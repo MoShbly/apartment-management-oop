@@ -14,6 +14,22 @@
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
   </PropertyGroup>
 
+  <!-- Specify a licensed/trial version supplied by the official DevExpress installer/feed.
+       The default keeps the pre-existing WinForms UI usable without commercial packages;
+       only the UseDevExpress build satisfies the DevExpress course requirement. -->
+  <PropertyGroup>
+    <UseDevExpress Condition="'$(UseDevExpress)' == '' and '$(DevExpressVersion)' != ''">true</UseDevExpress>
+    <UseDevExpress Condition="'$(UseDevExpress)' == ''">false</UseDevExpress>
+    <DefineConstants Condition="'$(UseDevExpress)' == 'true'">$(DefineConstants);USE_DEVEXPRESS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseDevExpress)' == 'true'">
+    <PackageReference Include="DevExpress.Win" Version="$(DevExpressVersion)" />
+    <PackageReference Include="DevExpress.Win.Charts" Version="$(DevExpressVersion)" />
+  </ItemGroup>
+  <Target Name="RequireDevExpressVersion" BeforeTargets="PrepareForBuild" Condition="'$(UseDevExpress)' == 'true' and '$(DevExpressVersion)' == ''">
+    <Error Text="Set DevExpressVersion to the exact official licensed/trial package version (25.2 or later for .NET 10)." />
+  </Target>
+
   <ItemGroup>
     <ProjectReference Include="..\ApartmentManagement.Application\ApartmentManagement.Application.csproj" />
     <ProjectReference Include="..\ApartmentManagement.Infrastructure\ApartmentManagement.Infrastructure.csproj" />

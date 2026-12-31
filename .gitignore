@@ -489,3 +489,26 @@ $RECYCLE.BIN/
 **/MLModels/*.zip
 .env
 appsettings.*.local.json
+
+# Local SQLite databases and sidecar files (including alternate extensions)
+*.db-journal
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Private environment and DevExpress/NuGet credentials
+.env.*
+!.env.example
+!.env.sample
+[Nn][Uu][Gg][Ee][Tt].[Cc][Oo][Nn][Ff][Ii][Gg]
+[Dd]ev[Ee]xpress_[Ll]icense.txt
+[Dd]ev[Ee]xpress.[Ll]icense
+*.licx
+*.pem
+*.p12
+*.key

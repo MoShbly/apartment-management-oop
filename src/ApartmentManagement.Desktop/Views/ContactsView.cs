@@ -14,12 +14,14 @@ public partial class ContactsView : ViewBase
     public ContactsView()
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
     }
 
     public ContactsView(ServiceRunner runner)
         : base(runner)
     {
         InitializeComponent();
+        UiTheme.ApplyView(this);
         GridStyler.Apply(gridContacts);
     }
 

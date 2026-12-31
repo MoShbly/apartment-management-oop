@@ -10,7 +10,7 @@ namespace ApartmentManagement.Desktop.Forms;
 /// Daire ekleme/düzenleme penceresi. Doğrulama ve benzersizlik kontrolü <see cref="IApartmentService"/> içindedir;
 /// hata olursa pencere açık kalır ve Türkçe uyarı gösterilir, kullanıcı düzeltip tekrar kaydedebilir.
 /// </summary>
-public partial class ApartmentEditForm : Form
+public partial class ApartmentEditForm : DesktopForm
 {
     private readonly ServiceRunner? _runner;
     private readonly ApartmentDto? _existing;
@@ -19,6 +19,7 @@ public partial class ApartmentEditForm : Form
     public ApartmentEditForm()
     {
         InitializeComponent();
+        ApplyDialogLayout();
     }
 
     /// <param name="runner">Servis çalıştırıcı.</param>
@@ -26,13 +27,18 @@ public partial class ApartmentEditForm : Form
     public ApartmentEditForm(ServiceRunner runner, ApartmentDto? existing)
     {
         InitializeComponent();
+        ApplyDialogLayout();
         _runner = runner;
         _existing = existing;
 
         // Giriş sınırları Domain sabitlerinden okunur (kural tek yerde: Apartment sınıfı).
         numFloor.Minimum = Apartment.MinFloor;
         numFloor.Maximum = Apartment.MaxFloor;
+#if USE_DEVEXPRESS
+        txtNumber.Properties.MaxLength = Apartment.MaxNumberLength;
+#else
         txtNumber.MaxLength = Apartment.MaxNumberLength;
+#endif
 
         cmbStatus.SetOptions(EnumOptions.ApartmentStatuses(), existing?.Status ?? ApartmentStatus.Vacant);
         if (existing is null)
@@ -46,6 +52,15 @@ public partial class ApartmentEditForm : Form
             txtNumber.Text = existing.ApartmentNumber;
             numFloor.Value = existing.Floor;
         }
+    }
+
+    private void ApplyDialogLayout()
+    {
+        var body = DialogLayout.Create(this, "Daire bilgileri", new Size(500, 360), btnSave, btnCancel);
+        DialogLayout.AddField(body, lblNumber, txtNumber);
+        DialogLayout.AddField(body, lblFloor, numFloor);
+        DialogLayout.AddField(body, lblStatus, cmbStatus);
+        DialogLayout.AddFullRow(body, lblHint);
     }
 
     private async void btnSave_Click(object? sender, EventArgs e)
