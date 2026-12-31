@@ -48,9 +48,9 @@ Bu cevaplar ezberlenmek yerine ilgili dosyalar açılıp anlaşılmalıdır. Tes
 ## Test, arayüz ve teslim
 
 35. **Testler nasıl bölünmüş?** Domain saf iş kuralları; Application servisler ve sahte depolar; Infrastructure gerçek SQLite bellek içi testleri; AI model ve ön işleme testleri.
-36. **Test sonucu nedir?** Eski Linux kaydında 379/379 geçmiştir. 30.12.2026 Windows ortamı .NET 9 ile .NET 10 hedefini derleyemediğinden güncel başarı belirtilmez. Sunumdan önce yeniden çalıştırılmalıdır.
-37. **DevExpress nerede?** İsteğe bağlı kaynak entegrasyonunda XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl vardır. Yetkili paket ve çalışma doğrulanmadan “tamamlandı” demem.
-38. **XtraReports / PDF çıktısı var mı?** Uygulamada mevcut doğrulanması gereken CSV işlevi var. XtraReports uygulama çıktısı veya Excel/PDF rapor özelliği tamamlanmış değildir; üniversite proje raporunun PDF'si farklı bir belgedir.
+36. **Test sonucu nedir?** 31.12.2026 resmi DevExpress 26.2.3 deneme yapılandırmasında güncel 379/379 test başarılıdır; 0 başarısız ve 0 atlanan. Derleme 0 hata ve 1 beklenen deneme uyarısı ile tamamlandı.
+37. **DevExpress nerede?** XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl kullanılıyor. Resmi 26.2.3 denemesiyle gerçek Windows arayüzünde çalıştığı doğrulandı; deneme bitişi 30.01.2027.
+38. **XtraReports / PDF çıktısı var mı?** Uygulamanın CSV işlevi gerçek DevExpress GUI ile doğrulandı: 12 veri satırı, 13 sütun. XtraReports uygulama çıktısı veya Excel/PDF rapor özelliği tamamlanmış değildir; üniversite proje raporunun PDF'si farklı bir belgedir.
 39. **Uygulama çalışıyor mu?** Önceki Linux derleme ve konsol kaydı mevcut; bu Windows ortamı uyumlu SDK olmadan doğrulayamadı. Canlı ekran kanıtı bulunmamaktadır.
-40. **GitHub bağlantısı nerede?** İlk denetimde uzak depo yok. Öğrencinin kendi hesabı doğrulanıp özel depo onayı ve başarılı testlerden sonra bağlantı eklenmelidir.
-41. **Nasıl geliştirebilirsiniz?** Testleri ve DevExpress kurulumu doğrulandıktan sonra daha büyük gerçek saha verisi, rol tabanlı kullanıcı yönetimi, çok bina desteği ve güvenli bildirim sistemi değerlendirilebilir.
+40. **GitHub bağlantısı nerede?** Özel depo: https://github.com/MoShbly/apartment-management-oop. Öğretim elemanı için GitHub erişim daveti ayrıca gerekir.
+41. **Nasıl geliştirebilirsiniz?** Daha büyük gerçek saha verisi, rol tabanlı kullanıcı yönetimi, çok bina desteği ve güvenli bildirim sistemi değerlendirilebilir.

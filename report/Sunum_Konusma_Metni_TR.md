@@ -28,10 +28,10 @@ ML.NET iki sınıflandırıcı kullanıyor: kategori ve öncelik. Kullanıcı a�
 Lisanslı DevExpress sürümü doğrulanmışsa ayrı test veritabanını açın. DEMO-01 dairesi ve örnek sakin oluşturun. Yeni talep formunda asansör açıklamasını yazın, AI önerisini inceleyin, kaydedin ve durum değişikliklerini gösterin. Tamamlanmış talebi yeniden açmayı deneyin. Dashboard ve filtreleri kontrol edin. Silme işlemini uygun bir bağımsız deneme kaydında yapın. Lisanslı GUI doğrulanmamışsa standart WinForms önizlemesini açıkça bu adla gösterin; bunu DevExpress canlı demosu olarak sunmayın.
 
 ## 9. Testler
-31 Aralık 2026 tarihinde güncel standart WinForms çözümünün 10 projesi Windows'ta sıfır hata ve uyarıyla derlendi. Domain 119, Application 87, Infrastructure 81 ve AI 92 olmak üzere 379 test geçti; başarısız veya atlanan test yok. Güncel konsol gösterimi ve CSV dışa aktarma başarılı. Standart WinForms GUI'si açıldı; daire ekleme, düzenleme ve arama, AI tahmini, rapor ve rehber gözlendi. Yedi gerçek ekran raporda bulunmaktadır. DevExpress 26.2.3 paketleri restore edildi, 39 dosyalık semantik kontrol 0 hata; lisanslı DevExpress çalışma testi ve Visual Studio 2026 doğrulaması bekliyor.
+31 Aralık 2026 tarihinde güncel çözümün 10 projesi resmi DevExpress 26.2.3 deneme lisansı ile Windows'ta sıfır hata ve bir beklenen DX1000 deneme uyarısıyla derlendi. Domain 119, Application 87, Infrastructure 81 ve AI 92 olmak üzere 379 test geçti; başarısız veya atlanan test yok. Güncel konsol gösterimi ve CSV dışa aktarma başarılı. DevExpress GUI açıldı; daire ekleme, AI tahmini, rapor, rehber ve CSV kaydı doğrulandı. Sekiz gerçek DevExpress ekranı raporda bulunmaktadır. Visual Studio 2026 doğrulaması bekliyor.
 
 ## 10. Sonuç
-Projede ilişkisel veritabanı, katman ayrımı, OOP kavramları ve yerel AI sınıflandırma birlikte kullanılıyor. Gerçek standart WinForms ekranları rapor Ek A'dadır. Lisanslı DevExpress testi ve öğretim elemanının GitHub erişimi tamamlanmalıdır. Teşekkür ederim. Sorularınızı alabilirim.
+Projede ilişkisel veritabanı, katman ayrımı, OOP kavramları ve yerel AI sınıflandırma birlikte kullanılıyor. Gerçek DevExpress ekranları rapor Ek A'dadır. Visual Studio 2026 ve öğretim elemanının GitHub erişimi tamamlanmalıdır. Teşekkür ederim. Sorularınızı alabilirim.
 
 ## Hazırlık notu
 Sunumu yapan öğrenci her sınıfın ve servis çağrısının anlamını kendisi açıklayabilmelidir. Geliştirme desteği ve katkılar raporda doğru biçimde belirtilmelidir.

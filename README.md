@@ -4,7 +4,7 @@
 > **Windows teslim durumu (31.12.2026):** .NET 10 SDK ve GitHub CLI kurulu.
 > Güncel standart WinForms çözümünün 10 projesi restore ve build işlemlerini tamamladı (0 uyarı, 0 hata);
 > dört güncel test projesinde 379/379 test geçti. İzole DemoConsole senaryosu, AI tahmini ve CSV dışa aktarma başarılı.
-> Lisanslı DevExpress, Visual Studio 2026 ve gerçek manuel GUI testleri bekliyor. Geliştirme sürümü [özel GitHub deposuna](https://github.com/MoShbly/apartment-management-oop) yüklendi ve doğrulandı.
+> Resmi DevExpress 26.2.3 deneme lisansı ile güncel 10 proje derlendi (0 hata, 1 beklenen DX1000 uyarısı); 379/379 test başarılı. Gerçek DevExpress GUI, AI tahmini ve CSV dışa aktarma doğrulandı. Visual Studio 2026 bekliyor. Geliştirme sürümü [özel GitHub deposuna](https://github.com/MoShbly/apartment-management-oop) yüklendi ve doğrulandı.
 > Standart WinForms önizlemesi DevExpress şartını karşılamaz.
 > [Ortam denetimi](docs/WINDOWS_ENVIRONMENT_AUDIT.md) · [Windows test raporu](docs/WINDOWS_MANUAL_TEST_REPORT.md) · [GitHub teslimi](docs/GITHUB_SETUP_AND_SUBMISSION.md).
 
@@ -76,7 +76,7 @@ Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | xUnit / Microsoft.NET.Test.Sdk | 2.9.3 / 17.14.1 |
 | dotnet-ef (yerel araç) | 10.0.16 |
 
-DevExpress kaynak kodu entegrasyonu ayrı, yetkili paket sürümüyle etkinleşen yapılandırmadadır; restore/derleme/çalıştırma henüz doğrulanmamıştır.
+DevExpress yapılandırması resmi 26.2.3 paketleri ve deneme lisansı ile restore, derleme ve çalışma açısından doğrulandı.
 
 ## OOP kavramları (özet)
 
@@ -162,7 +162,7 @@ dotnet run --project src/ApartmentManagement.Desktop
 ```
 
 Visual Studio'da `ApartmentManagement.Desktop` projesini başlangıç projesi yapıp F5'e de basabilirsiniz.
-**Güncel standart Desktop derlemesi Windows üzerinde başarılıdır.** Lisanslı DevExpress ve etkileşimli GUI henüz doğrulanmadı.
+**Güncel DevExpress Desktop derlemesi ve seçili etkileşimli GUI senaryoları Windows üzerinde başarılıdır.** Resmi deneme lisansı 30.01.2027 tarihine kadar geçerlidir.
 
 Varsayılan dosya konumları:
 
@@ -191,12 +191,12 @@ tam paket sürümünü kullanın (25.2 veya sonrası .NET 10 desteği; en günce
     .\scripts\validate-windows-devexpress.ps1 -DevExpressVersion <kurulu-tam-surum> -LaunchIsolated
 
 Bu betik DevExpress modunu açıkça etkinleştirir, restore/build/test yapar ve isteğe bağlı olarak ayrı
-test veritabanıyla uygulamayı açar. Betik sözdizimi denetlendi; gerçek çalıştırma henüz yapılmadı.
+test veritabanıyla uygulamayı açar. DevExpress restore/build/test ve izole GUI açılışı gerçek Windows ortamında doğrulandı.
 DevExpress içermeyen yalın dotnet build derlemesi teslim şartını karşılamaz.
 
 ## Ekran Görüntüleri
 
-Aşağıdaki gerçek Windows görüntüleri izole test verileriyle standart WinForms modunda çekilmiştir. DevExpress etkin değildir; lisanslı mod kanıtı sayılmaz.
+Aşağıdaki ilk yedi gerçek Windows görüntüsü standart WinForms önizlemesidir. Güncel DevExpress deneme sürümüne ait sekiz gerçek ekran görüntüsü [rapor klasöründe](report/screenshots) bulunmaktadır: [Dashboard](report/screenshots/09-devexpress-dashboard.jpg), [AI önerisi](report/screenshots/12-devexpress-ai.jpg), [Raporlar](report/screenshots/13-devexpress-reports.jpg).
 
 | Ekran | Görüntü |
 |---|---|
@@ -230,7 +230,7 @@ Aşağıdaki gerçek Windows görüntüleri izole test verileriyle standart WinF
 
 - 31.12.2026: Windows standart WinForms çözümü 10 projede 0 hata/uyarı ile derlendi; 379/379 test başarılı.
 - Gerçek GUI açıldı; daire ekleme, düzenleme, arama, AI önerisi ve rapor ekranı gözlendi. [Manuel test raporu](docs/WINDOWS_MANUAL_TEST_REPORT.md).
-- Resmi DevExpress 26.2.3 paketleri restore edildi; gerçek assembly metadata ile 39 kaynakta semantik hata yok. Yetkili DevExpress çalışma testi ve Visual Studio 2026 kurulumu bekliyor.
+- Resmi DevExpress 26.2.3 paketleri restore edildi; gerçek assembly metadata ile 39 kaynakta semantik hata yok. Resmi deneme ile DevExpress derleme ve çalışma testi başarılı; Visual Studio 2026 kurulumu bekliyor.
 - Özel GitHub deposu: https://github.com/MoShbly/apartment-management-oop. Öğretim elemanına erişim verilmelidir.
 
 ## Üniversite teslim belgeleri

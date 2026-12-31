@@ -20,14 +20,14 @@ pages = [
         ("cover", "NESNE TABANLI PROGRAMLAMA"),
         ("title", TITLE),
         ("subtitle", "Dönem Projesi Raporu"),
-        ("p", "C# • Windows Forms • SQLite • ML.NET"),
+        ("p", "C# • DevExpress Windows Forms • SQLite • ML.NET"),
         ("table", [["Üniversite", "Fırat Üniversitesi"],
                    ["Fakülte / Bölüm", "Teknoloji Fakültesi / Yazılım Mühendisliği Bölümü"],
                    ["Sunan öğrenci", "Muhammed Elşibli"],
                    ["Öğrenci numarası", "220541609"],
                    ["Öğretim elemanı", "[Öğrenci dolduracak]"],
                    ["Teslim tarihi", "31.12.2026"]]),
-        ("note", "31 Aralık 2026: Çalışan standart WinForms sürümünün doğrulama raporu. DevExpress kaynak entegrasyonu mevcut; lisanslı çalışma ve Visual Studio 2026 doğrulaması bekliyor."),
+        ("note", "31 Aralık 2026: Resmi DevExpress 26.2.3 deneme sürümü ile Windows derlemesi ve canlı arayüz doğrulandı. Visual Studio 2026 kurulumu/doğrulaması bekliyor."),
     ]),
     ("İçindekiler", [
         ("toc", [["1. Kapak", "1"], ["2. Özet ve Projenin Amacı", "3"],
@@ -36,7 +36,7 @@ pages = [
                  ["6. Ekran Görüntüleri ile Uygulamanın Tanıtımı", "8"],
                  ["7. Karşılaşılan Zorluklar ve Çözümler", "9"],
                  ["8. Sonuç, GitHub Bağlantısı ve Kaynaklar", "10"],
-                 ["8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", "11"], ["Ek A. Gerçek uygulama ekranları", "12–18"]]),
+                 ["8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", "11"], ["Ek A. Standart WinForms önizlemesi", "12–18"], ["Ek A. DevExpress uygulama ekranları", "19–26"]]),
         ("note", "PDF içindekileri bu A4 sayfa düzenine karşılık gelir. Word dosyasında gerçek TOC alanı bulunur; düzenleme sonrasında içindekiler alanına sağ tıklayıp Alanı Güncelleştir seçilebilir."),
     ]),
     ("2. Özet ve Projenin Amacı", [
@@ -63,8 +63,8 @@ pages = [
                    ["xUnit 2.9.3", "Domain, Application, Infrastructure ve AI test projeleri."],
                    ["Git", "Yerel geliştirme geçmişi ve kaynak kodu sürüm yönetimi."]]),
         ("caption", "Tablo 1. Kaynak kodunda kullanılan araçlar ve paketler."),
-        ("h2", "Teslim ortamı ve eksik gereksinimler"),
-        ("p", "Föy Visual Studio 2026, C# ve DevExpress şartını belirtir (s. 1). .NET 10 SDK 10.0.405 ve Windows Desktop Runtime 10.0.16 kurulu. DevExpress modunda XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl kaynakta yer alır. Resmi DevExpress 26.2.3 NuGet paketleri geri yüklendi; USE_DEVEXPRESS koşuluyla 39 kaynak dosyasında 291 metadata referansı üzerinden semantik inceleme sıfır hata verdi. Yetkili deneme/lisanslı derleme ve çalışma henüz doğrulanmadı. Standart WinForms önizlemesi föyün DevExpress şartını karşılamaz."),
+        ("h2", "Teslim ortamı ve DevExpress doğrulaması"),
+        ("p", "Föy Visual Studio 2026, C# ve DevExpress şartını belirtir (s. 1). .NET 10 SDK 10.0.405 ve Windows Desktop Runtime 10.0.16 kurulu. DevExpress modunda XtraForm, SimpleButton, TextEdit, MemoEdit, LookUpEdit, GridControl/GridView, AccordionControl ve ChartControl kaynakta yer alır. Resmi DevExpress 26.2.3 paketleri geri yüklendi. Resmi deneme lisansı ile 10 proje derlendi: 0 hata, 1 beklenen DX1000 deneme uyarısı. DevExpress arayüzü gerçek Windows oturumunda çalıştı. Deneme lisansı 30.01.2027 tarihine kadar geçerlidir. Visual Studio 2026 doğrulaması bekliyor."),
     ]),
     ("4. Veritabanı Tasarımı", [
         ("p", "SQLite dosya tabanlıdır ve ayrı veritabanı sunucusu kurmayı gerektirmez. EF Core code-first yaklaşımı kullanılır. InitialCreate (20261219173040) migration dosyası aşağıdaki üç iş tablosunu, yabancı anahtarları ve indeksleri oluşturur."),
@@ -116,18 +116,18 @@ pages = [
         ("p", "Örneğin Domain/Entities/MaintenanceRequest.cs içindeki ChangeStatus(), tamamlanan veya iptal edilen talebin yeniden açılmasını engeller; izinli geçişler AllowedTransitions sözlüğünde tanımlıdır. Application/Services/ContactDirectoryService.cs içindeki List<Person> ve ToPersonDto() eşlemesi, rehberde her nesnenin gerçek rolünü gösterir."),
     ]),
     ("6. Ekran Görüntüleri ile Uygulamanın Tanıtımı", [
-        ("note", "Ek A'daki yedi görüntü gerçek Windows uygulamasından, izole SQLite test verileriyle alınmıştır. Görüntüler standart WinForms modunu gösterir; lisanslı DevExpress çalışmasının kanıtı değildir."),
+        ("note", "Ek A, önceki standart WinForms önizlemesinden 7 ve resmi DevExpress deneme sürümünden 8 gerçek ekran görüntüsü içerir. Her iki ortam ayrı sentetik SQLite test verileri kullanmıştır."),
         ("table", [["Ekran", "Gözlenen davranış"],
-                   ["Gösterge Paneli", "9 daire (8 başlangıç + DEMO-TEST), 10 sakin, 12 talep, 7 açık talep; güncel kategori ve durum grafikleri."],
-                   ["Daireler", "DEMO-TEST oluşturuldu, arama ile bulundu ve katı 1'den 2'ye güncellendi."],
+                   ["Gösterge Paneli", "DevExpress: 8 başlangıç dairesi, 10 sakin, 12 talep, 7 açık talep ve 4 açık/yüksek öncelikli talep."],
+                   ["Daireler", "DevExpress: DX-DEMO-01 adlı boş daire oluşturuldu; 9. kayıt olarak listelendi."],
                    ["Sakinler", "10 sentetik sakinin liste ve daire ilişkisi görüntülendi."],
                    ["Arıza Talepleri", "12 kayıt, filtreler, seçili talebin açıklaması ve düzenleme formu görüntülendi."],
                    ["AI Sınıflandırma", "Mevcut asansör talebinde gerçek model önerisi: Asansör %100, Yüksek %90 (ekrandaki yuvarlanmış güven)."],
-                   ["Raporlar", "12 talep, 4 kayıtlı AI önerisi, 2 değiştirilen öneri; kategori kabul oranı %50."],
+                   ["Raporlar", "DevExpress: 12 talep, 4 kayıtlı AI önerisi, 1 değiştirilen öneri; kategori kabul oranı %75. CSV kaydı başarılı."],
                    ["İletişim Rehberi", "10 sakin ve 1 bina yöneticisi aynı Person tabanlı listede; farklı rol açıklamaları."]]),
         ("caption", "Tablo 4. 31.12.2026 etkileşimli GUI gözlemleri. Gerçek ekran görüntüleri Ek A'dadır."),
         ("p", "AI ile Öner düğmesi yerel ML.NET modelini çağırır. Görüntülenen güven değerleri tek girdinin tahmin güvenidir, genel model doğruluğu değildir. Öneri kullanıcı kararı yerine geçmez. İstatistikler test verisindeki değişikliklerden etkilenir; ekranların çekildiği andaki değerlerdir."),
-        ("p", "Daire ekleme, güncelleme ve arama ile ekranlar arası geçiş doğrudan gözlendi. Sakin/talep CRUD işlemlerinin tamamı, silme, durum geçişleri ve CSV dosya içeriği GUI üzerinden ayrıca doğrulanmadı; servis ve konsol test sonuçları bölüm 7'de ayrı belirtilir."),
+        ("p", "DevExpress ile daire ekleme, AI tahmini, rapor ekranı, CSV kaydı (12 veri satırı, 13 sütun, UTF-8 BOM) ve altı ana ekran doğrulandı. Sakin/talep CRUD işlemlerinin tamamı, silme ve durum geçişleri GUI üzerinden ayrıca doğrulanmadı; servis testleri ayrı kanıttır."),
     ]),
     ("7. Karşılaşılan Zorluklar ve Çözümler", [
         ("h2", "Teknik sorunlar ve tasarım kararları"),
@@ -138,11 +138,11 @@ pages = [
                    ["Domain", "119"], ["Application", "87"], ["Infrastructure", "81"], ["AI", "92"],
                    ["Toplam", "379 / 379 başarılı"]]),
         ("caption", "Tablo 5. Güncel dört test projesinin Windows sonuçları; DevExpress GUI testi değildir."),
-        ("p", "31.12.2026 Windows denetiminde güncel çözümün 10 projesi standart WinForms yapılandırmasında restore ve build işlemlerini 0 hata ve 0 uyarıyla tamamladı. Dört güncel test projesinde 379 test geçti; başarısız ve atlanan test yok. İzole DemoConsole senaryosu ve CSV dışa aktarma başarılı. Standart WinForms etkileşimli GUI kontrolü tamamlanan senaryolarla belgelenmiştir. DevExpress 26.2.3 kaynak semantik incelemesi 0 hata; lisanslı derleme/çalışma bekliyor."),
+        ("p", "31.12.2026 tarihinde DevExpress 26.2.3 deneme lisansı ile güncel 10 proje restore/build başarılı: 0 hata, 1 beklenen DX1000 deneme uyarısı. Dört güncel test projesinde 379 test geçti; başarısız ve atlanan test yok. İzole DevExpress GUI testi, gerçek ML.NET tahmini ve 12 satırlık CSV dışa aktarma başarılı. DemoConsole senaryosu da daha önce başarıyla doğrulandı."),
     ]),
     ("8. Sonuç, GitHub Bağlantısı ve Kaynaklar", [
         ("p", "Bu proje, apartman kayıtlarının ve taleplerinin bir ilişkisel veritabanında yönetimini, yerel AI önerisini ve katmanlı bir C# tasarımını aynı çözümde birleştirir. OOP kavramları yalnızca tanım olarak kalmaz; veri modeli, iş kuralları ve raporlama servislerinde gerçek kod karşılıkları bulunur."),
-        ("p", "Güncel standart WinForms çözümü Windows'ta 0 hata, 0 uyarıyla derlendi ve 379 test başarıyla çalıştı. İzole konsol gösterimi tamamlandı. Özel GitHub geliştirme sürümü yüklendi. Standart WinForms arayüzü gerçek ekran görüntüleriyle belgelenmiştir. Lisanslı DevExpress çalışma testi, Visual Studio 2026 ve öğretim elemanı erişimi bekliyor."),
+        ("p", "Güncel çözüm resmi DevExpress deneme lisansı ile Windows'ta 0 hata ve 1 beklenen deneme uyarısıyla derlendi; 379 test başarılı. Gerçek DevExpress arayüzü, AI önerisi ve CSV dışa aktarma doğrulandı. Özel GitHub deposu mevcut. Visual Studio 2026 ve öğretim elemanı erişimi bekliyor."),
         ("h2", "GitHub bilgisi"),
         ("table", [["Alan", "Durum"], ["Yerel dal", "feat/apartment-management-oop-mvp"],
                    ["Geçmiş", "İlk 12 commit korunarak güncel geliştirme sürümü GitHub’a yüklendi."],
@@ -151,7 +151,7 @@ pages = [
                    ["Öğretim elemanı erişimi", "MoShbly sahipliği API ile doğrulandı. Öğretim elemanının erişim daveti bekliyor."]]),
         ("caption", "Tablo 6. Güncel Git ve GitHub teslim durumu."),
         ("h2", "Öğrenme çıktıları"),
-        ("p", "Projeyi sunmaya hazırlanırken nesne, kalıtım, kapsülleme, çok biçimlilik ve soyutlama ilişkileri; repository ve Unit of Work; yabancı anahtar ve migration; metin sınıflandırması, güven ve doğruluk ayrımı açıklanabilmelidir. Sonraki adımlar lisanslı DevExpress doğrulaması, Visual Studio 2026 ve öğretim elemanı erişimidir."),
+        ("p", "Projeyi sunmaya hazırlanırken nesne, kalıtım, kapsülleme, çok biçimlilik ve soyutlama ilişkileri; repository ve Unit of Work; yabancı anahtar ve migration; metin sınıflandırması, güven ve doğruluk ayrımı açıklanabilmelidir. Sonraki adımlar Visual Studio 2026 doğrulaması, öğretim elemanı erişimi ve canlı sunum provasıdır."),
     ]),
     ("8.1 Teknik Kaynaklar ve Yapay Zekâ Kullanımı", [
         ("h2", "Resmî teknik kaynaklar"),
@@ -178,9 +178,19 @@ captures = [
     ("06-reports.jpg", "Raporlar", "Şekil A.6. 12 talep, 4 AI önerisi, 2 değiştirilen öneri ve %50 kategori kabul oranı; bu izole veritabanının o andaki durumudur."),
     ("07-contacts.jpg", "İletişim Rehberi", "Şekil A.7. Person sınıfı üzerinden bina yöneticisi ve sakinler kendi rol tanımlarıyla aynı listede yer alır; çok biçimlilik örneği."),
 ]
+captures.extend([
+    ("08-devexpress-trial.jpg", "DevExpress deneme lisansı", "Şekil A.8. Resmi DevExpress 26.2.3 deneme bildirimi; geçerlilik tarihi 30.01.2027."),
+    ("09-devexpress-dashboard.jpg", "DevExpress Gösterge Paneli", "Şekil A.9. DevExpress ChartControl ve özet kartları: başlangıçta 8 daire, 10 sakin, 12 talep, 7 açık talep."),
+    ("10-devexpress-apartments.jpg", "DevExpress Daireler", "Şekil A.10. GridControl üzerinde DX-DEMO-01 adlı yeni daire kaydı; toplam 9 daire."),
+    ("11-devexpress-requests.jpg", "DevExpress Arıza Talepleri", "Şekil A.11. Gerçek DevExpress talep listesi, filtreler ve örnek arıza kayıtları."),
+    ("12-devexpress-ai.jpg", "DevExpress Yapay Zekâ Önerisi", "Şekil A.12. Var olan asansör talebinde ML.NET kategori Asansör (%100), öncelik Yüksek (%90); tek tahminin yuvarlanmış güveni."),
+    ("13-devexpress-reports.jpg", "DevExpress Raporlar", "Şekil A.13. 12 talep, 4 AI önerisi, 1 değiştirilmiş öneri, %75 kabul ve 4 açık yüksek öncelikli talep. GUI üzerinden CSV kaydedildi."),
+    ("14-devexpress-residents.jpg", "DevExpress Sakinler", "Şekil A.14. On sentetik sakin ve daire ilişkileri, GridControl üzerinde."),
+    ("15-devexpress-contacts.jpg", "DevExpress İletişim Rehberi", "Şekil A.15. On sakin ve bina yöneticisinin rol tanımları aynı listede; çok biçimlilik örneği."),
+])
 for i, (filename, label, caption) in enumerate(captures, 1):
     pages.append((f"Ek A.{i} — {label}", [
-        ("note", "Gerçek uygulama ekranı | Standart WinForms (DevExpress etkin değil) | Sentetik test verileri"),
+        ("note", "Gerçek uygulama ekranı | " + ("Standart WinForms önizlemesi" if i <= 7 else "Resmi DevExpress deneme sürümü") + " | Sentetik test verileri"),
         ("image", filename), ("caption", caption),
     ]))
 
