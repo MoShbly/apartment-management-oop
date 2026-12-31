@@ -123,4 +123,4 @@ GUI görünümü doğrulanamadı. Güncel DevExpress paketleri/lisansı hâlâ y
 - Dört güncel test projesi VSTest ile çalıştırıldı: 119 + 87 + 81 + 92 = 379/379 başarılı, 0 başarısız, 0 atlanan.
 - Güncel DemoConsole, izole SQLite ve model dosyalarıyla 11 adımlı gösterimi tamamladı; AI tahmini ve 12 kayıtlık CSV dışa aktarma başarılı.
 - Lisanslı DevExpress modu ve etkileşimli GUI henüz doğrulanmadı; gerçek ekran görüntüleri bekliyor.
-- Özel geliştirme sürümünün yüklenmesi kullanıcı tarafından onaylandı. GitHub CLI 2.108.0 kurulu; MoShbly oturumunda HTTP 401 alındı, yeniden kimlik doğrulaması gerekiyor. Henüz doğrulanmış uzak depo veya push yok.
+- Özel geliştirme sürümü https://github.com/MoShbly/apartment-management-oop adresine yüklendi. GitHub API üzerinden MoShbly sahipliği ve PRIVATE görünürlük, Git ile uzak ve yerel commit SHA eşitliği doğrulandı. İlk 12 commit korundu; öğretim elemanı erişim daveti bekliyor.

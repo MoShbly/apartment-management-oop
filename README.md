@@ -4,7 +4,7 @@
 > **Windows teslim durumu (31.12.2026):** .NET 10 SDK ve GitHub CLI kurulu.
 > Güncel standart WinForms çözümünün 10 projesi restore ve build işlemlerini tamamladı (0 uyarı, 0 hata);
 > dört güncel test projesinde 379/379 test geçti. İzole DemoConsole senaryosu, AI tahmini ve CSV dışa aktarma başarılı.
-> Lisanslı DevExpress, Visual Studio 2026 ve gerçek manuel GUI testleri bekliyor. Özel GitHub geliştirme sürümü için öğrenci onayı var; MoShbly hesabının yeniden doğrulanması gerekiyor.
+> Lisanslı DevExpress, Visual Studio 2026 ve gerçek manuel GUI testleri bekliyor. Geliştirme sürümü [özel GitHub deposuna](https://github.com/MoShbly/apartment-management-oop) yüklendi ve doğrulandı.
 > Standart WinForms önizlemesi DevExpress şartını karşılamaz.
 > [Ortam denetimi](docs/WINDOWS_ENVIRONMENT_AUDIT.md) · [Windows test raporu](docs/WINDOWS_MANUAL_TEST_REPORT.md) · [GitHub teslimi](docs/GITHUB_SETUP_AND_SUBMISSION.md).
 

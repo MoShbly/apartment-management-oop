@@ -152,11 +152,12 @@ başarısız olduğundan `gh api user --jq .login` ile canlı hesap doğrulamas�
 Kullanıcı, projeyi şimdi geliştirme sürümü olarak göndermek yerine DevExpress dahil nihai doğrulama
 tamamlanana kadar beklemeyi seçti. Hiçbir uzak depo oluşturulmadı, push yapılmadı.
 
-### 31.12.2026 — Güncel yayın onayı (önceki bekleme kararının yerine geçer)
-Öğrenci sahibi MoShbly olarak teyit edildi; kullanıcı **özel geliştirme sürümünün şimdi yüklenmesini** onayladı. Tam çözümün standart WinForms restore/build ve güncel 379 otomatik testi başarılıdır. Lisanslı DevExpress ve gerçek GUI testi bekliyor; nihai teslim değildir. GitHub API şu anda HTTP 401 döndürüyor. Öğrenci kendi hesabıyla yeniden giriş yaptıktan sonra:
-```powershell
-& 'C:\Program Files\GitHub CLI\gh.exe' auth login --hostname github.com --git-protocol https --web
-Set-Location 'D:\proje\ApartmentManagement\repository'
-.\scripts\publish-private-github.ps1 -PublishDevelopmentSnapshot
-```
-Betiğin sahiplik, PRIVATE görünürlük, mevcut dal ve commit SHA kontrolleri başarıyla tamamlanmadan push doğrulanmış sayılmaz.
+### 31.12.2026 — Doğrulanan özel geliştirme sürümü
+- Sahip: MoShbly (GitHub API ile doğrulandı).
+- Depo: https://github.com/MoShbly/apartment-management-oop
+- Görünürlük: PRIVATE.
+- Dal: feat/apartment-management-oop-mvp.
+- İlk yüklenen geliştirme commit'i: 2548aea88dc3c4f30a49847fba0ca71cfee18a94. Uzak dal ile yerel HEAD SHA eşitliği doğrulandı.
+- İlk 12 commit korundu; geliştirme sürümü GitHub'a gönderildi.
+- Güncel standart WinForms çözümü 10 proje, 0 hata, 0 uyarı; 379/379 test geçti.
+- Lisanslı DevExpress, etkileşimli GUI, gerçek ekran görüntüleri ve öğretim elemanının daveti bekliyor. Bu sürüm nihai teslim değildir.
